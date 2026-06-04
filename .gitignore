@@ -1,0 +1,97 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.Python
+build/
+dist/
+.eggs/
+
+# ---- Virtualenv ----
+.venv/
+venv/
+env/
+
+# ---- Test / coverage ----
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# ---- IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ---- OS junk ----
+.DS_Store
+Thumbs.db
+
+# ============================================================
+# AutoCutting runtime artifacts (NEVER commit)
+# ============================================================
+
+# Per-run scratch DBs (Kuzu instance dirs created by adapters)
+.kuzu_db_*/
+.kuzu_db_*
+.test_kuzu_db/
+.test_kuzu_db
+.smoke/
+
+# Per-run bug archives
+fuzz_bugs_*/
+neo4j_bugs*/
+bug_subset/
+
+# Per-run corpora (sqlite)
+fuzz_corpus_*.sqlite
+fuzz_corpus_*.sqlite-journal
+neo4j_corpus*.sqlite
+neo4j_corpus*.sqlite-journal
+
+# Per-run logs
+fuzz_logs/
+neo4j_fuzz_*.log
+*.console.log
+*.supervisor.log
+
+# Recommended output convention (Phase 1.3): runs/<id>/{bugs,corpus,logs,db}
+runs/
+
+# Optional archived experiments (kept locally, not committed)
+experiments/
+
+# Stray junk
+10k===
+
+# ---- Local sensitive / runtime files ----
+secrets/
+.master_seed
+fuzz_runs/
+fuzz_bugs_multi/
+runs/
+bug_reports/
+experiments/
+
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+*.db
+*.wal
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+**/runs/
+**/fuzz_runs/
+**/fuzz_bugs_multi/
+**/.kuzu_db_*/
+**/__pycache__/
+**/.pytest_cache/

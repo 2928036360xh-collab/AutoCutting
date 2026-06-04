@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autocutting"
+version = "0.1.0"
+description = "Graph-database logic vulnerability detection project scaffold."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["py2neo>=2021.2.4"]
+
+[project.optional-dependencies]
+networkx = ["networkx>=3.2"]
+neo4j = ["neo4j>=5.18"]
+kuzu = ["kuzu>=0.8"]
+falkordb = ["falkordb>=1.0"]
+dev = ["pytest>=8.2"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "integration: tests that require a running graph database (Neo4j/Memgraph/Kuzu).",
+]
+addopts = "-m 'not integration'"
