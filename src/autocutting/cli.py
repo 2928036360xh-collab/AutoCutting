@@ -510,6 +510,56 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     coverage.add_argument("--json", action="store_true")
     coverage.add_argument("--top", type=int, default=20)
 
+    discover = sub.add_parser(
+        "discover-oracles",
+        help="Mine reviewable graph-cutting oracle candidates from full/block samples.",
+    )
+    discover.add_argument(
+        "--backend",
+        choices=["networkx", "neo4j", "memgraph", "kuzu", "falkordb", "neug", "ladybug"],
+        default="networkx",
+    )
+    discover.add_argument("--bolt-uri", default=os.environ.get("AUTOCUT_BOLT_URI", "bolt://localhost:7687"))
+    discover.add_argument("--bolt-user", default=os.environ.get("AUTOCUT_BOLT_USER", "neo4j"))
+    discover.add_argument("--bolt-password", default=os.environ.get("AUTOCUT_BOLT_PASSWORD", "neo4j"))
+    discover.add_argument("--memgraph-uri", default=os.environ.get("AUTOCUT_MEMGRAPH_URI", "bolt://localhost:7688"))
+    discover.add_argument("--memgraph-user", default=os.environ.get("AUTOCUT_MEMGRAPH_USER", ""))
+    discover.add_argument("--memgraph-password", default=os.environ.get("AUTOCUT_MEMGRAPH_PASSWORD", ""))
+    discover.add_argument("--kuzu-path", default=os.environ.get("AUTOCUT_KUZU_PATH", "./.kuzu_db"))
+    discover.add_argument("--falkor-host", default=os.environ.get("AUTOCUT_FALKOR_HOST", "localhost"))
+    discover.add_argument("--falkor-port", type=int, default=int(os.environ.get("AUTOCUT_FALKOR_PORT", "6379")))
+    discover.add_argument("--falkor-graph", default=os.environ.get("AUTOCUT_FALKOR_GRAPH", "autocut"))
+    discover.add_argument("--falkor-password", default=os.environ.get("AUTOCUT_FALKOR_PASSWORD") or None)
+    discover.add_argument("--neug-path", default=os.environ.get("AUTOCUT_NEUG_PATH", "./.neug_db"))
+    discover.add_argument("--ladybug-path", default=os.environ.get("AUTOCUT_LADYBUG_PATH", "./.ladybug_db"))
+    discover.add_argument("--queries", default="path,aggregate")
+    discover.add_argument("--samples", type=int, default=50)
+    discover.add_argument("--master-seed", type=int, default=0)
+    discover.add_argument("--seed-min", type=int, default=6)
+    discover.add_argument("--seed-max", type=int, default=80)
+    discover.add_argument("--strategies", default=_BALANCED_STRATEGY_CSV)
+    discover.add_argument("--out", default="review/discovered_oracles.json")
+
+    stateful = sub.add_parser(
+        "stateful-fuzz",
+        help="Run a stateful fuzz lane with safe node property/label/index mutations.",
+    )
+    stateful.add_argument("--backends", default="networkx")
+    stateful.add_argument("--bolt-uri", default=os.environ.get("AUTOCUT_BOLT_URI", "bolt://localhost:7687"))
+    stateful.add_argument("--bolt-user", default=os.environ.get("AUTOCUT_BOLT_USER", "neo4j"))
+    stateful.add_argument("--bolt-password", default=os.environ.get("AUTOCUT_BOLT_PASSWORD", "neo4j"))
+    stateful.add_argument("--memgraph-uri", default=os.environ.get("AUTOCUT_MEMGRAPH_URI", "bolt://localhost:7688"))
+    stateful.add_argument("--memgraph-user", default=os.environ.get("AUTOCUT_MEMGRAPH_USER", ""))
+    stateful.add_argument("--memgraph-password", default=os.environ.get("AUTOCUT_MEMGRAPH_PASSWORD", ""))
+    stateful.add_argument("--kuzu-path", default=os.environ.get("AUTOCUT_KUZU_PATH", "./.kuzu_db"))
+    stateful.add_argument("--queries", default="aggregate,label_filter,property_filter")
+    stateful.add_argument("--iterations", type=int, default=100)
+    stateful.add_argument("--master-seed", type=int, default=0)
+    stateful.add_argument("--seed-min", type=int, default=6)
+    stateful.add_argument("--seed-max", type=int, default=80)
+    stateful.add_argument("--strategies", default="k-way")
+    stateful.add_argument("--out", default="runs/stateful")
+
     triage = sub.add_parser(
         "triage",
         help="Replay & shrink stored bugs to filter false positives and produce minimal repros.",
@@ -665,6 +715,10 @@ def _parse_perf_threshold(spec: str) -> tuple[float, float]:
     return float(factor_str), float(slack_str)
 
 
+def _csv_values(value: str) -> list[str]:
+    return [part.strip() for part in value.split(",") if part.strip()]
+
+
 def _apply_query_suite(args: argparse.Namespace) -> None:
     suite = getattr(args, "query_suite", "cypher")
     queries = getattr(args, "queries", _MULTI_CYPHER_QUERIES)
@@ -768,8 +822,15 @@ def _run_detect(args: argparse.Namespace) -> int:
     partition = partitioner.partition(seed_graph)
     partition.assert_node_disjoint()
 
-    from autocutting.graph_profiler.probe import GraphFeatureProbe  # lazy: probe.py optional
-    profile = GraphFeatureProbe().analyze(seed_graph)
+    from autocutting.graph_profiler import GraphFeatureProbe, GraphProfile
+
+    if GraphFeatureProbe is None:
+        profile = GraphProfile(
+            num_nodes=len(seed_graph.nodes),
+            num_edges=len(seed_graph.edges),
+        )
+    else:
+        profile = GraphFeatureProbe().analyze(seed_graph)
 
     builder = CypherQueryBuilder()
     subgraph_range = SubgraphRange(start=0, end=max(max_subgraph_id, 0))
@@ -1342,10 +1403,93 @@ def _run_coverage(args: argparse.Namespace) -> int:
     return 0
 
 
+def _run_discover_oracles(args: argparse.Namespace) -> int:
+    from autocutting.differential.oracle_discovery import OracleDiscoveryRunner
+
+    factories = make_default_factories(
+        [args.backend],
+        bolt_uri=args.bolt_uri,
+        bolt_user=args.bolt_user,
+        bolt_password=args.bolt_password,
+        memgraph_uri=args.memgraph_uri,
+        memgraph_user=args.memgraph_user,
+        memgraph_password=args.memgraph_password,
+        kuzu_path=args.kuzu_path,
+        falkor_host=args.falkor_host,
+        falkor_port=args.falkor_port,
+        falkor_graph=args.falkor_graph,
+        falkor_password=args.falkor_password,
+        neug_path=args.neug_path,
+        ladybug_path=args.ladybug_path,
+    )
+    runner = OracleDiscoveryRunner(
+        adapter_factory=factories[args.backend],
+        backend=args.backend,
+        queries=_csv_values(args.queries),
+        strategies=_csv_values(args.strategies),
+        samples=args.samples,
+        master_seed=args.master_seed,
+        seed_min=args.seed_min,
+        seed_max=args.seed_max,
+        out=args.out,
+    )
+    report = runner.run()
+    print(
+        f"[discover-oracles] wrote {len(report['candidates'])} candidates "
+        f"from {report['samples_evaluated']}/{report['samples_attempted']} samples "
+        f"to {args.out}"
+    )
+    if report["errors"]:
+        print(f"[discover-oracles] classified non-candidate errors={len(report['errors'])}")
+    return 0
+
+
+def _run_stateful_fuzz(args: argparse.Namespace) -> int:
+    from autocutting.fuzz.stateful import StatefulFuzzCampaign
+
+    backends = _csv_values(args.backends)
+    if not backends:
+        print("[stateful-fuzz] --backends produced no backends", file=sys.stderr)
+        return 2
+    factories = make_default_factories(
+        backends,
+        bolt_uri=args.bolt_uri,
+        bolt_user=args.bolt_user,
+        bolt_password=args.bolt_password,
+        memgraph_uri=args.memgraph_uri,
+        memgraph_user=args.memgraph_user,
+        memgraph_password=args.memgraph_password,
+        kuzu_path=args.kuzu_path,
+    )
+    campaign = StatefulFuzzCampaign(
+        adapter_factories=factories,
+        queries=_csv_values(args.queries),
+        strategies=_csv_values(args.strategies),
+        iterations=args.iterations,
+        master_seed=args.master_seed,
+        seed_min=args.seed_min,
+        seed_max=args.seed_max,
+        out=args.out,
+    )
+    report = campaign.run()
+    print(
+        f"[stateful-fuzz] done iterations={report['iterations']} "
+        f"executed={report['executed']} noise={report['noise']} bugs={report['bugs']} "
+        f"out={args.out}"
+    )
+    return 1 if report.get("bugs", 0) else 0
+
+
 def _infer_bug_kind(payload: dict[str, Any]) -> str | None:
     comparison = payload.get("comparison")
     if comparison == "multi-backend" or "differential" in payload:
         return "differential"
+    if (
+        comparison == "stateful-partition"
+        or payload.get("oracle_mode") == "stateful_subtractive"
+        or "stateful_violation" in payload
+    ):
+        return "stateful_subtractive"
     if comparison == "cross-backend-subtractive-oracle" or "subtractive" in payload:
         return "subtractive_oracle"
     if payload.get("oracle_mode") == "partition" or "partition_oracle" in payload:
@@ -1494,6 +1638,10 @@ def main(argv: list[str] | None = None) -> int:
         return _run_multi_fuzz(args)
     if args.command == "coverage":
         return _run_coverage(args)
+    if args.command == "discover-oracles":
+        return _run_discover_oracles(args)
+    if args.command == "stateful-fuzz":
+        return _run_stateful_fuzz(args)
     if args.command == "triage":
         return _run_triage(args)
     if args.command == "backfill-repro":

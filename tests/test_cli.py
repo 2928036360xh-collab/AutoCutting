@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+
 from autocutting.cli import (
     _GDS_QUERIES,
     _HEAVY_CYPHER_QUERIES,
@@ -132,8 +134,94 @@ def test_multi_fuzz_value_profile_args_default_and_parse() -> None:
     assert rich.adaptive_rate == 0.4
     assert rich.template_timeout_strikes == 5
 
+
+def test_discover_oracles_cli_writes_json(tmp_path) -> None:
+    out = tmp_path / "review" / "discovered_oracles.json"
+
+    rc = main(
+        [
+            "discover-oracles",
+            "--backend",
+            "networkx",
+            "--queries",
+            "aggregate",
+            "--samples",
+            "2",
+            "--master-seed",
+            "3",
+            "--seed-min",
+            "6",
+            "--seed-max",
+            "8",
+            "--strategies",
+            "k-way",
+            "--out",
+            str(out),
+        ]
+    )
+    payload = json.loads(out.read_text(encoding="utf-8"))
+
+    assert rc == 0
+    assert payload["backend"] == "networkx"
+    assert payload["samples_attempted"] == 2
+
+
+def test_stateful_fuzz_cli_args_parse() -> None:
+    parser = _build_arg_parser()
+
+    args = parser.parse_args(
+        [
+            "stateful-fuzz",
+            "--backends",
+            "neo4j,memgraph",
+            "--queries",
+            "aggregate,label_filter",
+            "--iterations",
+            "10",
+            "--out",
+            "runs/stateful1",
+        ]
+    )
+
+    assert args.command == "stateful-fuzz"
+    assert args.backends == "neo4j,memgraph"
+    assert args.iterations == 10
+
+
+def test_stateful_fuzz_cli_smoke_networkx(tmp_path) -> None:
+    out = tmp_path / "stateful"
+
+    rc = main(
+        [
+            "stateful-fuzz",
+            "--backends",
+            "networkx",
+            "--queries",
+            "aggregate",
+            "--iterations",
+            "1",
+            "--master-seed",
+            "5",
+            "--seed-min",
+            "6",
+            "--seed-max",
+            "8",
+            "--strategies",
+            "k-way",
+            "--out",
+            str(out),
+        ]
+    )
+
+    assert rc in {0, 1}
+    assert (out / "bugs").exists()
+    assert (out / "noise").exists()
+
 def test_triage_infers_current_multi_fuzz_payload_kinds() -> None:
     assert _infer_bug_kind({"comparison": "multi-backend", "differential": []}) == "differential"
+    assert _infer_bug_kind(
+        {"comparison": "stateful-partition", "stateful_violation": {}}
+    ) == "stateful_subtractive"
     assert _infer_bug_kind(
         {"comparison": "cross-backend-subtractive-oracle", "subtractive": {}}
     ) == "subtractive_oracle"

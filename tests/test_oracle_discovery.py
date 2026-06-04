@@ -1,7 +1,12 @@
 from __future__ import annotations
 
+import json
+
+from autocutting.adapters import NetworkXAdapter
 from autocutting.differential.oracle_discovery import (
+    OracleDiscoveryRunner,
     PartitionDiscoverySample,
+    evaluate_relation_candidates,
     discover_partition_specs,
 )
 
@@ -86,3 +91,51 @@ def test_discover_partition_specs_finds_component_implication():
 
 def test_discover_partition_specs_enforces_confirmation_threshold():
     assert discover_partition_specs([_triangle_sample()], min_confirmations=2) == []
+
+
+def test_evaluate_relation_candidates_records_failure_examples():
+    outcomes = evaluate_relation_candidates(
+        template="aggregate",
+        backend="networkx",
+        full_rows=[{"edge_count": 3}],
+        block_rows_per_block=[[{"edge_count": 1}], [{"edge_count": 1}]],
+        cut_edges=[],
+        block_node_ids=[{"a"}, {"b"}],
+        max_failure_examples=1,
+    )
+
+    scalar_sum = next(o for o in outcomes if o.relation == "scalar_sum_equal")
+
+    assert scalar_sum.inferred_result_shape == "scalar"
+    assert scalar_sum.passed is False
+    assert scalar_sum.failure_example is not None
+    assert scalar_sum.failure_example["full_rows"] == [{"edge_count": 3}]
+
+
+def test_oracle_discovery_runner_writes_reviewable_candidates(tmp_path):
+    out = tmp_path / "discovered_oracles.json"
+    runner = OracleDiscoveryRunner(
+        adapter_factory=NetworkXAdapter,
+        backend="networkx",
+        queries=("aggregate",),
+        strategies=("k-way",),
+        samples=3,
+        master_seed=7,
+        seed_min=6,
+        seed_max=8,
+        out=out,
+    )
+
+    report = runner.run()
+    payload = json.loads(out.read_text(encoding="utf-8"))
+
+    assert report["backend"] == "networkx"
+    assert payload["backend"] == "networkx"
+    assert payload["samples_attempted"] == 3
+    assert any(
+        c["template"] == "aggregate"
+        and c["relation"] == "scalar_sum_plus_cut_edges"
+        and c["samples_failed"] == 0
+        for c in payload["candidates"]
+    )
+    assert payload["errors"] == []

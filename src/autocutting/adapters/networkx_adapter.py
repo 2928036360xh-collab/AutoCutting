@@ -131,6 +131,14 @@ class NetworkXAdapter(GraphAdapter):
             )
         if "match (a)-[ab]->(b)-[bc]->(c)-[ca]->(a)" in lowered:
             return self._eval_triangle(text, parameters)
+        prop_count = re.match(
+            r"match\s+\(n\)\s+where\s+n\.([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(-?\d+)\s+return\s+count\(n\)\s+as\s+([A-Za-z_][A-Za-z0-9_]*)",
+            lowered,
+        )
+        if prop_count:
+            prop, raw_value, alias = prop_count.groups()
+            value = int(raw_value)
+            return [{alias: sum(1 for _, attrs in self._graph.nodes(data=True) if attrs.get(prop) == value)}]
         if lowered.startswith("match (n)") and "return count(distinct n)" in lowered:
             return self._eval_aggregate(text, parameters)
         raise ValueError(

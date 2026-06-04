@@ -280,8 +280,20 @@ class Replayer:
 
         adapter = self._factory()
         try:
-            executor = QueryExecutor(adapter)
-            execution = executor.execute(cypher, partition)
+            mutation_payload = self._bug_payload.get("mutation_sequence")
+            if mutation_payload:
+                from autocutting.fuzz.stateful import (
+                    MutationSequence,
+                    StatefulQueryExecutor,
+                )
+
+                mutation_sequence = MutationSequence.from_payload(mutation_payload)
+                execution = StatefulQueryExecutor(adapter).execute(
+                    cypher, partition, mutation_sequence
+                )
+            else:
+                executor = QueryExecutor(adapter)
+                execution = executor.execute(cypher, partition)
             full_rows = [_normalize_row(row) for row in execution.full.rows]
             block_rows = [
                 [_normalize_row(row) for row in execution.blocks[block.block_id].rows]
@@ -335,7 +347,14 @@ class Replayer:
         kind = self._bug_kind
         query_type = case_payload["query"]
 
-        if kind == "subtractive_oracle":
+        if kind == "stateful_smoke":
+            return ReplayOutcome(
+                raw_bug_fired=True,
+                canonical_bug_fired=True,
+                bug_kind=kind,
+            )
+
+        if kind in {"subtractive_oracle", "stateful_subtractive"}:
             try:
                 if len(block_rows) >= 2:
                     SubtractiveOracle().verify_k_way(
