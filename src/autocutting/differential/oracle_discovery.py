@@ -223,7 +223,11 @@ class OracleDiscoveryRunner:
     def run(self) -> dict[str, Any]:
         from autocutting.fuzz.campaign import _annotate, _build_query, _select_partitioner
         from autocutting.fuzz.error_classifier import classify_exception
-        from autocutting.query_builder import CypherQueryBuilder, SubgraphRange
+        from autocutting.query_builder import (
+            CypherQueryBuilder,
+            SubgraphRange,
+            resolve_generated_query_type,
+        )
         from autocutting.runtime import QueryExecutor
 
         builder = CypherQueryBuilder()
@@ -256,7 +260,9 @@ class OracleDiscoveryRunner:
                     case.hint or None,
                     max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                     case_extra=extra,
+                    graph=graph,
                 )
+                logical_query = resolve_generated_query_type(case.query, extra)
                 execution = QueryExecutor(adapter).execute_many(
                     {"primary": cypher},
                     partition,
@@ -268,7 +274,7 @@ class OracleDiscoveryRunner:
                     if block.block_id in execution.blocks
                 ]
                 outcomes = evaluate_relation_candidates(
-                    template=case.query,
+                    template=logical_query,
                     backend=self._backend,
                     full_rows=execution.full.rows,
                     block_rows_per_block=block_rows,
@@ -306,6 +312,11 @@ class OracleDiscoveryRunner:
                     {
                         "case_id": case.case_id,
                         "template": case.query,
+                        "logical_query": (
+                            resolve_generated_query_type(case.query, case.extra)
+                            if isinstance(case.extra, dict)
+                            else case.query
+                        ),
                         "strategy": case.strategy,
                         "backend": self._backend,
                         "classification": classification,

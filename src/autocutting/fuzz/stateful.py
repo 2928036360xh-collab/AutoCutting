@@ -15,7 +15,12 @@ from autocutting.fuzz.randomizer import FuzzRandomizer
 from autocutting.graph_model import PropertyGraph
 from autocutting.oracle import OracleViolation, SubtractiveOracle
 from autocutting.partitioner.base import Partition, PartitionBlock
-from autocutting.query_builder import CypherQuery, CypherQueryBuilder, SubgraphRange
+from autocutting.query_builder import (
+    CypherQuery,
+    CypherQueryBuilder,
+    SubgraphRange,
+    resolve_generated_query_type,
+)
 from autocutting.runtime.query_executor import ExecutionResult, PartitionExecutionReport
 
 
@@ -343,7 +348,9 @@ class StatefulFuzzCampaign:
                 case.hint or None,
                 max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                 case_extra=extra,
+                graph=graph,
             )
+            logical_query = resolve_generated_query_type(case.query, extra)
             reproduction = _build_reproduction(graph, cypher, partition)
             reproduction["mutation_sequence"] = mutation_sequence.to_payload()
             base_payload = {
@@ -367,7 +374,7 @@ class StatefulFuzzCampaign:
                     ]
                     report["executed"] += 1
                     violation_payload = self._verify_stateful_oracle(
-                        case.query,
+                        logical_query,
                         full_rows,
                         block_rows,
                         [(edge.source, edge.target) for edge in partition.cutting_edges],

@@ -1,0 +1,1628 @@
+{
+  "oracle_mode": "partition_lossy",
+  "template": "node_degree",
+  "backend": "kuzu",
+  "num_blocks": 85,
+  "cut_edges": 84,
+  "oracle_spec": {
+    "template": "node_degree",
+    "invariant": "lossy_per_node_monotone_ge",
+    "value_key": "degree",
+    "cutting_mode": "lossy",
+    "combine": "per_node_max_block_le_full",
+    "compare": "ge",
+    "source": "manual",
+    "result_shape": "per_node_value",
+    "cut_impact": "implicit_via_monotonicity",
+    "proof_note": "Undirected degree is a monotone aggregate: degree(v) = |{e in E : v is incident to e}|. Restricting to a block G_i removes every cut edge incident to v, so block_degree(v) <= full_degree(v) for every block G_i containing v. Equality holds when v has no incident cut edge. Violations prove the backend reported a higher degree in a subgraph than in the full graph, which is impossible."
+  },
+  "violations": [
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 0,
+      "node_id": "n0",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 1,
+      "node_id": "n1",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 2,
+      "node_id": "n2",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 3,
+      "node_id": "n3",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 4,
+      "node_id": "n4",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 5,
+      "node_id": "n5",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 6,
+      "node_id": "n6",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 7,
+      "node_id": "n7",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 8,
+      "node_id": "n8",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 9,
+      "node_id": "n9",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 10,
+      "node_id": "n10",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 11,
+      "node_id": "n11",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 12,
+      "node_id": "n12",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 13,
+      "node_id": "n13",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 14,
+      "node_id": "n14",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 15,
+      "node_id": "n15",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 16,
+      "node_id": "n16",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 17,
+      "node_id": "n17",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 18,
+      "node_id": "n18",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 19,
+      "node_id": "n19",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 20,
+      "node_id": "n20",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 21,
+      "node_id": "n21",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 22,
+      "node_id": "n22",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 23,
+      "node_id": "n23",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 24,
+      "node_id": "n24",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 25,
+      "node_id": "n25",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 26,
+      "node_id": "n26",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 27,
+      "node_id": "n27",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 28,
+      "node_id": "n28",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 29,
+      "node_id": "n29",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 30,
+      "node_id": "n30",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 31,
+      "node_id": "n31",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 32,
+      "node_id": "n32",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 33,
+      "node_id": "n33",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 34,
+      "node_id": "n34",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 35,
+      "node_id": "n35",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 36,
+      "node_id": "n36",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 37,
+      "node_id": "n37",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 38,
+      "node_id": "n38",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 39,
+      "node_id": "n39",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 40,
+      "node_id": "n40",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 41,
+      "node_id": "n41",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 42,
+      "node_id": "n42",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 43,
+      "node_id": "n43",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 44,
+      "node_id": "n44",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 45,
+      "node_id": "n45",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 46,
+      "node_id": "n46",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 47,
+      "node_id": "n47",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 48,
+      "node_id": "n48",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    },
+    {
+      "template": "node_degree",
+      "backend": "kuzu",
+      "invariant": "lossy_per_node_monotone_ge_violation",
+      "block_index": 49,
+      "node_id": "n49",
+      "full_value": 4,
+      "block_value": 5,
+      "abs_diff": 1.0,
+      "extra": {}
+    }
+  ],
+  "violation_count": 85,
+  "replay_vote": {
+    "attempts": 3,
+    "passes": 3,
+    "required": 1,
+    "confirmed": true
+  },
+  "case": {
+    "case_id": "case-000103-17533734",
+    "topology": "barabasi_albert",
+    "seed_size": 85,
+    "strategy": "anti-bridge",
+    "blocks": 2,
+    "query": "node_degree",
+    "hint": "CYPHER connectComponentsPlanner=idp",
+    "rng_seed": 391329588,
+    "extra": {
+      "nx_seed": 388693005,
+      "value_profile": "classic",
+      "m": 1,
+      "small_case": 0
+    }
+  },
+  "participants": [
+    "kuzu"
+  ],
+  "reproduction": {
+    "create_cypher": "CREATE (v_n0:User {node_id: \"n0\", ratio: \"s68HbnNJ\", level: -3104564742288192778, category: -2776973182731760578, active: -51491.505259, flag: 3402578198013438187, weight: \"HgLHmU8\", tag: -76518.277296, rank: true, score: -217312.1927, version: true, subgraph_id: 0}),\n       (v_n1:Event:Entity {node_id: \"n1\", version: false, active: true, rank: -908029.850188, flag: \"mgCPa\", ratio: -812082.371254, subgraph_id: 1}),\n       (v_n2:Entity:Action:Tag {node_id: \"n2\", level: -90144.795643, tag: -2732158649756905545, ratio: \"6w5P4wWK\", rank: 921310.855636, cost: -2984587992494785926, weight: -161732522506653954, title: -938409.19346, category: 4270842170411127693, score: -558570.796414, version: \"ME\", subgraph_id: 2}),\n       (v_n3:Asset {node_id: \"n3\", title: 307076046756219662, rank: false, cost: \"1G91fbGiR\", tag: 615564.026777, level: -13895.830999, flag: 547292.930624, score: 942272.173048, ratio: \"8zkQIBo\", active: \"6u6f0C\", subgraph_id: 3}),\n       (v_n4:Action {node_id: \"n4\", tag: \"bo7YpeEFv\", rank: 1343203306816190820, cost: \"Owc8\", flag: true, active: -496254.608776, ratio: 203434.237279, category: 555909.080391, subgraph_id: 4}),\n       (v_n5:Event:Tag:Entity {node_id: \"n5\", flag: -2014817725379428656, score: \"5uxgdS\", cost: false, weight: false, category: false, ratio: 2787712907900976059, tag: true, subgraph_id: 5}),\n       (v_n6:Action:Group {node_id: \"n6\", score: \"luRQRpFowC\", level: false, ratio: -934035.952023, category: -192606.682634, version: \"WEM8o5ipcg\", tag: \"L\", subgraph_id: 6}),\n       (v_n7:User:Asset {node_id: \"n7\", tag: \"E1Zl0lzvHr1\", cost: 4195884450887491906, weight: true, version: \"FhEGJ\", category: \"Mkz4H9BTMiky\", rank: \"LGQf4HfIj\", score: -750163.442854, subgraph_id: 7}),\n       (v_n8:Entity:Tag {node_id: \"n8\", tag: 35645994859396271, title: 383764.337282, version: 326602368511067201, category: -426893.781968, rank: \"G\", flag: true, cost: 862843.22688, weight: \"DidgcYQIr\", ratio: -806361.199297, subgraph_id: 8}),\n       (v_n9:Entity {node_id: \"n9\", version: 546107.575605, level: -792994.838557, flag: false, rank: 382497.621382, cost: -2865887294649287136, score: \"xBzVQ1CjM2xo\", tag: true, weight: 914670.936317, active: 339086.566151, category: -1659139363979876954, subgraph_id: 9}),\n       (v_n10:Action:Entity {node_id: \"n10\", score: -3971972276606957793, cost: \"fOMSHPPmIE\", active: true, ratio: -318037824946647145, level: true, rank: 1652441483613311051, tag: true, weight: true, subgraph_id: 10}),\n       (v_n11:Tag:Event:Group {node_id: \"n11\", score: 393351.055352, tag: \"1Q2k\", title: -326398.165694, level: \"AQn7gP0\", ratio: -3180930125858164142, cost: 957137601523103743, subgraph_id: 11}),\n       (v_n12:Group:Entity:User {node_id: \"n12\", level: 1429999722914467969, score: true, category: 807123.784066, cost: true, rank: 3749468736599618543, title: 451751.944601, active: -839438814763132295, tag: false, subgraph_id: 12}),\n       (v_n13:Asset:Group:Action {node_id: \"n13\", level: 2266487740986004744, version: -131559.05313, rank: false, tag: true, category: true, ratio: \"ZF6mTVvVd\", subgraph_id: 13}),\n       (v_n14:Group:Event {node_id: \"n14\", version: \"tPo\", rank: false, active: 142492966256376608, score: \"Q\", title: 2529585011098720703, subgraph_id: 14}),\n       (v_n15:Event:Action {node_id: \"n15\", category: false, flag: -1483755232469580433, score: \"sJxT6nWc9Gw\", tag: \"I2bYjmdE0KE2\", title: 632983.959559, cost: 3945858699651435048, ratio: 631619.373017, subgraph_id: 15}),\n       (v_n16:Entity {node_id: \"n16\", weight: \"Ce73NjammCE\", active: -3004860750089550073, tag: true, title: -2454937466056191744, category: \"CR\", level: 2433049638909385030, rank: 45852.72532, score: true, cost: -370494193762451346, flag: -835812.957518, subgraph_id: 16}),\n       (v_n17:Tag {node_id: \"n17\", category: -2115183718094935591, title: -715895.866238, version: false, flag: \"V\", cost: -574609.818691, score: \"0upsRW6Z\", level: 352127.814207, rank: 46746.399964, active: 937485.042242, ratio: 317836.979373, subgraph_id: 17}),\n       (v_n18:Event {node_id: \"n18\", active: -1052264915564830176, tag: 2505294193463938423, cost: 2302626671805464068, title: -2496728125325700524, rank: -964852191110591794, version: true, weight: -1742917014753870465, category: 3442356449872614446, score: 277770.911537, level: -3886871402863340495, subgraph_id: 18}),\n       (v_n19:User {node_id: \"n19\", ratio: \"7hR\", rank: -364674.269641, category: \"OjyvTCcy1\", level: 477096.579336, version: \"72aQz\", cost: 89213.673907, title: \"ZmvR\", active: true, weight: \"qLVx\", subgraph_id: 19}),\n       (v_n20:Asset {node_id: \"n20\", rank: \"jdsNVwnF6\", cost: \"f4A4oWwtccx\", active: 448458.260337, category: \"zlgqNwDPuM\", version: \"iIwgcXWTsP6\", title: \"Opou41sxd154\", level: 961463.174442, subgraph_id: 20}),\n       (v_n21:Entity:Asset:Group {node_id: \"n21\", score: \"NF2qi2HV1Uf\", category: true, flag: \"T18pzyhiBa\", title: \"CIDaAbY\", version: \"2U0\", ratio: true, rank: -791098.201239, level: -908462722251138740, cost: false, active: 1782385210872002220, subgraph_id: 21}),\n       (v_n22:Entity:Resource {node_id: \"n22\", rank: -185831.330829, ratio: \"zwvUYEEfxd\", category: 1395987791352862117, title: false, version: 987969.769465, cost: false, subgraph_id: 22}),\n       (v_n23:Asset:Tag {node_id: \"n23\", ratio: 2041141979391215603, version: true, tag: 754731.989332, cost: -980939.826069, active: false, title: false, rank: true, subgraph_id: 23}),\n       (v_n24:Event:Tag {node_id: \"n24\", ratio: true, weight: \"BZakL7\", level: -305621579392355148, title: \"XZ6aB9IHhqM\", rank: -44408.51449, category: -969184.529503, subgraph_id: 24}),\n       (v_n25:User:Tag {node_id: \"n25\", title: 3194679634030139651, tag: 3015128070212674089, level: 140505.219713, version: false, flag: true, rank: false, ratio: \"UlGknWFuRqEY\", category: 451343.264178, score: true, active: -2223689474905820519, subgraph_id: 25}),\n       (v_n26:Tag:Asset:Action {node_id: \"n26\", cost: 75870.645513, flag: 3848323638081790968, score: 967267.126771, version: -426054.358051, category: 881824.846777, rank: true, weight: true, active: 2585804202127352554, tag: -3266107221932230884, subgraph_id: 26}),\n       (v_n27:Asset:User {node_id: \"n27\", title: \"JBS\", category: 249965.883345, cost: \"5KBHFTS5aNj\", level: 707207.56196, version: -220349.388939, flag: 750470.126155, score: \"RQRFzTrBQ9Qr\", rank: 1176730238710176832, subgraph_id: 27}),\n       (v_n28:Asset {node_id: \"n28\", version: -1388853174735362616, active: -151228.408371, level: false, weight: \"N\", title: -656611.078345, cost: 1068892149860275428, tag: -707310.622443, category: 3724251768399282748, subgraph_id: 28}),\n       (v_n29:Resource:Action {node_id: \"n29\", active: \"gW4KPC0FMP\", cost: true, weight: false, tag: true, version: \"2bQuhqQg\", ratio: \"E79bVhrvI\", rank: \"E7\", flag: 1157162333691198847, category: \"OfZ9Ti\", subgraph_id: 29}),\n       (v_n30:Event:Asset {node_id: \"n30\", level: false, tag: \"oUGRw\", title: false, score: \"VElf12Ibs\", version: true, category: 2219459480507067672, active: -631288.046454, rank: -109276974516093520, flag: \"s9sfkuYWjBD\", cost: -176118.181812, subgraph_id: 30}),\n       (v_n31:Tag {node_id: \"n31\", active: 3610216522472294396, flag: \"HAEDbrq6v7W\", rank: true, cost: -2873606396507803590, score: \"CZOq1PbS\", subgraph_id: 31}),\n       (v_n32:Group:Entity:Tag {node_id: \"n32\", weight: -555877.723749, score: 463359.580733, category: \"a\", ratio: \"3lc1w8k1\", active: -2653079052556924853, flag: -251322778785611410, version: -4572739479458665590, title: 3776.190751, tag: false, subgraph_id: 32}),\n       (v_n33:Group:Action:Asset {node_id: \"n33\", ratio: 545431.388796, weight: true, cost: false, active: false, rank: -2948190961278640968, level: true, score: -227463972131549639, category: 260512714969573917, subgraph_id: 33}),\n       (v_n34:Group {node_id: \"n34\", score: \"EXys2PDu\", title: true, version: 406262.548679, cost: false, flag: 2868925009313022575, ratio: \"c88z9iHjC\", level: false, active: -4226445729692318285, tag: \"GmH\", subgraph_id: 34}),\n       (v_n35:Group:Resource:Asset {node_id: \"n35\", version: 778431159286583233, score: false, level: 3659597757223005892, ratio: true, title: \"b1X\", flag: false, tag: 112468016864726381, active: 3359672763781344101, weight: \"AwNQdS8h7NM\", category: -3542244886243523929, subgraph_id: 35}),\n       (v_n36:Tag:Entity {node_id: \"n36\", weight: \"u8SQCI\", cost: false, level: -3068875373541835831, version: 494497.797769, category: \"nnUQtsLu\", subgraph_id: 36}),\n       (v_n37:User {node_id: \"n37\", ratio: 4153673181759587566, level: 490398.918429, title: -3888434552484993585, weight: false, cost: 89966.89725, score: -2465760073594339802, flag: -973605.460975, tag: 822201.373281, active: 4434433407642208835, rank: true, subgraph_id: 37}),\n       (v_n38:Entity {node_id: \"n38\", rank: \"IErlBmlkv\", score: 2939837556298561051, tag: \"u\", weight: -1666500245363135157, category: 4058944689339971799, cost: \"21beaH0dXJB\", flag: false, active: 77599.535411, ratio: \"cb0dAN\", level: false, subgraph_id: 38}),\n       (v_n39:Event:Asset:Tag {node_id: \"n39\", active: -708662.33388, flag: -4085688241521972797, cost: 547750.926998, category: false, level: false, score: 3415471014937248669, version: \"PZ\", ratio: false, title: 1726702913255365427, subgraph_id: 39}),\n       (v_n40:Resource:Event:Tag {node_id: \"n40\", ratio: \"iDf\", level: true, cost: true, weight: false, active: -1259912167846513583, version: -629812.441465, subgraph_id: 40}),\n       (v_n41:Asset:Event {node_id: \"n41\", active: false, title: \"2NTegyP\", version: false, level: -25992.363093, flag: \"IDs98c\", category: -4508995671349845006, score: true, subgraph_id: 41}),\n       (v_n42:Tag:Action {node_id: \"n42\", tag: -313078.044895, score: false, title: true, active: \"rV1wd9req\", ratio: \"0k5pmw8v\", subgraph_id: 42}),\n       (v_n43:Event:Resource {node_id: \"n43\", ratio: \"ZR3P\", title: \"D\", weight: \"HINC\", score: false, rank: false, active: -44736465441119007, cost: false, category: true, subgraph_id: 43}),\n       (v_n44:Resource:Entity {node_id: \"n44\", cost: false, ratio: 583948.059111, title: 3880545073194537408, rank: \"h7\", version: 773676.03136, level: true, active: false, score: -619016.255995, tag: true, subgraph_id: 44}),\n       (v_n45:User {node_id: \"n45\", score: \"GBJqwd\", cost: -9614.724858, rank: 2499808122586472149, version: false, category: -125665432857659982, active: false, title: false, subgraph_id: 45}),\n       (v_n46:Entity:Asset {node_id: \"n46\", weight: -374515.309926, version: 3603426479349571793, cost: \"eqDMKxn\", score: \"EwWc\", title: true, level: \"drXNz\", category: -437148.063814, rank: 3388901323584032492, tag: \"TuwlB\", subgraph_id: 46}),\n       (v_n47:Group:Asset {node_id: \"n47\", score: \"Nvg0IF\", version: -402314.411681, active: 185292.453079, level: -3958703940145148715, weight: -697759.5907, flag: -720824596410683372, subgraph_id: 47}),\n       (v_n48:Resource:Tag:User {node_id: \"n48\", tag: \"5tF2\", ratio: -4538856806442790384, rank: -635458.278518, category: -767708.392591, active: \"S\", version: 4323191996963039562, subgraph_id: 48}),\n       (v_n49:Action:Asset:Event {node_id: \"n49\", flag: -938939.123328, weight: -400155.359585, tag: \"7Ev\", category: 3853297524808601330, cost: -384618.057928, ratio: 698679.950497, subgraph_id: 49}),\n       (v_n50:Entity:Action:Resource {node_id: \"n50\", tag: 726703.20957, category: \"VxIeapAW\", weight: \"XinHxAw\", version: -4026822904449979321, level: true, title: false, rank: true, cost: \"0NXDDfKI\", score: -120308.717384, flag: true, subgraph_id: 50}),\n       (v_n51:Entity {node_id: \"n51\", flag: false, title: -926643646410846582, cost: 217466.119491, weight: -4183636126866854863, rank: true, tag: \"7qK84p7Tqi\", ratio: -790898.486337, score: \"JHm\", subgraph_id: 51}),\n       (v_n52:Action:Asset {node_id: \"n52\", level: -3871023474922098777, tag: 570608.022858, cost: \"TldYBGy6gwU\", version: 462592.812897, flag: \"JMmjsSFzXC6w\", weight: 719199892907426465, ratio: true, score: \"6aH6zV9\", title: \"xgPGYnydIb\", subgraph_id: 52}),\n       (v_n53:Tag {node_id: \"n53\", level: false, rank: true, category: false, weight: -477521.614783, flag: \"ERQiumQ\", subgraph_id: 53}),\n       (v_n54:Tag:Action:Asset {node_id: \"n54\", weight: -821232.286006, score: 1307118623227896703, ratio: -507669.262245, rank: true, active: true, subgraph_id: 54}),\n       (v_n55:Tag:Event {node_id: \"n55\", category: true, flag: \"gCzRf7AL5TP\", tag: \"0iRyF97G6\", level: \"jQrnd\", active: false, subgraph_id: 55}),\n       (v_n56:Event {node_id: \"n56\", tag: \"8CS3YH\", score: true, version: 873141.931881, flag: false, weight: \"mVZDSJ\", cost: true, category: -4203333037008632340, subgraph_id: 56}),\n       (v_n57:User:Entity {node_id: \"n57\", ratio: -2079692713958187888, active: false, cost: 602457.107574, version: \"T43W1gG88\", rank: -4610609936985181551, score: false, level: true, weight: 418674.234725, tag: \"Rph\", subgraph_id: 57}),\n       (v_n58:User:Event:Group {node_id: \"n58\", version: \"RxWErQgG5MQt\", tag: 908298607959282922, ratio: false, active: -671104.85416, weight: true, score: true, title: \"u\", category: 460861.59562, flag: \"u3pk\", cost: 983060.056615, subgraph_id: 58}),\n       (v_n59:User:Event {node_id: \"n59\", tag: true, rank: \"zqU\", cost: 77333562219127564, title: true, level: 684694.705721, flag: -381039663421572188, subgraph_id: 59}),\n       (v_n60:Action:Asset:Group {node_id: \"n60\", tag: \"1teK2j\", active: \"t6i2\", cost: false, weight: \"L70uo16\", rank: \"I\", category: 4101512605848740486, flag: true, score: 4604461157233516923, level: false, ratio: true, subgraph_id: 60}),\n       (v_n61:Group:Asset {node_id: \"n61\", ratio: 4116995129793508199, weight: true, active: false, version: 653851.393746, score: \"ltMrC\", category: 634697.397013, flag: \"xKg6H5\", tag: 1668921182625881935, subgraph_id: 61}),\n       (v_n62:User {node_id: \"n62\", version: -1555162609834715868, rank: -716462.253312, ratio: -951075.235468, flag: 749198.950655, score: \"A4un48Yghx\", subgraph_id: 62}),\n       (v_n63:User:Action {node_id: \"n63\", title: 4230954880962457289, cost: -897874.18738, score: -3124285160778831658, active: -665213.088, tag: \"Z6F\", subgraph_id: 63}),\n       (v_n64:User:Group {node_id: \"n64\", score: 679915.757967, weight: 674906.681843, flag: -588257.090725, ratio: 12936.139315, cost: 4309210749911772513, active: 2260139499365364215, subgraph_id: 64}),\n       (v_n65:Resource:Action {node_id: \"n65\", weight: false, ratio: 2423993629760540998, title: true, score: 239565789044127452, level: \"kc5hWjOQA6\", subgraph_id: 65}),\n       (v_n66:Asset:Tag {node_id: \"n66\", flag: 517985.675427, active: false, level: \"PWLVe7sV\", version: \"Dg3KPWkV\", category: true, subgraph_id: 66}),\n       (v_n67:Action:Event:Entity {node_id: \"n67\", tag: false, category: -255734.971662, rank: false, flag: 2660814711654593507, version: true, active: 418166.663694, subgraph_id: 67}),\n       (v_n68:Entity:Group {node_id: \"n68\", weight: \"ObQPYh\", tag: \"0K2W1oVhC\", category: 232981.690983, active: -3368120453977915487, flag: -2034259537202558443, rank: -528827.591808, subgraph_id: 68}),\n       (v_n69:Asset {node_id: \"n69\", cost: \"n8sHnp1\", tag: -3759897861627545387, ratio: 510750.33791, active: true, level: \"OdfQz\", version: true, subgraph_id: 69}),\n       (v_n70:Action {node_id: \"n70\", flag: -70792314564645968, cost: \"lmCdxBExS\", active: false, score: \"Hj1a5dTXKZb6\", category: 531460.206254, subgraph_id: 70}),\n       (v_n71:Action {node_id: \"n71\", category: \"ob9mQ4g2c\", flag: \"xLuple8\", cost: \"LTz8mO1\", weight: \"u4ArNmH\", score: false, version: false, subgraph_id: 71}),\n       (v_n72:Asset {node_id: \"n72\", level: -769432.066269, flag: -64250073342722640, title: true, score: \"DhTqRgcA\", rank: -733669785580451442, subgraph_id: 72}),\n       (v_n73:Resource:User:Asset {node_id: \"n73\", tag: -3234528810625828988, rank: \"rRBHbxsBiv\", ratio: \"I\", version: \"UovrrEi\", flag: false, title: -4312785489711753180, weight: 676484279704194932, active: \"iPniel5\", level: \"5ExHTfXeE\", subgraph_id: 73}),\n       (v_n74:Resource:Event {node_id: \"n74\", active: true, tag: \"1IbqePgkAUBi\", version: -236928.827103, score: -96664.221147, rank: 2289.851349, level: false, flag: true, subgraph_id: 74}),\n       (v_n75:Resource:Event {node_id: \"n75\", flag: 309793846233439308, ratio: false, score: true, tag: -2034402752922408176, level: \"O52KWWII\", weight: -3269046831544595707, title: 293233647625117312, active: false, cost: 967642.146785, subgraph_id: 75}),\n       (v_n76:Group {node_id: \"n76\", category: true, score: \"UGWjTotutW\", cost: false, version: -350981.091822, rank: false, weight: true, flag: true, tag: true, active: true, subgraph_id: 76}),\n       (v_n77:User:Group:Action {node_id: \"n77\", cost: -382046.41149, flag: \"syS\", weight: -2611758756337539040, version: \"SQO3BOEZZGK\", active: -699489895732515819, level: \"m\", tag: false, title: 491779.704879, rank: \"L0iubnq\", ratio: 603242.287367, subgraph_id: 77}),\n       (v_n78:Group:Event:Resource {node_id: \"n78\", cost: -209400.285795, flag: \"D3kNMFD\", tag: -880004.094718, level: false, title: \"fGUM3\", category: 1656354181988334042, version: \"zwoW\", weight: false, score: false, subgraph_id: 78}),\n       (v_n79:Action:Event {node_id: \"n79\", active: \"YW\", version: \"C\", flag: false, rank: true, tag: true, score: false, weight: \"t1TYW9v71Uqt\", subgraph_id: 79}),\n       (v_n80:Asset:Action:Tag {node_id: \"n80\", title: \"d0ojYgGpnc\", ratio: true, category: -430891.09767, weight: true, rank: -782270.773316, active: -209567.61546, level: \"2OaN1\", tag: false, subgraph_id: 80}),\n       (v_n81:Entity {node_id: \"n81\", version: \"dsjpsmFgQ0\", tag: -391316154719434540, ratio: -2115988050972667846, active: 445699.93839, flag: true, subgraph_id: 81}),\n       (v_n82:User {node_id: \"n82\", weight: -700671.524917, rank: 896715.176959, score: false, cost: -1618388055267347417, category: false, level: -631354.537372, active: 917537031280957686, subgraph_id: 82}),\n       (v_n83:Event:Entity {node_id: \"n83\", tag: 2108431843477426276, active: false, category: true, version: 2574047619956125646, weight: \"kYye51tI70s\", level: \"VZhEFDYD2KDx\", title: \"sAM\", subgraph_id: 83}),\n       (v_n84:Event:Action {node_id: \"n84\", active: true, title: false, score: \"c\", flag: false, rank: true, cost: \"pjkWD\", tag: true, subgraph_id: 84}),\n       (v_n0)-[:LINKS]->(v_n1),\n       (v_n0)-[:CONTAINS {ratio: -820461.051337}]->(v_n8),\n       (v_n0)-[:RELATES_TO]->(v_n14),\n       (v_n0)-[:OWNS {level: 708715.265895}]->(v_n16),\n       (v_n0)-[:TARGETS {ratio: -336676.166888}]->(v_n29),\n       (v_n0)-[:FOLLOWS {cost: false, flag: -4510872453211221347}]->(v_n56),\n       (v_n1)-[:TARGETS {rank: -474961.329272, tag: 2627566227060328571, version: false}]->(v_n2),\n       (v_n1)-[:LINKS]->(v_n5),\n       (v_n1)-[:FOLLOWS {version: true, title: -3781951010831608617, score: true}]->(v_n13),\n       (v_n1)-[:TARGETS {score: \"SBuxG4i6lVmL\", version: 3295140839815834094}]->(v_n15),\n       (v_n1)-[:LINKS {rank: \"cmF7\", version: -666508196953903993, ratio: true}]->(v_n19),\n       (v_n1)-[:FOLLOWS {version: \"j3MsghHv8aOM\", category: \"t\", ratio: false}]->(v_n24),\n       (v_n1)-[:TRIGGERS {version: \"lc161YFwJuZq\", rank: true}]->(v_n25),\n       (v_n1)-[:TRIGGERS {cost: true, title: -817508.64122, rank: -819970805883999437}]->(v_n32),\n       (v_n1)-[:OWNS {title: \"aVTzSbx\"}]->(v_n34),\n       (v_n1)-[:OWNS {title: false, weight: -121460.410521}]->(v_n41),\n       (v_n2)-[:FOLLOWS {category: 312579902644334702, version: -98728944909597415, flag: false}]->(v_n3),\n       (v_n2)-[:OWNS {version: \"mPOizQ0W\", flag: \"64wLSUP\", rank: true}]->(v_n4),\n       (v_n2)-[:REL]->(v_n10),\n       (v_n2)-[:RELATES_TO]->(v_n44),\n       (v_n2)-[:REL {flag: true, cost: 299085326973039257, version: -156347046509712938}]->(v_n49),\n       (v_n2)-[:FOLLOWS {title: -402310.742974, active: \"e\"}]->(v_n58),\n       (v_n2)-[:FOLLOWS {title: 491230.722984, category: false, flag: 856496.644953}]->(v_n74),\n       (v_n2)-[:FOLLOWS {title: false, active: true}]->(v_n76),\n       (v_n2)-[:CONTAINS {flag: 2710105861012479173}]->(v_n80),\n       (v_n3)-[:FOLLOWS {active: 984569867722299353, weight: 924917.0325, category: true}]->(v_n9),\n       (v_n3)-[:TARGETS {cost: \"J\", active: false, tag: 3357970124665443818}]->(v_n20),\n       (v_n3)-[:REL]->(v_n51),\n       (v_n3)-[:TARGETS {rank: -1966549468391076987, level: false, title: -2876469559075912107}]->(v_n54),\n       (v_n3)-[:TRIGGERS {flag: \"affzl\", cost: -481592.058076}]->(v_n67),\n       (v_n3)-[:LINKS {rank: false, category: false}]->(v_n69),\n       (v_n4)-[:RELATES_TO {level: 4075934196147701368, score: false}]->(v_n6),\n       (v_n4)-[:OWNS {cost: -210436.625881, version: -663996.60258, ratio: -1225306634648987300}]->(v_n11),\n       (v_n4)-[:REL]->(v_n45),\n       (v_n4)-[:LINKS {score: true, flag: 155806.141544, title: false}]->(v_n48),\n       (v_n6)-[:TRIGGERS]->(v_n7),\n       (v_n6)-[:FOLLOWS]->(v_n27),\n       (v_n6)-[:OWNS {tag: 693441.835818}]->(v_n42),\n       (v_n6)-[:RELATES_TO {version: 372168758312063970}]->(v_n83),\n       (v_n8)-[:REL {category: 794337.38074, flag: true, version: \"L2okl1\"}]->(v_n12),\n       (v_n8)-[:FOLLOWS {category: \"f2Jh0Z470fv\", title: \"AnEn\", level: \"t\"}]->(v_n61),\n       (v_n8)-[:REL]->(v_n65),\n       (v_n8)-[:REL {rank: \"IXFPMSpkBsg\"}]->(v_n66),\n       (v_n8)-[:REL]->(v_n70),\n       (v_n8)-[:TRIGGERS {category: 621753.47131}]->(v_n75),\n       (v_n9)-[:LINKS {rank: \"lV0Grr\", score: -1242699773358317578}]->(v_n17),\n       (v_n9)-[:RELATES_TO {category: 708505.574472, active: -1543373032889601060, weight: \"WjpThLe7Tuu1\"}]->(v_n35),\n       (v_n9)-[:OWNS {cost: \"u\", ratio: -12835554045380707}]->(v_n38),\n       (v_n9)-[:OWNS {rank: -49314.002384}]->(v_n40),\n       (v_n9)-[:REL {ratio: 866836.958245, level: 410264.7667}]->(v_n63),\n       (v_n9)-[:CONTAINS {tag: 184336.355433}]->(v_n79),\n       (v_n11)-[:TARGETS {version: 94973.185335, ratio: -3169854918075221239}]->(v_n47),\n       (v_n11)-[:TRIGGERS {category: \"irx\", version: -197359.893119}]->(v_n50),\n       (v_n11)-[:RELATES_TO {flag: false, category: true, ratio: \"ivhin\"}]->(v_n72),\n       (v_n12)-[:REL]->(v_n37),\n       (v_n12)-[:TRIGGERS {ratio: -4263269831616473998}]->(v_n73),\n       (v_n13)-[:TARGETS {weight: 71941.340399, score: -3538893812937114018, version: true}]->(v_n28),\n       (v_n13)-[:LINKS {title: \"faIG4HQuAU\", score: false, version: -141703.94161}]->(v_n57),\n       (v_n13)-[:TARGETS]->(v_n68),\n       (v_n15)-[:TRIGGERS {ratio: -65199.077287, weight: 3848312774407920734, rank: -3474918524773832014}]->(v_n23),\n       (v_n15)-[:TARGETS {category: true, title: \"GnNIw5pduZ\", active: 1786784780550848703}]->(v_n43),\n       (v_n15)-[:REL {flag: -846509.71273}]->(v_n71),\n       (v_n15)-[:RELATES_TO {level: -132302581311468767, flag: 2410105932182085140, ratio: false}]->(v_n77),\n       (v_n17)-[:OWNS {title: 629407.610324}]->(v_n18),\n       (v_n17)-[:CONTAINS {ratio: 584114920244371108}]->(v_n22),\n       (v_n17)-[:CONTAINS]->(v_n36),\n       (v_n17)-[:LINKS {rank: false, cost: 1701443727169187495, ratio: -4226098384570964158}]->(v_n53),\n       (v_n18)-[:LINKS {ratio: true, active: 345831.248237}]->(v_n30),\n       (v_n18)-[:CONTAINS {version: false, category: false}]->(v_n64),\n       (v_n19)-[:TRIGGERS {score: true}]->(v_n21),\n       (v_n19)-[:TARGETS {ratio: \"oN2FCvBB\", tag: \"h01j35gH\", level: \"eMQ\"}]->(v_n78),\n       (v_n20)-[:REL {title: 2200278758791986131, ratio: false, weight: 717416.067639}]->(v_n31),\n       (v_n22)-[:REL {level: -1821485649687459213, rank: -3255057747424855230}]->(v_n26),\n       (v_n22)-[:RELATES_TO]->(v_n39),\n       (v_n22)-[:TRIGGERS {rank: true}]->(v_n46),\n       (v_n30)-[:TRIGGERS {cost: -1225548803593762955, weight: -108026.024332, ratio: \"td5c7\"}]->(v_n33),\n       (v_n30)-[:RELATES_TO]->(v_n84),\n       (v_n36)-[:REL {version: -2342805692700267, active: 4506518966857928395, tag: false}]->(v_n55),\n       (v_n41)-[:LINKS {tag: \"7IEwKt3t\", weight: 710401.562752, ratio: 1560682600123421660}]->(v_n81),\n       (v_n42)-[:TRIGGERS]->(v_n59),\n       (v_n44)-[:TRIGGERS {weight: \"WEp\", title: false, level: \"OYzoO6HhPaU\"}]->(v_n82),\n       (v_n46)-[:LINKS]->(v_n52),\n       (v_n55)-[:LINKS {level: false, weight: \"zu1Z\"}]->(v_n62),\n       (v_n57)-[:LINKS {category: -268659.844915}]->(v_n60)",
+    "query_cypher": "CYPHER connectComponentsPlanner=idp\nMATCH (n)\nRETURN n.node_id AS node_id, size((n)--()) AS degree",
+    "query_parameters": {},
+    "graph_summary": {
+      "node_count": 85,
+      "edge_count": 84
+    },
+    "partition": {
+      "block_count": 85,
+      "blocks": [
+        {
+          "block_id": 0,
+          "node_ids": [
+            "n0"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 1,
+          "node_ids": [
+            "n1"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 2,
+          "node_ids": [
+            "n2"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 3,
+          "node_ids": [
+            "n3"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 4,
+          "node_ids": [
+            "n4"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 5,
+          "node_ids": [
+            "n5"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 6,
+          "node_ids": [
+            "n6"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 7,
+          "node_ids": [
+            "n7"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 8,
+          "node_ids": [
+            "n8"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 9,
+          "node_ids": [
+            "n9"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 10,
+          "node_ids": [
+            "n10"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 11,
+          "node_ids": [
+            "n11"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 12,
+          "node_ids": [
+            "n12"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 13,
+          "node_ids": [
+            "n13"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 14,
+          "node_ids": [
+            "n14"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 15,
+          "node_ids": [
+            "n15"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 16,
+          "node_ids": [
+            "n16"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 17,
+          "node_ids": [
+            "n17"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 18,
+          "node_ids": [
+            "n18"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 19,
+          "node_ids": [
+            "n19"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 20,
+          "node_ids": [
+            "n20"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 21,
+          "node_ids": [
+            "n21"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 22,
+          "node_ids": [
+            "n22"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 23,
+          "node_ids": [
+            "n23"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 24,
+          "node_ids": [
+            "n24"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 25,
+          "node_ids": [
+            "n25"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 26,
+          "node_ids": [
+            "n26"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 27,
+          "node_ids": [
+            "n27"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 28,
+          "node_ids": [
+            "n28"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 29,
+          "node_ids": [
+            "n29"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 30,
+          "node_ids": [
+            "n30"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 31,
+          "node_ids": [
+            "n31"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 32,
+          "node_ids": [
+            "n32"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 33,
+          "node_ids": [
+            "n33"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 34,
+          "node_ids": [
+            "n34"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 35,
+          "node_ids": [
+            "n35"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 36,
+          "node_ids": [
+            "n36"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 37,
+          "node_ids": [
+            "n37"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 38,
+          "node_ids": [
+            "n38"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 39,
+          "node_ids": [
+            "n39"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 40,
+          "node_ids": [
+            "n40"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 41,
+          "node_ids": [
+            "n41"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 42,
+          "node_ids": [
+            "n42"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 43,
+          "node_ids": [
+            "n43"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 44,
+          "node_ids": [
+            "n44"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 45,
+          "node_ids": [
+            "n45"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 46,
+          "node_ids": [
+            "n46"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 47,
+          "node_ids": [
+            "n47"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 48,
+          "node_ids": [
+            "n48"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 49,
+          "node_ids": [
+            "n49"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 50,
+          "node_ids": [
+            "n50"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 51,
+          "node_ids": [
+            "n51"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 52,
+          "node_ids": [
+            "n52"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 53,
+          "node_ids": [
+            "n53"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 54,
+          "node_ids": [
+            "n54"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 55,
+          "node_ids": [
+            "n55"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 56,
+          "node_ids": [
+            "n56"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 57,
+          "node_ids": [
+            "n57"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 58,
+          "node_ids": [
+            "n58"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 59,
+          "node_ids": [
+            "n59"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 60,
+          "node_ids": [
+            "n60"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 61,
+          "node_ids": [
+            "n61"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 62,
+          "node_ids": [
+            "n62"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 63,
+          "node_ids": [
+            "n63"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 64,
+          "node_ids": [
+            "n64"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 65,
+          "node_ids": [
+            "n65"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 66,
+          "node_ids": [
+            "n66"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 67,
+          "node_ids": [
+            "n67"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 68,
+          "node_ids": [
+            "n68"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 69,
+          "node_ids": [
+            "n69"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 70,
+          "node_ids": [
+            "n70"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 71,
+          "node_ids": [
+            "n71"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 72,
+          "node_ids": [
+            "n72"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 73,
+          "node_ids": [
+            "n73"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 74,
+          "node_ids": [
+            "n74"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 75,
+          "node_ids": [
+            "n75"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 76,
+          "node_ids": [
+            "n76"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 77,
+          "node_ids": [
+            "n77"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 78,
+          "node_ids": [
+            "n78"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 79,
+          "node_ids": [
+            "n79"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 80,
+          "node_ids": [
+            "n80"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 81,
+          "node_ids": [
+            "n81"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 82,
+          "node_ids": [
+            "n82"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 83,
+          "node_ids": [
+            "n83"
+          ],
+          "node_count": 1
+        },
+        {
+          "block_id": 84,
+          "node_ids": [
+            "n84"
+          ],
+          "node_count": 1
+        }
+      ],
+      "cutting_edges": [
+        {
+          "source": "n0",
+          "target": "n1",
+          "type": "LINKS"
+        },
+        {
+          "source": "n0",
+          "target": "n8",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n0",
+          "target": "n14",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n0",
+          "target": "n16",
+          "type": "OWNS"
+        },
+        {
+          "source": "n0",
+          "target": "n29",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n0",
+          "target": "n56",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n1",
+          "target": "n2",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n1",
+          "target": "n5",
+          "type": "LINKS"
+        },
+        {
+          "source": "n1",
+          "target": "n13",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n1",
+          "target": "n15",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n1",
+          "target": "n19",
+          "type": "LINKS"
+        },
+        {
+          "source": "n1",
+          "target": "n24",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n1",
+          "target": "n25",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n1",
+          "target": "n32",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n1",
+          "target": "n34",
+          "type": "OWNS"
+        },
+        {
+          "source": "n1",
+          "target": "n41",
+          "type": "OWNS"
+        },
+        {
+          "source": "n2",
+          "target": "n3",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n2",
+          "target": "n4",
+          "type": "OWNS"
+        },
+        {
+          "source": "n2",
+          "target": "n10",
+          "type": "REL"
+        },
+        {
+          "source": "n2",
+          "target": "n44",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n2",
+          "target": "n49",
+          "type": "REL"
+        },
+        {
+          "source": "n2",
+          "target": "n58",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n2",
+          "target": "n74",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n2",
+          "target": "n76",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n2",
+          "target": "n80",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n3",
+          "target": "n9",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n3",
+          "target": "n20",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n3",
+          "target": "n51",
+          "type": "REL"
+        },
+        {
+          "source": "n3",
+          "target": "n54",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n3",
+          "target": "n67",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n3",
+          "target": "n69",
+          "type": "LINKS"
+        },
+        {
+          "source": "n4",
+          "target": "n6",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n4",
+          "target": "n11",
+          "type": "OWNS"
+        },
+        {
+          "source": "n4",
+          "target": "n45",
+          "type": "REL"
+        },
+        {
+          "source": "n4",
+          "target": "n48",
+          "type": "LINKS"
+        },
+        {
+          "source": "n6",
+          "target": "n7",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n6",
+          "target": "n27",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n6",
+          "target": "n42",
+          "type": "OWNS"
+        },
+        {
+          "source": "n6",
+          "target": "n83",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n8",
+          "target": "n12",
+          "type": "REL"
+        },
+        {
+          "source": "n8",
+          "target": "n61",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n8",
+          "target": "n65",
+          "type": "REL"
+        },
+        {
+          "source": "n8",
+          "target": "n66",
+          "type": "REL"
+        },
+        {
+          "source": "n8",
+          "target": "n70",
+          "type": "REL"
+        },
+        {
+          "source": "n8",
+          "target": "n75",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n9",
+          "target": "n17",
+          "type": "LINKS"
+        },
+        {
+          "source": "n9",
+          "target": "n35",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n9",
+          "target": "n38",
+          "type": "OWNS"
+        },
+        {
+          "source": "n9",
+          "target": "n40",
+          "type": "OWNS"
+        },
+        {
+          "source": "n9",
+          "target": "n63",
+          "type": "REL"
+        },
+        {
+          "source": "n9",
+          "target": "n79",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n11",
+          "target": "n47",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n11",
+          "target": "n50",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n11",
+          "target": "n72",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n12",
+          "target": "n37",
+          "type": "REL"
+        },
+        {
+          "source": "n12",
+          "target": "n73",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n13",
+          "target": "n28",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n13",
+          "target": "n57",
+          "type": "LINKS"
+        },
+        {
+          "source": "n13",
+          "target": "n68",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n15",
+          "target": "n23",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n15",
+          "target": "n43",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n15",
+          "target": "n71",
+          "type": "REL"
+        },
+        {
+          "source": "n15",
+          "target": "n77",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n17",
+          "target": "n18",
+          "type": "OWNS"
+        },
+        {
+          "source": "n17",
+          "target": "n22",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n17",
+          "target": "n36",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n17",
+          "target": "n53",
+          "type": "LINKS"
+        },
+        {
+          "source": "n18",
+          "target": "n30",
+          "type": "LINKS"
+        },
+        {
+          "source": "n18",
+          "target": "n64",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n19",
+          "target": "n21",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n19",
+          "target": "n78",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n20",
+          "target": "n31",
+          "type": "REL"
+        },
+        {
+          "source": "n22",
+          "target": "n26",
+          "type": "REL"
+        },
+        {
+          "source": "n22",
+          "target": "n39",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n46",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n30",
+          "target": "n33",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n30",
+          "target": "n84",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n36",
+          "target": "n55",
+          "type": "REL"
+        },
+        {
+          "source": "n41",
+          "target": "n81",
+          "type": "LINKS"
+        },
+        {
+          "source": "n42",
+          "target": "n59",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n44",
+          "target": "n82",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n46",
+          "target": "n52",
+          "type": "LINKS"
+        },
+        {
+          "source": "n55",
+          "target": "n62",
+          "type": "LINKS"
+        },
+        {
+          "source": "n57",
+          "target": "n60",
+          "type": "LINKS"
+        }
+      ]
+    }
+  }
+}

@@ -42,12 +42,20 @@ from autocutting.partitioner import (
     GraphPartitioner,
     select_partitioner as _select_partitioner_factory,
 )
-from autocutting.query_builder import CypherQuery, CypherQueryBuilder, SubgraphRange
+from autocutting.query_builder import (
+    GENERATED_CYPHER_QUERY,
+    CypherGenerator,
+    CypherQuery,
+    CypherQueryBuilder,
+    SubgraphRange,
+    resolve_generated_query_type,
+)
 from autocutting.runtime import QueryExecutor
 from autocutting.mutators.seed import AdaptiveSeedMutator
 
 from .corpus import BugRecord, FuzzCorpus
 from .gqs_lite import GQS_LITE_QUERIES, build_gqs_lite_query
+from .multi_registry import SUBTRACTIVE_REDUCERS
 from .randomizer import FuzzCase, FuzzRandomizer
 
 
@@ -96,7 +104,24 @@ def _build_query(
     *,
     max_hops: int | None = None,
     case_extra: Mapping[str, Any] | None = None,
+    graph: Any | None = None,
 ) -> CypherQuery:
+    if query_type == GENERATED_CYPHER_QUERY:
+        if graph is None:
+            raise ValueError("cypher_generated requires the case graph.")
+        values = dict(case_extra or {})
+        seed = int(values.get("cypher_generator_seed", 0) or 0)
+        if seed <= 0:
+            seed = 1
+        shape = values.get("cypher_generator_shape")
+        generated = CypherGenerator().generate(
+            graph,
+            seed=seed,
+            shape=str(shape) if shape else None,
+            max_hops=max_hops or int(values.get("max_hops", 3) or 3),
+            optimizer_hint=hint,
+        )
+        return generated.query
     if query_type in GQS_LITE_QUERIES:
         return build_gqs_lite_query(
             builder, query_type, subgraph_range, hint, case_extra
@@ -447,7 +472,9 @@ class FuzzCampaign:
             case.hint or None,
             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
             case_extra=case.extra,
+            graph=graph,
         )
+        logical_query = resolve_generated_query_type(case.query, case.extra)
 
         executor = QueryExecutor(adapter)
         execution = executor.execute(cypher, partition)
@@ -466,13 +493,13 @@ class FuzzCampaign:
         bug_payload: dict[str, Any] | None = None
 
         try:
-            if len(block_rows) >= 2:
+            if logical_query in SUBTRACTIVE_REDUCERS and len(block_rows) >= 2:
                 SubtractiveOracle().verify_k_way(
-                    full_rows, block_rows, cutting_pairs, query_type=case.query
+                    full_rows, block_rows, cutting_pairs, query_type=logical_query
                 )
-            elif block_rows:
+            elif logical_query in SUBTRACTIVE_REDUCERS and block_rows:
                 SubtractiveOracle().verify(
-                    full_rows, block_rows[0], [], cutting_pairs, query_type=case.query
+                    full_rows, block_rows[0], [], cutting_pairs, query_type=logical_query
                 )
         except OracleViolation as violation:
             bug_kind = "subtractive_oracle"
@@ -502,7 +529,12 @@ class FuzzCampaign:
                     "reproduction": _build_reproduction(graph, cypher, partition),
                 }
 
-        if bug_kind is None and self._differential and backend_name != "networkx":
+        if (
+            bug_kind is None
+            and self._differential
+            and backend_name != "networkx"
+            and case.query != GENERATED_CYPHER_QUERY
+        ):
             baseline = NetworkXAdapter()
             try:
                 runner = DifferentialRunner(
@@ -515,7 +547,7 @@ class FuzzCampaign:
                     name: [_normalize_row(row) for row in rows]
                     for name, rows in results.items()
                 }
-                discrepancies = runner.diff_results(normalized, query_type=case.query)
+                discrepancies = runner.diff_results(normalized, query_type=logical_query)
                 if discrepancies:
                     bug_kind = "differential"
                     bug_payload = {

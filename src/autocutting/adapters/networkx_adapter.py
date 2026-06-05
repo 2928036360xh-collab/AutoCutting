@@ -129,6 +129,22 @@ class NetworkXAdapter(GraphAdapter):
             return self._eval_multi_hop_path(
                 text, parameters, max_hops=max_hops, min_hops=min_hops
             )
+        if lowered.startswith("match (s)-[]->(mid)-[]->(t)"):
+            return self._eval_two_hop_path()
+        if lowered.startswith("match ()-[r]->()") and "return count(r) as edge_count" in lowered:
+            return [{"edge_count": self._graph.number_of_edges()}]
+        if lowered.startswith("match (n)") and " as degree" in lowered and "return n.node_id as node_id" in lowered:
+            return self._eval_node_degree()
+        if lowered.startswith("match (a) optional match (a)-[]->(b)"):
+            return self._eval_optional_partner()
+        if lowered.startswith("match (n)-[]->(m) with n, collect(m.node_id) as partners"):
+            return self._eval_unwind_collect()
+        if lowered.startswith("match (n)-[]->(m) with n.node_id as s, m.node_id as t"):
+            return self._eval_pipeline_pairs(lowered)
+        if lowered.startswith("match (n) where exists"):
+            return self._eval_exists_cycle()
+        if lowered.startswith("match (n) optional match (n)-[r]->()"):
+            return self._eval_degree_histogram()
         if "match (a)-[ab]->(b)-[bc]->(c)-[ca]->(a)" in lowered:
             return self._eval_triangle(text, parameters)
         prop_count = re.match(
@@ -275,6 +291,92 @@ class NetworkXAdapter(GraphAdapter):
             {"s": source, "mid": mid, "t": target}
             for _ in range(left * right)
         ]
+
+    def _eval_two_hop_path(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for s in self._graph.nodes:
+            for mid in self._graph.successors(s):
+                left = len(self._graph.get_edge_data(s, mid) or {})
+                for t in self._graph.successors(mid):
+                    if s == t:
+                        continue
+                    right = len(self._graph.get_edge_data(mid, t) or {})
+                    for _ in range(left * right):
+                        rows.append(
+                            {
+                                "s": s,
+                                "mid": mid,
+                                "t": t,
+                                "path_edges": [(s, mid), (mid, t)],
+                            }
+                        )
+        return rows
+
+    def _eval_node_degree(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for node in self._graph.nodes:
+            degree = self._graph.in_degree(node) + self._graph.out_degree(node)
+            rows.append({"node_id": node, "degree": degree})
+        return rows
+
+    def _eval_optional_partner(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for anchor in self._graph.nodes:
+            emitted = False
+            for partner in self._graph.successors(anchor):
+                for _ in self._graph.get_edge_data(anchor, partner) or {}:
+                    rows.append({"anchor": anchor, "partner": partner})
+                    emitted = True
+            if not emitted:
+                rows.append({"anchor": anchor, "partner": None})
+        return rows
+
+    def _eval_unwind_collect(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for source in self._graph.nodes:
+            for target in self._graph.successors(source):
+                for _ in self._graph.get_edge_data(source, target) or {}:
+                    rows.append(
+                        {
+                            "s": source,
+                            "t": target,
+                            "path_edges": [(source, target)],
+                        }
+                    )
+        return rows
+
+    def _eval_pipeline_pairs(self, lowered: str) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for source in self._graph.nodes:
+            for target in self._graph.successors(source):
+                for _ in self._graph.get_edge_data(source, target) or {}:
+                    rows.append({"s": source, "t": target})
+        rows.sort(key=lambda row: (str(row["s"]), str(row["t"])))
+        match = re.search(r"skip\s+(\d+)\s+limit\s+(\d+)", lowered)
+        if match:
+            skip = int(match.group(1))
+            limit = int(match.group(2))
+            return rows[skip : skip + limit]
+        return rows
+
+    def _eval_exists_cycle(self) -> list[dict[str, Any]]:
+        rows: list[dict[str, Any]] = []
+        for node in self._graph.nodes:
+            found = False
+            for mid in self._graph.successors(node):
+                if self._graph.has_edge(mid, node):
+                    found = True
+                    break
+            if found:
+                rows.append({"id": node})
+        return rows
+
+    def _eval_degree_histogram(self) -> list[dict[str, Any]]:
+        counts: dict[int, int] = {}
+        for node in self._graph.nodes:
+            degree = self._graph.out_degree(node)
+            counts[int(degree)] = counts.get(int(degree), 0) + 1
+        return [{"degree": degree, "c": count} for degree, count in sorted(counts.items())]
 
     def _eval_gqs_lite_unwind_neighbors(
         self,

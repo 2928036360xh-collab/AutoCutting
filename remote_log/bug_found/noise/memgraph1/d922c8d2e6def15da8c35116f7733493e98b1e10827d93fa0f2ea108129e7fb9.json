@@ -1,0 +1,2334 @@
+{
+  "exception": "all_backend_failure",
+  "classification": "timeout",
+  "per_backend_errors": {
+    "memgraph": "execute: TransientError: {neo4j_code: Memgraph.TransientError.MemgraphError.MemgraphError} {message: Transaction was asked to abort because of transaction timeout.} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Transaction was asked to abort because of transaction timeout.}"
+  },
+  "per_backend_classifications": {
+    "memgraph": "timeout"
+  },
+  "case": {
+    "case_id": "case-000361-5f9388a3",
+    "topology": "erdos_renyi",
+    "seed_size": 79,
+    "strategy": "community",
+    "blocks": 5,
+    "query": "reachable_pairs",
+    "hint": "CYPHER operatorEngine=interpreted",
+    "rng_seed": 1603504291,
+    "extra": {
+      "nx_seed": 527501220,
+      "value_profile": "classic",
+      "p": 0.231,
+      "small_case": 0
+    }
+  },
+  "participants": [
+    "memgraph"
+  ],
+  "reproduction": {
+    "create_cypher": "CREATE (v_n0:Tag:Resource:Event {node_id: \"n0\", flag: -1023329483617973400, version: 878224.66206, cost: true, active: false, category: -3607096638937391656, weight: false, subgraph_id: 0}),\n       (v_n1:Event {node_id: \"n1\", weight: \"eeE5\", rank: -6013.603688, score: 628711.232571, level: false, title: \"0NluQoRwu1f\", subgraph_id: 1}),\n       (v_n2:Action:User {node_id: \"n2\", title: \"nqhThLlQ\", weight: \"h7KOhhEX7UR4\", tag: \"WLkCCa3H\", category: \"nCtt4XNNY4Q\", score: false, cost: \"g\", active: -981016.883413, rank: \"tdf80\", subgraph_id: 2}),\n       (v_n3:Resource:Asset {node_id: \"n3\", rank: 2534619906426979227, score: -754023.067857, category: true, active: false, version: 633085.236324, subgraph_id: 3}),\n       (v_n4:Resource {node_id: \"n4\", title: \"ZZhLxWe3\", cost: \"OfjFeYPQv\", version: \"GiO4c\", weight: 605215.472321, flag: 4112821714800750173, tag: \"lrjimKvGb\", category: \"5\", level: false, subgraph_id: 4}),\n       (v_n5:Event {node_id: \"n5\", weight: false, active: false, title: -2133819282350190147, rank: 703460.605575, category: -141328138121977764, ratio: 2872848503213820334, score: \"HL1Jw56oAJ\", version: -569625.041915, tag: \"gAJlvY\", level: true, subgraph_id: 5}),\n       (v_n6:Tag:Event:User {node_id: \"n6\", rank: 4351879196534104063, title: 812476.644078, weight: \"o5O6P6oH\", flag: true, tag: \"3mMsGmh\", subgraph_id: 6}),\n       (v_n7:Tag {node_id: \"n7\", category: \"q5ee0w\", ratio: true, tag: 1395604257153393802, weight: false, title: \"D7uy3KhI\", version: 512281.592093, rank: -1831338650674776349, cost: 461578423444013252, subgraph_id: 7}),\n       (v_n8:Event:Tag {node_id: \"n8\", ratio: -1483241395581402622, version: 1572079125581202195, title: true, cost: \"hA4GXR6x\", score: 213198.222992, flag: 3543010755715113281, weight: -437039253002454536, category: -3484833877941199113, subgraph_id: 8}),\n       (v_n9:Event:Group {node_id: \"n9\", level: true, active: \"q\", version: 2456433406216088490, score: true, tag: 1826462176432699363, weight: \"CdYsbm\", subgraph_id: 9}),\n       (v_n10:Entity {node_id: \"n10\", version: -930489.145855, score: \"A\", title: \"k\", flag: 131660.18024, ratio: false, active: 446632352134459, level: \"5XE5daqdz\", rank: false, category: \"bCmlBP\", subgraph_id: 10}),\n       (v_n11:Action {node_id: \"n11\", rank: false, title: 3231342233646681393, score: false, active: \"9eIJgG7wTfCQ\", weight: true, subgraph_id: 11}),\n       (v_n12:Group:User:Event {node_id: \"n12\", title: \"mHn2v6OF8\", ratio: 458922279416638743, version: \"uxRXcaawlw4\", score: \"Tm6Skgq\", rank: \"pjHIBAx34\", tag: false, weight: true, category: 573349.761495, subgraph_id: 12}),\n       (v_n13:Tag:Asset {node_id: \"n13\", tag: true, title: \"lBfhNbA\", flag: -679348661358582549, active: true, category: 344208627330557836, ratio: \"yJ5OgQSybq4\", subgraph_id: 13}),\n       (v_n14:Resource {node_id: \"n14\", category: -3255312589664336155, rank: 353000.359841, ratio: 27220.229764, level: true, title: true, weight: -994245819901888086, subgraph_id: 14}),\n       (v_n15:Asset {node_id: \"n15\", category: \"sjs84o6UTx\", score: false, cost: true, tag: false, weight: -219852.923224, active: 332925.029552, title: 3943149121873888322, version: false, level: -1139813045660267155, rank: false, subgraph_id: 15}),\n       (v_n16:Entity:Resource:Asset {node_id: \"n16\", version: false, level: 809515.272724, weight: true, ratio: -483424871974937656, active: 17821993703445458, subgraph_id: 16}),\n       (v_n17:User {node_id: \"n17\", score: 131849.10988, flag: -690458.173755, rank: -838029980924434963, active: -897492.734017, title: -400110.067563, weight: true, level: \"rVq\", ratio: true, subgraph_id: 17}),\n       (v_n18:User:Resource {node_id: \"n18\", active: \"hQ\", flag: \"IbHk3y\", category: false, score: \"z\", rank: false, cost: \"MXT46XKY\", version: -1772203470454725177, level: true, ratio: -2497905398615177897, subgraph_id: 18}),\n       (v_n19:Group:Asset:Entity {node_id: \"n19\", weight: 871026.427496, active: \"uF8qhHD\", tag: -677390.299081, level: false, ratio: 2900644066810607950, subgraph_id: 19}),\n       (v_n20:Entity:Action:Asset {node_id: \"n20\", active: true, flag: -761637.201237, weight: \"PbgRqeRP\", tag: false, category: 276135.927961, title: \"NuNQO\", subgraph_id: 20}),\n       (v_n21:Action {node_id: \"n21\", level: -4554054827228292732, rank: true, weight: -222401839085027313, tag: \"tTeAO4gYzZyB\", ratio: 4183894886534760402, flag: \"JXMJ5KEUA\", title: -2076363209004613870, subgraph_id: 21}),\n       (v_n22:Asset:Action:Resource {node_id: \"n22\", weight: false, version: 603650.43808, rank: false, category: false, ratio: -633784.916423, flag: false, level: 802105.474145, subgraph_id: 22}),\n       (v_n23:User:Entity:Action {node_id: \"n23\", title: -133900.80043, flag: true, score: \"BgikxMnBpmf\", rank: -3813843158033897520, version: \"8CfOiwxESwG\", level: -2054169433072258346, ratio: false, subgraph_id: 23}),\n       (v_n24:Entity {node_id: \"n24\", score: -4496346644537429336, ratio: -192659.681999, version: -1354136220264569195, tag: \"HS6FVNruzaHV\", cost: 252891.039793, subgraph_id: 24}),\n       (v_n25:User:Tag {node_id: \"n25\", rank: \"ZB6lwdt2FSS\", title: \"Zl7Wep\", flag: 2622511867079838718, weight: \"QugW12e\", active: \"KqKJABalJ\", tag: -759803.581187, ratio: \"Wp3iB8H1\", level: \"BdwpRok8A8S\", score: \"7XHWIsmJSvMS\", subgraph_id: 25}),\n       (v_n26:Asset:User:Event {node_id: \"n26\", cost: -812721.933574, flag: -2364609270184953889, ratio: \"nTR3\", version: \"yY4TZ2\", category: -326680.478209, score: -845735.49775, level: \"EsllDZIFr\", weight: \"sNEx\", rank: 138430.903179, title: \"5HXatTAvZT\", subgraph_id: 26}),\n       (v_n27:Resource:Tag:Action {node_id: \"n27\", score: 1541561772733419525, level: 584775.657744, active: 3583144695588008671, cost: -3478951515536692432, title: -800453.060337, tag: false, category: 808547.840058, weight: true, rank: -3061428046886064053, version: \"CaXes\", subgraph_id: 27}),\n       (v_n28:Tag:Group:Entity {node_id: \"n28\", level: false, active: true, cost: -3878612095806087656, weight: 347986140914388483, version: 1254752361374592744, subgraph_id: 28}),\n       (v_n29:Group:Tag:Asset {node_id: \"n29\", score: -873832.492212, category: \"OguN4gNZ\", version: 261393.007411, active: false, rank: 4319923078509558162, tag: \"don\", cost: \"x2\", ratio: 195735.871517, subgraph_id: 29}),\n       (v_n30:User {node_id: \"n30\", flag: 311318.699811, weight: \"rNf\", tag: -2616392840810892812, active: -3817466543073544828, rank: -967772.132646, ratio: 636588.350917, subgraph_id: 30}),\n       (v_n31:Event:Entity {node_id: \"n31\", active: -947021182139965280, category: -871200.330638, version: 143513.429309, score: -2586744741883471432, tag: 569395.58492, level: true, rank: \"dt\", flag: 899008.681889, cost: true, subgraph_id: 31}),\n       (v_n32:Event:Action {node_id: \"n32\", tag: 4001203581900684895, version: \"d0AcpGn\", active: -4358798976715494654, title: \"d2cSE\", category: false, ratio: 42425.012323, rank: -492970.98517, level: -1954616426399290555, flag: false, subgraph_id: 32}),\n       (v_n33:Asset {node_id: \"n33\", weight: \"OpvHXuQISqRD\", rank: \"jq\", version: \"U\", flag: true, active: 558508.26378, cost: \"TgTnLCl3\", subgraph_id: 33}),\n       (v_n34:Resource:Action {node_id: \"n34\", score: \"m\", level: false, weight: -1733967667587298755, category: 125190.7113, title: \"J\", active: 365106.044443, ratio: true, subgraph_id: 34}),\n       (v_n35:Event:User {node_id: \"n35\", tag: 62968.575131, ratio: true, cost: 131976.970535, title: 2912497016135078947, active: \"LIOWKxBDl\", flag: false, score: false, weight: \"LFzNdk1unv\", category: -3929848463647759550, subgraph_id: 35}),\n       (v_n36:Group:User {node_id: \"n36\", title: false, category: -118773.862388, cost: false, version: -911890.200092, rank: -494666.283302, active: -187934.04626, subgraph_id: 36}),\n       (v_n37:Entity:Group:Asset {node_id: \"n37\", category: \"ym2Fx\", tag: 606208.908611, cost: 4522368176796769035, weight: false, level: 1742552880973142865, flag: -304092.170974, active: \"gIJ9G\", score: -259337.458465, ratio: \"DxgepOCy\", title: 2905587736071802081, subgraph_id: 37}),\n       (v_n38:Event:Resource:Entity {node_id: \"n38\", rank: false, title: \"s9fgt\", category: 817617315205208199, level: 269939.202328, weight: true, tag: -415558.514055, active: -355274310719869237, subgraph_id: 38}),\n       (v_n39:Asset:Event:Resource {node_id: \"n39\", cost: false, version: -3707398113338303992, rank: \"GQK1fHzM\", title: 2304794910273543458, tag: -728598.136683, active: -2591868730354026075, weight: false, category: 700780.583123, ratio: -968439807677769365, subgraph_id: 39}),\n       (v_n40:Entity:Event {node_id: \"n40\", category: \"5jm6UiJ9VK\", tag: 1662622975465361595, ratio: false, active: true, title: false, level: \"c8Cagkg\", version: false, subgraph_id: 40}),\n       (v_n41:Resource:Asset {node_id: \"n41\", title: -4014600812013775222, score: false, rank: true, active: false, category: false, ratio: -2298377645348611848, weight: 473184.691941, level: \"9w1SnNn7nw2\", flag: -167663.167541, subgraph_id: 41}),\n       (v_n42:Asset:Event {node_id: \"n42\", level: true, title: \"fMAu08\", flag: \"4OC\", active: 124106.481535, weight: true, version: false, ratio: \"0jNJIMnl\", tag: \"ZdZwbXRROU0\", category: true, subgraph_id: 42}),\n       (v_n43:Resource:Tag {node_id: \"n43\", active: true, tag: true, cost: 442280.896132, rank: -3949145072864627407, category: -4084472039477037699, level: \"Mxm92meeJg\", title: true, subgraph_id: 43}),\n       (v_n44:Tag {node_id: \"n44\", tag: 3989980869997341107, version: false, title: false, score: 490288.938966, weight: true, flag: \"2soE68\", level: -492678.490564, category: true, subgraph_id: 44}),\n       (v_n45:Tag {node_id: \"n45\", ratio: \"gGg3C75\", cost: \"hiwEDIlULnDA\", rank: -3577966871791593291, tag: 286141.811612, active: \"5pMBeLMK\", weight: false, flag: 861982.550225, subgraph_id: 45}),\n       (v_n46:Asset:Tag {node_id: \"n46\", version: \"lutJYEZoY\", ratio: -1276723426108264249, level: -3435117586637274136, active: \"CxVYAqV\", cost: \"DpT2U\", flag: false, tag: -4062497178910448450, rank: \"7Um9cTmRj\", category: 2001740835175857904, title: false, subgraph_id: 46}),\n       (v_n47:User:Entity {node_id: \"n47\", ratio: 3760356295059178353, weight: 839169.643239, version: \"XOZHG\", flag: 1202711788007847834, score: true, active: \"bWvf\", level: 4386794806140799556, title: 288578.752659, cost: \"UN5j\", subgraph_id: 47}),\n       (v_n48:Tag {node_id: \"n48\", score: \"0HUt0t\", title: 521810.017728, tag: true, level: -2986838917619052477, version: \"Wa1g2\", cost: -1366328190046722710, flag: -82086.178415, subgraph_id: 48}),\n       (v_n49:Asset {node_id: \"n49\", rank: true, tag: -641464.398178, score: \"dgKfxY4\", title: 604801.04474, level: 1865065226738303762, active: true, flag: 28156.604078, weight: false, subgraph_id: 49}),\n       (v_n50:Action:Asset {node_id: \"n50\", cost: false, category: true, tag: -281693.984577, version: false, title: -847045.718708, ratio: \"vqPBG\", weight: true, subgraph_id: 50}),\n       (v_n51:Resource:Entity:User {node_id: \"n51\", tag: true, category: 475829.270298, rank: 893636.883006, level: \"8ZY8qnc7WiQT\", title: true, active: \"WrfDZZsAF5\", subgraph_id: 51}),\n       (v_n52:Tag {node_id: \"n52\", cost: \"AbUDcGnM\", score: true, active: 2219229178114038584, version: true, flag: false, weight: 989152.857604, subgraph_id: 52}),\n       (v_n53:Resource:Entity {node_id: \"n53\", rank: -2705849917573530039, level: true, weight: \"2kxnqBP1\", version: 2321812623136929506, score: \"8I3fKkna\", tag: \"5hCc\", category: 3492433770607527797, active: -4075752981028631723, subgraph_id: 53}),\n       (v_n54:Event {node_id: \"n54\", flag: \"ERyXRbGNeVA\", rank: -739920.765171, level: -2140306790021097198, tag: true, cost: 980739.25811, ratio: -1195063682031030171, score: true, subgraph_id: 54}),\n       (v_n55:User:Entity {node_id: \"n55\", ratio: 3030169006787669394, title: 95860.198334, tag: -3626682768216405730, active: false, level: \"p2Ib\", score: \"U67\", category: -373224889114394285, rank: \"0L\", flag: true, subgraph_id: 55}),\n       (v_n56:Asset:Action:User {node_id: \"n56\", active: false, score: true, cost: \"wh\", category: 3125389165949804835, tag: -363224.17948, subgraph_id: 56}),\n       (v_n57:Entity {node_id: \"n57\", score: \"iXwDLCuBevmx\", ratio: -37221.478864, title: \"ZccKSIWxfMs\", category: true, tag: -2602234496254330620, active: \"Ed\", flag: 992494.27297, subgraph_id: 57}),\n       (v_n58:Action {node_id: \"n58\", category: true, ratio: \"ZDDwOihTtph\", rank: 3149778944394354456, flag: 677939.904366, version: false, level: \"ZGfeE\", cost: true, subgraph_id: 58}),\n       (v_n59:Action:Entity {node_id: \"n59\", ratio: false, category: -2499273284212841033, weight: \"UkAnklW\", score: \"Sq\", tag: true, level: \"mZYPcXn7I5\", rank: 2154243969401606968, cost: \"CcR\", subgraph_id: 59}),\n       (v_n60:Resource {node_id: \"n60\", version: 437092.858024, level: 1114992838732546389, score: \"K1kiJnN\", flag: false, tag: -214192.854189, title: -151968.354995, subgraph_id: 60}),\n       (v_n61:Tag {node_id: \"n61\", level: \"WrO\", weight: false, category: \"AfJSj4NdBsp\", cost: -422572.247729, ratio: \"GjCCL\", flag: \"7zQTvkHQCK\", rank: \"enizOGB2bx\", score: \"FS9p4u\", tag: 4461155686197250232, subgraph_id: 61}),\n       (v_n62:User:Event:Action {node_id: \"n62\", ratio: false, rank: \"gs\", active: 1519599685113826018, cost: -1503131639320624608, weight: 205532.775779, level: \"SuH\", title: \"17a4\", category: \"Jyd\", subgraph_id: 62}),\n       (v_n63:Entity:Asset:Event {node_id: \"n63\", active: -303668.192579, category: \"OfpKZMFcAJIm\", cost: \"Sv0xQiRCD7\", flag: -360327567686349173, level: -4453449931996598594, score: \"WNiiHX\", title: -1102751283142863322, subgraph_id: 63}),\n       (v_n64:Asset:Event {node_id: \"n64\", active: 1149183057393268936, category: \"bUUNZi\", score: 962697.320188, version: -2278617994855608975, rank: -316445.543271, weight: 729086.069924, cost: 317427.572589, tag: \"Ym97NwZ5r\", title: 102792.490878, flag: false, subgraph_id: 64}),\n       (v_n65:Event {node_id: \"n65\", cost: -2310675727104634074, active: -2049821765049119066, flag: \"axDJ\", weight: 809611585152423835, category: -777819.461582, score: 3653975452610696338, rank: \"ec21lbfvO\", title: -16924.987754, subgraph_id: 65}),\n       (v_n66:Tag {node_id: \"n66\", score: true, category: true, weight: \"E6o\", active: 154026.143598, flag: false, subgraph_id: 66}),\n       (v_n67:Event:Group:Entity {node_id: \"n67\", cost: \"7D6WtcgS9REe\", rank: \"oqiLM4FHyYJ5\", ratio: \"lx85L9UR\", flag: true, tag: 2135662052086048144, active: \"ddm\", subgraph_id: 67}),\n       (v_n68:Action:User {node_id: \"n68\", level: -524697.67928, title: -1323144404807362056, category: \"4optw\", version: -223954.247734, rank: -77795.683506, weight: false, subgraph_id: 68}),\n       (v_n69:User {node_id: \"n69\", weight: true, ratio: -249195.116515, title: 227752.158086, tag: 947423.412092, rank: 6256896924020649, score: \"Wp\", version: false, cost: false, subgraph_id: 69}),\n       (v_n70:Asset:Tag:Action {node_id: \"n70\", title: false, tag: \"f5rYwXMqE\", ratio: true, version: \"7F3XocRb\", rank: -448455.130679, score: \"OY2Qe\", category: \"zAMh4ybt3\", flag: -199211.012912, subgraph_id: 70}),\n       (v_n71:Tag:Resource {node_id: \"n71\", active: -995101.795508, weight: -495531235742159328, score: -370220.719094, tag: -3524217097514867623, title: \"9\", category: \"bv\", version: 4544895065169375860, level: false, subgraph_id: 71}),\n       (v_n72:Group:Asset {node_id: \"n72\", tag: \"8p\", rank: true, version: \"0zNX1m9k\", level: -331865.491456, ratio: -684456.4005, subgraph_id: 72}),\n       (v_n73:Asset:Event {node_id: \"n73\", flag: \"SC\", weight: -993709.908887, rank: 2228264972874890283, active: -802197.532451, ratio: 281609.606325, cost: -275399.994189, subgraph_id: 73}),\n       (v_n74:Event {node_id: \"n74\", version: -139550.021099, weight: \"Prle3UvrPhE\", rank: \"6LeeWoper\", category: true, flag: -90846084819799099, level: \"ZQ\", ratio: -214061.238534, score: -2422129487665236986, cost: false, tag: \"US\", subgraph_id: 74}),\n       (v_n75:User {node_id: \"n75\", cost: \"NEIYaOXN7\", level: -543042.395125, title: 2372290297117807406, weight: false, score: 666713.07855, flag: -2273876558091647205, active: -420707.005183, ratio: 3642029165132707558, version: true, category: \"cvSXg1gd\", subgraph_id: 75}),\n       (v_n76:Group:Resource:User {node_id: \"n76\", ratio: \"Me9rBOpE\", rank: \"EGYmA3\", version: -2460220549334785152, active: -2965128455574379829, level: true, title: 60429.230347, score: 336120.276786, subgraph_id: 76}),\n       (v_n77:Tag {node_id: \"n77\", score: 342712.693823, active: -380855.141318, level: true, weight: 797708544647928844, tag: 2630087458384558186, ratio: 4289910462871925747, rank: -187429.219292, flag: 994269.125563, subgraph_id: 77}),\n       (v_n78:Tag {node_id: \"n78\", score: true, cost: \"Uz0\", level: \"rx3o\", version: true, ratio: \"CxPnaWwsDzjZ\", category: \"AW4Wr\", subgraph_id: 78}),\n       (v_n0)-[:CONTAINS {tag: false, ratio: \"foCKwf7cyvW\"}]->(v_n1),\n       (v_n0)-[:TRIGGERS {category: true, level: true, title: -2183508804604946270}]->(v_n3),\n       (v_n0)-[:RELATES_TO {title: false}]->(v_n4),\n       (v_n0)-[:TRIGGERS]->(v_n13),\n       (v_n0)-[:OWNS {rank: 316906.629095}]->(v_n14),\n       (v_n0)-[:RELATES_TO {level: 218401.746233, tag: 1528936964460229533, version: 3088103777262651525}]->(v_n17),\n       (v_n0)-[:TRIGGERS]->(v_n18),\n       (v_n0)-[:RELATES_TO {active: false, title: 978912.9272}]->(v_n21),\n       (v_n0)-[:FOLLOWS {rank: 478950.899389, tag: \"XkNb4T\", ratio: false}]->(v_n24),\n       (v_n0)-[:TARGETS {ratio: true}]->(v_n27),\n       (v_n0)-[:CONTAINS {cost: 1206005017883691751, flag: \"0W\"}]->(v_n32),\n       (v_n0)-[:TRIGGERS {level: 150900.922889, version: 355782797087410633, flag: -262024643398735965}]->(v_n35),\n       (v_n0)-[:TRIGGERS]->(v_n40),\n       (v_n0)-[:FOLLOWS]->(v_n46),\n       (v_n0)-[:OWNS]->(v_n47),\n       (v_n0)-[:RELATES_TO {flag: 3118490482761533879, rank: 113612462323589698, category: \"7wu79lAuDn\"}]->(v_n51),\n       (v_n0)-[:TARGETS]->(v_n54),\n       (v_n0)-[:REL {active: true}]->(v_n58),\n       (v_n0)-[:FOLLOWS {version: \"2a5p14Y8A\"}]->(v_n64),\n       (v_n0)-[:OWNS {ratio: -4237488277580499033, flag: false, rank: 2210352548493035543}]->(v_n67),\n       (v_n0)-[:LINKS {category: \"q\", score: -48900.487698, version: 281762324930099171}]->(v_n72),\n       (v_n0)-[:TRIGGERS]->(v_n73),\n       (v_n0)-[:OWNS]->(v_n76),\n       (v_n0)-[:FOLLOWS {title: 2904411696872192410, weight: -3583367858376265244, version: false}]->(v_n77),\n       (v_n1)-[:FOLLOWS {title: -412898.536862, level: \"YVTTpyDU\"}]->(v_n5),\n       (v_n1)-[:OWNS {score: \"XhdzPyJ2q\"}]->(v_n9),\n       (v_n1)-[:RELATES_TO]->(v_n10),\n       (v_n1)-[:TRIGGERS {score: \"isKx\", active: -2573503023541784249, title: -617877.280698}]->(v_n13),\n       (v_n1)-[:TARGETS {score: false, ratio: 1390977962692264179}]->(v_n17),\n       (v_n1)-[:CONTAINS {rank: \"cZl9QT0\", tag: \"RHNMCHpyq\", cost: -461310.160662}]->(v_n19),\n       (v_n1)-[:LINKS {weight: true, title: 876787.252198}]->(v_n22),\n       (v_n1)-[:TRIGGERS {ratio: -1070219491121817611, category: \"K8\", rank: false}]->(v_n25),\n       (v_n1)-[:TARGETS {flag: -860611.377504}]->(v_n30),\n       (v_n1)-[:LINKS {category: \"D2rgo\"}]->(v_n32),\n       (v_n1)-[:TARGETS]->(v_n33),\n       (v_n1)-[:REL {tag: \"HD1\"}]->(v_n39),\n       (v_n1)-[:RELATES_TO {rank: 724165.623737}]->(v_n40),\n       (v_n1)-[:REL {cost: true, score: -562077178714509115}]->(v_n41),\n       (v_n1)-[:LINKS {category: 2532688424594771333}]->(v_n45),\n       (v_n1)-[:RELATES_TO {category: 30034.79985, flag: -2282885596134355235}]->(v_n50),\n       (v_n1)-[:OWNS {weight: 738640.149023, score: \"AYF\"}]->(v_n53),\n       (v_n1)-[:TRIGGERS {tag: 762132.252346, title: true, weight: -263278.55211}]->(v_n60),\n       (v_n1)-[:OWNS {score: -4303000315466479559}]->(v_n61),\n       (v_n1)-[:TRIGGERS {flag: \"HrQMzf\", rank: -631295.017251}]->(v_n62),\n       (v_n1)-[:REL {version: \"1Yw\"}]->(v_n65),\n       (v_n1)-[:OWNS {active: -476479.957929, ratio: -2494995906364427411, version: -373402556018851139}]->(v_n66),\n       (v_n2)-[:RELATES_TO {rank: \"GzbIu\", title: -645055.35089, level: 85349.332598}]->(v_n8),\n       (v_n2)-[:CONTAINS]->(v_n13),\n       (v_n2)-[:REL]->(v_n15),\n       (v_n2)-[:TRIGGERS {rank: 989397.101173, version: 2110988803295902674, category: -2983360722348395943}]->(v_n21),\n       (v_n2)-[:OWNS]->(v_n24),\n       (v_n2)-[:OWNS]->(v_n30),\n       (v_n2)-[:OWNS]->(v_n33),\n       (v_n2)-[:TARGETS {title: false}]->(v_n34),\n       (v_n2)-[:TARGETS {version: false, rank: -931013.175767, flag: \"C7R4lp\"}]->(v_n39),\n       (v_n2)-[:FOLLOWS {flag: true}]->(v_n41),\n       (v_n2)-[:TARGETS {cost: 4278736867981886817, title: true}]->(v_n48),\n       (v_n2)-[:TRIGGERS {ratio: true}]->(v_n55),\n       (v_n2)-[:FOLLOWS {cost: -4322740076908587047, flag: -350773.951227}]->(v_n56),\n       (v_n2)-[:REL {active: -1112002939803095457, tag: 942303.431773}]->(v_n60),\n       (v_n2)-[:TARGETS {active: -542336.707183}]->(v_n62),\n       (v_n2)-[:OWNS]->(v_n68),\n       (v_n2)-[:CONTAINS {score: -3078176191373907642}]->(v_n69),\n       (v_n2)-[:REL {score: -4032311416018135413, version: 1322735405983916373}]->(v_n70),\n       (v_n2)-[:LINKS]->(v_n72),\n       (v_n2)-[:TRIGGERS {ratio: 831667.971375, level: \"Y\", active: true}]->(v_n73),\n       (v_n2)-[:TARGETS {score: 192597.05275}]->(v_n74),\n       (v_n2)-[:FOLLOWS]->(v_n75),\n       (v_n3)-[:RELATES_TO {flag: false, rank: -727794.292916, cost: false}]->(v_n13),\n       (v_n3)-[:OWNS {weight: \"E\", active: -610664.297719}]->(v_n14),\n       (v_n3)-[:CONTAINS {score: true}]->(v_n23),\n       (v_n3)-[:LINKS {weight: 164964.224869, version: \"FXHP2C4oO\"}]->(v_n26),\n       (v_n3)-[:LINKS]->(v_n28),\n       (v_n3)-[:TRIGGERS {title: -3529468524916794461}]->(v_n32),\n       (v_n3)-[:TARGETS]->(v_n42),\n       (v_n3)-[:CONTAINS {score: \"0AI4WCe\", active: 454671.753111, level: false}]->(v_n62),\n       (v_n3)-[:REL {active: 397156.446446, tag: \"U\"}]->(v_n68),\n       (v_n3)-[:OWNS {active: true, weight: \"Y\"}]->(v_n77),\n       (v_n4)-[:OWNS]->(v_n8),\n       (v_n4)-[:OWNS {category: -963894.683315, version: false, ratio: -78176243269088876}]->(v_n11),\n       (v_n4)-[:TRIGGERS {active: 3090969399976637589, title: -714465.91452, version: true}]->(v_n18),\n       (v_n4)-[:OWNS {version: true, ratio: 4593816983354252855, cost: false}]->(v_n22),\n       (v_n4)-[:CONTAINS {cost: false}]->(v_n26),\n       (v_n4)-[:LINKS]->(v_n30),\n       (v_n4)-[:RELATES_TO {rank: true, version: 3414912501438015630}]->(v_n33),\n       (v_n4)-[:CONTAINS {weight: false, title: \"bv\"}]->(v_n45),\n       (v_n4)-[:TARGETS {cost: -924179.032819, version: false, score: -734464.024695}]->(v_n46),\n       (v_n4)-[:CONTAINS {flag: -609580.066078}]->(v_n49),\n       (v_n4)-[:TRIGGERS]->(v_n61),\n       (v_n4)-[:TRIGGERS {title: \"O43R\", rank: false}]->(v_n62),\n       (v_n4)-[:OWNS {rank: 57603.318662, version: 989235.368994}]->(v_n69),\n       (v_n4)-[:REL {version: false, title: true, active: 230757.870142}]->(v_n70),\n       (v_n4)-[:REL {cost: -154931.626256, category: -3158232943491833448}]->(v_n71),\n       (v_n4)-[:RELATES_TO {rank: 687111.123502, score: -333345.526303}]->(v_n72),\n       (v_n4)-[:LINKS]->(v_n75),\n       (v_n4)-[:RELATES_TO {flag: \"EEPCWi8Q\"}]->(v_n78),\n       (v_n5)-[:CONTAINS]->(v_n8),\n       (v_n5)-[:REL {cost: true}]->(v_n9),\n       (v_n5)-[:REL {category: 659920.566263, weight: 693010.482742, cost: \"PV6\"}]->(v_n10),\n       (v_n5)-[:OWNS]->(v_n11),\n       (v_n5)-[:OWNS {tag: true}]->(v_n21),\n       (v_n5)-[:RELATES_TO {level: true, version: 3644847972588637641}]->(v_n22),\n       (v_n5)-[:CONTAINS {title: 2595454456712947088, flag: \"oCwv\", score: -296431.276755}]->(v_n23),\n       (v_n5)-[:LINKS {cost: 2746151786410083383, category: -895884.591546}]->(v_n25),\n       (v_n5)-[:REL {cost: 2674916410715258048, title: true}]->(v_n26),\n       (v_n5)-[:REL {weight: false, flag: true}]->(v_n29),\n       (v_n5)-[:OWNS]->(v_n33),\n       (v_n5)-[:LINKS {cost: 2678775610558449351, category: -3313795621679329609}]->(v_n41),\n       (v_n5)-[:OWNS {title: -2808089459644805032, ratio: -69482.849597, rank: false}]->(v_n43),\n       (v_n5)-[:FOLLOWS {category: true, ratio: true, title: -3853316932089904396}]->(v_n45),\n       (v_n5)-[:CONTAINS]->(v_n48),\n       (v_n5)-[:TRIGGERS]->(v_n63),\n       (v_n5)-[:TRIGGERS {active: false}]->(v_n70),\n       (v_n5)-[:TRIGGERS {ratio: 61599860279981065, weight: 749822.282176}]->(v_n72),\n       (v_n6)-[:OWNS]->(v_n8),\n       (v_n6)-[:LINKS {version: \"LRmkGriQ\", category: \"f73x\"}]->(v_n9),\n       (v_n6)-[:OWNS {flag: \"4g\"}]->(v_n11),\n       (v_n6)-[:OWNS {category: \"TBOZL\"}]->(v_n13),\n       (v_n6)-[:LINKS {category: -122460.811386, level: \"h8z\", rank: -491809.676896}]->(v_n21),\n       (v_n6)-[:OWNS {tag: false, ratio: \"Zzx8p\", active: false}]->(v_n32),\n       (v_n6)-[:OWNS {flag: -936726.241327, active: 555261.670967, score: \"mDBsnSqc\"}]->(v_n33),\n       (v_n6)-[:RELATES_TO {category: \"Sv\", tag: \"HGvOC8vI\"}]->(v_n38),\n       (v_n6)-[:LINKS {cost: \"D\", level: \"Q3OfonnLr\"}]->(v_n44),\n       (v_n6)-[:TRIGGERS {active: \"u0V\"}]->(v_n53),\n       (v_n6)-[:OWNS]->(v_n54),\n       (v_n6)-[:RELATES_TO {category: -774532.327024, score: -4512312723863593497}]->(v_n67),\n       (v_n6)-[:REL {ratio: \"WQ4XbhhFOL\", weight: true, tag: 164610.735268}]->(v_n72),\n       (v_n6)-[:FOLLOWS]->(v_n75),\n       (v_n6)-[:CONTAINS {ratio: 3199543982199817883, rank: 349752.306995, category: 786933.099809}]->(v_n76),\n       (v_n6)-[:FOLLOWS {tag: 3427228112280688308, level: \"0wS6MtGT6hdt\"}]->(v_n78),\n       (v_n7)-[:CONTAINS {active: true, title: -1560056713591874306}]->(v_n17),\n       (v_n7)-[:TRIGGERS]->(v_n22),\n       (v_n7)-[:REL {rank: 447660038206123488, score: 2051867077251402946, weight: -955537376129279047}]->(v_n25),\n       (v_n7)-[:CONTAINS {cost: true, rank: -467333.165417, version: false}]->(v_n26),\n       (v_n7)-[:CONTAINS {rank: true, level: 3509435214536373648}]->(v_n27),\n       (v_n7)-[:LINKS {level: -335212806139781403, category: 3125573624902276709, flag: \"kLx\"}]->(v_n29),\n       (v_n7)-[:REL {flag: false}]->(v_n33),\n       (v_n7)-[:TRIGGERS {version: -728021.538299, rank: \"hieARw\", score: 727242.114395}]->(v_n34),\n       (v_n7)-[:OWNS {flag: \"eNK5qT\", version: true}]->(v_n38),\n       (v_n7)-[:OWNS {rank: false, score: 547856.163627, cost: 681423.417298}]->(v_n44),\n       (v_n7)-[:REL {score: 287992885504509298, version: 385165902975007930, title: -270055.174286}]->(v_n45),\n       (v_n7)-[:LINKS]->(v_n54),\n       (v_n7)-[:RELATES_TO]->(v_n55),\n       (v_n7)-[:CONTAINS {score: true, level: 899161.244977}]->(v_n65),\n       (v_n7)-[:CONTAINS {score: false, category: \"90qMsE\"}]->(v_n66),\n       (v_n7)-[:TARGETS {tag: -3643446784481035894, category: 228341.740982}]->(v_n73),\n       (v_n7)-[:CONTAINS {version: true, tag: \"SNPh\"}]->(v_n76),\n       (v_n7)-[:TRIGGERS {score: false, flag: -3945395993836006896}]->(v_n78),\n       (v_n8)-[:TRIGGERS {flag: true, ratio: 885964.56342}]->(v_n9),\n       (v_n8)-[:FOLLOWS {score: 4015398013850984831}]->(v_n10),\n       (v_n8)-[:RELATES_TO]->(v_n14),\n       (v_n8)-[:REL {level: -3743983238396966373}]->(v_n15),\n       (v_n8)-[:LINKS {category: 937125.204633}]->(v_n23),\n       (v_n8)-[:REL {cost: \"Px2p\", ratio: 860222896152275192}]->(v_n33),\n       (v_n8)-[:CONTAINS {title: -1724304279329829301, level: false, score: \"jYsIwxVJ9G0\"}]->(v_n37),\n       (v_n8)-[:FOLLOWS {title: \"n\"}]->(v_n43),\n       (v_n8)-[:FOLLOWS {score: -630441.607418, ratio: 1745689054706755126}]->(v_n44),\n       (v_n8)-[:CONTAINS]->(v_n48),\n       (v_n8)-[:TRIGGERS {tag: \"pGXtd2\"}]->(v_n50),\n       (v_n8)-[:TARGETS]->(v_n54),\n       (v_n8)-[:TRIGGERS {category: true}]->(v_n63),\n       (v_n8)-[:LINKS {level: true, cost: \"hxGxaRG1req\"}]->(v_n64),\n       (v_n8)-[:RELATES_TO {category: \"GyGBBiET\", title: \"ka\", tag: -398113.128479}]->(v_n78),\n       (v_n9)-[:FOLLOWS {score: \"x\", cost: \"CnHR\", level: 453337.105943}]->(v_n10),\n       (v_n9)-[:CONTAINS]->(v_n13),\n       (v_n9)-[:REL {version: 257870.303226}]->(v_n15),\n       (v_n9)-[:RELATES_TO {weight: -325238.013005, flag: 3149122490580782170, score: false}]->(v_n21),\n       (v_n9)-[:TARGETS]->(v_n25),\n       (v_n9)-[:FOLLOWS {tag: \"AVW0SUpa\", flag: -4521435960167239490, rank: 1976872271513509144}]->(v_n30),\n       (v_n9)-[:RELATES_TO]->(v_n33),\n       (v_n9)-[:TRIGGERS]->(v_n35),\n       (v_n9)-[:FOLLOWS {active: 3316155767870281204}]->(v_n37),\n       (v_n9)-[:LINKS {weight: -3272111566456490168, flag: -1878555546266457104, category: -1000156114981634027}]->(v_n40),\n       (v_n9)-[:OWNS]->(v_n45),\n       (v_n9)-[:CONTAINS]->(v_n48),\n       (v_n9)-[:TARGETS]->(v_n62),\n       (v_n9)-[:RELATES_TO {category: false, level: -429723.043626, weight: -788635.796058}]->(v_n67),\n       (v_n9)-[:LINKS {active: 882450973708503798, ratio: 2506899137208782523, version: 127105.214615}]->(v_n69),\n       (v_n9)-[:LINKS {level: \"oH76\"}]->(v_n75),\n       (v_n9)-[:CONTAINS]->(v_n78),\n       (v_n10)-[:CONTAINS]->(v_n11),\n       (v_n10)-[:TRIGGERS {level: true, active: true, flag: \"yCA7RnO1E4Sq\"}]->(v_n21),\n       (v_n10)-[:REL {weight: false}]->(v_n22),\n       (v_n10)-[:TARGETS {cost: \"KJZ\", weight: 1441876615222232424}]->(v_n25),\n       (v_n10)-[:LINKS]->(v_n26),\n       (v_n10)-[:OWNS {weight: -2046345250752797264}]->(v_n29),\n       (v_n10)-[:REL {version: 779319454525650917, tag: true, title: \"kvuAHlFP8\"}]->(v_n37),\n       (v_n10)-[:TRIGGERS {tag: 2548893779576807132, version: 964575.112478, level: \"JDkI\"}]->(v_n39),\n       (v_n10)-[:TARGETS {version: \"q\", tag: -720024326334563426, flag: true}]->(v_n46),\n       (v_n10)-[:LINKS {level: -3054657922198883639, title: -29691.60962}]->(v_n48),\n       (v_n10)-[:TRIGGERS {weight: 2490032083578945347, category: 2478449972111309124, flag: \"jv9Sg\"}]->(v_n52),\n       (v_n10)-[:RELATES_TO {rank: -3732222432936075856}]->(v_n53),\n       (v_n10)-[:REL {weight: 254730961337892187, ratio: \"VPurThM2V\", title: true}]->(v_n54),\n       (v_n10)-[:TARGETS {weight: 999264.251049, version: 3909108947177200440}]->(v_n57),\n       (v_n10)-[:CONTAINS {flag: 591723.76388}]->(v_n60),\n       (v_n10)-[:TRIGGERS {level: -708028.027498, title: \"UaHtjYxYr\"}]->(v_n61),\n       (v_n10)-[:FOLLOWS {title: 821366.661394, score: \"k\", level: true}]->(v_n64),\n       (v_n10)-[:REL {rank: \"d\", score: \"ayQ\"}]->(v_n72),\n       (v_n10)-[:OWNS {ratio: -77565.720887, version: -3501290520260166112, score: 301572618558739516}]->(v_n75),\n       (v_n10)-[:REL {level: true, active: \"EldOw39nxe\"}]->(v_n78),\n       (v_n11)-[:FOLLOWS {active: -682660.428843, category: 651297.175709, flag: true}]->(v_n12),\n       (v_n11)-[:OWNS]->(v_n15),\n       (v_n11)-[:TARGETS {cost: -477330.036488}]->(v_n18),\n       (v_n11)-[:REL {cost: 3831624222812037666, ratio: -10324887558054641, category: \"aU2818Gm\"}]->(v_n23),\n       (v_n11)-[:LINKS {version: -289217.518232, ratio: true}]->(v_n27),\n       (v_n11)-[:REL]->(v_n28),\n       (v_n11)-[:FOLLOWS {ratio: true, category: -593191.676815, level: -148807.147035}]->(v_n29),\n       (v_n11)-[:LINKS {ratio: true}]->(v_n39),\n       (v_n11)-[:CONTAINS {weight: -1826300302965857774, title: 3395658085447309743}]->(v_n40),\n       (v_n11)-[:RELATES_TO {level: -229552518547093585, version: \"lk\"}]->(v_n41),\n       (v_n11)-[:TARGETS]->(v_n52),\n       (v_n11)-[:TARGETS {tag: true, category: false}]->(v_n67),\n       (v_n11)-[:FOLLOWS {score: -3245295214432291144, tag: \"ETF\"}]->(v_n75),\n       (v_n12)-[:LINKS {level: false, cost: -264942.070803, rank: \"2ko\"}]->(v_n19),\n       (v_n12)-[:RELATES_TO]->(v_n20),\n       (v_n12)-[:OWNS]->(v_n24),\n       (v_n12)-[:LINKS {active: true, flag: 552857.708644, version: 208306.203601}]->(v_n25),\n       (v_n12)-[:TARGETS {flag: false, level: 1328967602505315539}]->(v_n27),\n       (v_n12)-[:REL {tag: 2297018791209196383}]->(v_n32),\n       (v_n12)-[:TRIGGERS {flag: 3121684875783641933, ratio: -465791948824832898}]->(v_n38),\n       (v_n12)-[:CONTAINS {ratio: -3559104324246539104, score: -3469147875761854945}]->(v_n40),\n       (v_n12)-[:OWNS {tag: \"jLGnWBwvOKI\", weight: 1530128767454931213, ratio: 1112864205573178954}]->(v_n56),\n       (v_n12)-[:REL]->(v_n59),\n       (v_n12)-[:TRIGGERS]->(v_n60),\n       (v_n12)-[:FOLLOWS {title: -852058.317935}]->(v_n63),\n       (v_n12)-[:LINKS]->(v_n64),\n       (v_n12)-[:TRIGGERS {level: \"Ya4HIXfWsmR\", score: 519385.03324}]->(v_n76),\n       (v_n13)-[:LINKS {active: 324559.333592, version: true}]->(v_n16),\n       (v_n13)-[:REL]->(v_n19),\n       (v_n13)-[:REL {weight: \"5\", version: true, flag: \"IHUgTyKvL7J\"}]->(v_n20),\n       (v_n13)-[:FOLLOWS {rank: 128041118452860951, active: -419917587443360517, version: -273233.790805}]->(v_n22),\n       (v_n13)-[:RELATES_TO {score: 332418.805554, cost: -277870.597473, version: \"gM\"}]->(v_n24),\n       (v_n13)-[:RELATES_TO {flag: 284179.704953, title: -892066.419608}]->(v_n31),\n       (v_n13)-[:CONTAINS]->(v_n39),\n       (v_n13)-[:TARGETS]->(v_n51),\n       (v_n13)-[:TARGETS]->(v_n54),\n       (v_n13)-[:FOLLOWS {title: true, cost: -1928649382997944291, rank: false}]->(v_n57),\n       (v_n13)-[:RELATES_TO]->(v_n58),\n       (v_n13)-[:TARGETS]->(v_n65),\n       (v_n14)-[:CONTAINS {level: true}]->(v_n18),\n       (v_n14)-[:REL {ratio: -14476.486358, rank: \"XgGG\", weight: 703221.296619}]->(v_n19),\n       (v_n14)-[:REL]->(v_n28),\n       (v_n14)-[:LINKS]->(v_n32),\n       (v_n14)-[:RELATES_TO {weight: -1408646992917170748, category: -4296900513693556399, ratio: false}]->(v_n35),\n       (v_n14)-[:OWNS {category: true, cost: \"k8LULRo\", version: 801470.691524}]->(v_n39),\n       (v_n14)-[:FOLLOWS]->(v_n44),\n       (v_n14)-[:REL]->(v_n48),\n       (v_n14)-[:CONTAINS]->(v_n51),\n       (v_n14)-[:REL {score: -311218.506659}]->(v_n52),\n       (v_n14)-[:RELATES_TO {cost: -659629.667207, ratio: -98588.340709, title: false}]->(v_n69),\n       (v_n14)-[:OWNS {ratio: true, active: true, rank: true}]->(v_n70),\n       (v_n14)-[:CONTAINS {active: 2639431040547956631}]->(v_n73),\n       (v_n15)-[:TARGETS]->(v_n19),\n       (v_n15)-[:FOLLOWS {category: 336207169122252204, active: 4491142935667934383, flag: \"zbkV8uJDWb\"}]->(v_n21),\n       (v_n15)-[:LINKS {active: \"9f\", title: \"GzossOgp\"}]->(v_n22),\n       (v_n15)-[:OWNS {weight: \"2BHblRy25kmC\", title: \"g8\", level: false}]->(v_n34),\n       (v_n15)-[:CONTAINS]->(v_n35),\n       (v_n15)-[:TARGETS]->(v_n42),\n       (v_n15)-[:FOLLOWS]->(v_n44),\n       (v_n15)-[:TARGETS {tag: true, category: false}]->(v_n46),\n       (v_n15)-[:FOLLOWS {active: -602723.355625}]->(v_n50),\n       (v_n15)-[:TARGETS {flag: false}]->(v_n55),\n       (v_n15)-[:LINKS {category: \"kGxLIHh\"}]->(v_n65),\n       (v_n15)-[:OWNS]->(v_n66),\n       (v_n16)-[:TRIGGERS {active: 224187.724161, version: 628496.888599}]->(v_n18),\n       (v_n16)-[:RELATES_TO {active: 944997.124479, version: true}]->(v_n21),\n       (v_n16)-[:RELATES_TO {score: \"od6W\", level: \"HhwGUQ\", tag: 4006545612835881066}]->(v_n27),\n       (v_n16)-[:RELATES_TO {ratio: 371790.08734}]->(v_n38),\n       (v_n16)-[:REL {ratio: false, score: -537961420301471132}]->(v_n40),\n       (v_n16)-[:FOLLOWS {cost: 168433.037488, level: -4101102657718377981, flag: true}]->(v_n46),\n       (v_n16)-[:FOLLOWS {level: -688025.587325}]->(v_n47),\n       (v_n16)-[:LINKS]->(v_n48),\n       (v_n16)-[:RELATES_TO {cost: 336129.685607, version: 544775.824337}]->(v_n49),\n       (v_n16)-[:TRIGGERS {score: -523620544360628962, ratio: \"kQ7nghWv6\", title: -2526609099695311999}]->(v_n51),\n       (v_n16)-[:LINKS {version: false}]->(v_n52),\n       (v_n16)-[:TARGETS {version: true}]->(v_n54),\n       (v_n16)-[:CONTAINS {flag: \"A50d\", cost: -372894.800416, title: -549389.201339}]->(v_n59),\n       (v_n16)-[:TARGETS]->(v_n61),\n       (v_n16)-[:RELATES_TO {flag: 573435.511722, weight: -998280925803286387, tag: 4590406966066615534}]->(v_n63),\n       (v_n16)-[:FOLLOWS {rank: true}]->(v_n64),\n       (v_n16)-[:TARGETS {category: \"ETNHOIk5Eb\"}]->(v_n72),\n       (v_n16)-[:TRIGGERS {cost: -1953472261103516516, weight: \"L\"}]->(v_n78),\n       (v_n17)-[:LINKS {cost: \"BJVd5p\", ratio: \"B0E\"}]->(v_n30),\n       (v_n17)-[:RELATES_TO]->(v_n31),\n       (v_n17)-[:CONTAINS {ratio: \"ICwV\", level: -4402307809696454197, title: 2877112678275033660}]->(v_n33),\n       (v_n17)-[:RELATES_TO]->(v_n39),\n       (v_n17)-[:TRIGGERS]->(v_n41),\n       (v_n17)-[:RELATES_TO {active: 4251583605422857005, flag: \"Z83mWQ\"}]->(v_n42),\n       (v_n17)-[:CONTAINS]->(v_n49),\n       (v_n17)-[:REL {weight: false, ratio: -604795.97718, flag: false}]->(v_n50),\n       (v_n17)-[:TARGETS {tag: \"nLB3Cr7Bm\", category: 3336587938418755978}]->(v_n54),\n       (v_n17)-[:CONTAINS {version: -2172621056610549306}]->(v_n60),\n       (v_n17)-[:FOLLOWS {score: \"PlB5qorO\", ratio: 682957.597209}]->(v_n61),\n       (v_n17)-[:REL {level: -281606.780403}]->(v_n63),\n       (v_n17)-[:REL]->(v_n68),\n       (v_n17)-[:TARGETS {active: false, weight: 728424.321674, title: \"2wmzK\"}]->(v_n70),\n       (v_n17)-[:RELATES_TO]->(v_n75),\n       (v_n18)-[:OWNS]->(v_n20),\n       (v_n18)-[:TARGETS {category: \"GR4CNykRrv\"}]->(v_n21),\n       (v_n18)-[:FOLLOWS {category: false, ratio: 568822295957154022}]->(v_n22),\n       (v_n18)-[:RELATES_TO]->(v_n34),\n       (v_n18)-[:TRIGGERS {active: true, score: \"9WCV8\"}]->(v_n41),\n       (v_n18)-[:FOLLOWS]->(v_n42),\n       (v_n18)-[:OWNS {ratio: -2185968643109134999, title: \"WZxe6R\", active: -734998.129922}]->(v_n50),\n       (v_n18)-[:RELATES_TO {active: 183331.740199}]->(v_n51),\n       (v_n18)-[:REL {tag: true, active: false, flag: -391046.242983}]->(v_n53),\n       (v_n18)-[:LINKS]->(v_n56),\n       (v_n18)-[:RELATES_TO]->(v_n58),\n       (v_n18)-[:FOLLOWS]->(v_n59),\n       (v_n18)-[:RELATES_TO {tag: \"gajaRzhbYi6\"}]->(v_n60),\n       (v_n18)-[:OWNS {weight: false}]->(v_n68),\n       (v_n18)-[:TARGETS {score: -136301.737213, version: \"U\", level: 992769099662590009}]->(v_n71),\n       (v_n18)-[:REL {flag: -919606453216456552, ratio: true}]->(v_n74),\n       (v_n18)-[:FOLLOWS {level: \"M0xwBtHneET8\"}]->(v_n76),\n       (v_n19)-[:TARGETS {weight: \"CyE\", tag: 230004.939716, score: 555366513094766955}]->(v_n23),\n       (v_n19)-[:FOLLOWS {weight: -128252391360114614, ratio: \"Je2\"}]->(v_n32),\n       (v_n19)-[:TRIGGERS]->(v_n37),\n       (v_n19)-[:CONTAINS {cost: -3125432006322812290}]->(v_n42),\n       (v_n19)-[:FOLLOWS]->(v_n43),\n       (v_n19)-[:TARGETS]->(v_n47),\n       (v_n19)-[:FOLLOWS {version: \"49eUqX9XTqh\", tag: \"N6i2UtD\"}]->(v_n50),\n       (v_n19)-[:LINKS {level: 612349.435228, score: -506190.179103, flag: false}]->(v_n51),\n       (v_n19)-[:LINKS]->(v_n53),\n       (v_n19)-[:TRIGGERS]->(v_n63),\n       (v_n19)-[:TRIGGERS {category: false, score: \"T7Jfew\", cost: -191335.946485}]->(v_n76),\n       (v_n20)-[:REL {cost: \"j4fDsjAcmf\", weight: 498395.788717}]->(v_n26),\n       (v_n20)-[:CONTAINS {active: 121256694773267036, level: 710052.789733}]->(v_n37),\n       (v_n20)-[:FOLLOWS {weight: 4270118769219049179}]->(v_n41),\n       (v_n20)-[:RELATES_TO {weight: true}]->(v_n43),\n       (v_n20)-[:RELATES_TO]->(v_n44),\n       (v_n20)-[:FOLLOWS {version: false, title: \"QpD\"}]->(v_n47),\n       (v_n20)-[:OWNS {score: \"gPm0v\"}]->(v_n49),\n       (v_n20)-[:TARGETS {ratio: true}]->(v_n56),\n       (v_n20)-[:FOLLOWS]->(v_n59),\n       (v_n20)-[:CONTAINS {version: -361515638951360629, category: 915997.631561}]->(v_n60),\n       (v_n20)-[:RELATES_TO {version: 1404674242989974210}]->(v_n65),\n       (v_n20)-[:REL]->(v_n66),\n       (v_n20)-[:FOLLOWS {rank: 454664606847591189, weight: 134232.448968, title: \"qb4F\"}]->(v_n68),\n       (v_n20)-[:REL {active: true, cost: false}]->(v_n73),\n       (v_n20)-[:CONTAINS {level: -1924044489093845929, weight: -3753973076042987931, score: -238038.695736}]->(v_n76),\n       (v_n21)-[:RELATES_TO]->(v_n24),\n       (v_n21)-[:TARGETS {version: true, title: -408462.478191}]->(v_n36),\n       (v_n21)-[:REL]->(v_n42),\n       (v_n21)-[:OWNS {version: -3935814161551614260, category: false}]->(v_n44),\n       (v_n21)-[:FOLLOWS {ratio: true}]->(v_n47),\n       (v_n21)-[:TARGETS {flag: false, score: -555561.569977}]->(v_n50),\n       (v_n21)-[:FOLLOWS {ratio: \"vNBVEqhJO1us\"}]->(v_n53),\n       (v_n21)-[:CONTAINS {ratio: \"6b\", score: -731271.705598}]->(v_n57),\n       (v_n21)-[:FOLLOWS {flag: 475171.12603, tag: \"xXkK\", score: -2171524786549494048}]->(v_n64),\n       (v_n21)-[:TARGETS]->(v_n65),\n       (v_n21)-[:LINKS]->(v_n70),\n       (v_n22)-[:TARGETS {cost: 3539948099882322242, version: -3412718426156981420}]->(v_n26),\n       (v_n22)-[:RELATES_TO {cost: \"LfnsVwZ\"}]->(v_n29),\n       (v_n22)-[:RELATES_TO]->(v_n31),\n       (v_n22)-[:RELATES_TO {score: -2605582153230939589, version: \"sd94\"}]->(v_n34),\n       (v_n22)-[:REL {tag: \"S\", flag: \"dt\"}]->(v_n35),\n       (v_n22)-[:RELATES_TO]->(v_n38),\n       (v_n22)-[:LINKS {weight: true, active: -133596.538665}]->(v_n48),\n       (v_n22)-[:RELATES_TO {tag: \"tYSy6rBfJPRC\"}]->(v_n51),\n       (v_n22)-[:CONTAINS {weight: -3442862468944752278, version: 1106908138534467975, title: 83833.451942}]->(v_n52),\n       (v_n22)-[:CONTAINS {rank: 108747.620824}]->(v_n53),\n       (v_n22)-[:CONTAINS {tag: 2583403409352906804}]->(v_n54),\n       (v_n22)-[:RELATES_TO {level: \"36p3JGGNVW\", flag: false}]->(v_n59),\n       (v_n22)-[:FOLLOWS {score: 718064.28403, level: \"2Gk\"}]->(v_n61),\n       (v_n22)-[:LINKS {weight: -301545.35708, active: \"LR\"}]->(v_n62),\n       (v_n22)-[:TARGETS {score: 1347109515976359308, weight: -61701.49413, title: false}]->(v_n63),\n       (v_n22)-[:RELATES_TO {rank: \"1o\"}]->(v_n64),\n       (v_n22)-[:RELATES_TO {tag: \"OsXldCfa4N5\", level: \"8vesn\"}]->(v_n66),\n       (v_n22)-[:TRIGGERS]->(v_n68),\n       (v_n22)-[:FOLLOWS {cost: true}]->(v_n71),\n       (v_n22)-[:REL]->(v_n72),\n       (v_n22)-[:CONTAINS {weight: \"DIBkggaif\"}]->(v_n78),\n       (v_n23)-[:TARGETS]->(v_n25),\n       (v_n23)-[:TRIGGERS {rank: -264409.854504, weight: true}]->(v_n28),\n       (v_n23)-[:FOLLOWS {version: \"jOEvoKjd\"}]->(v_n33),\n       (v_n23)-[:REL {ratio: true, flag: 1152894266228788455, cost: false}]->(v_n39),\n       (v_n23)-[:REL {cost: 3654824089209606628}]->(v_n40),\n       (v_n23)-[:FOLLOWS]->(v_n48),\n       (v_n23)-[:FOLLOWS]->(v_n51),\n       (v_n23)-[:CONTAINS]->(v_n55),\n       (v_n23)-[:CONTAINS]->(v_n56),\n       (v_n23)-[:TRIGGERS {title: -965272.039741}]->(v_n59),\n       (v_n23)-[:LINKS {category: false, active: 2069986123962136337}]->(v_n63),\n       (v_n23)-[:TRIGGERS {flag: true, score: \"cHVD6\"}]->(v_n69),\n       (v_n23)-[:FOLLOWS]->(v_n72),\n       (v_n23)-[:CONTAINS]->(v_n74),\n       (v_n23)-[:OWNS {flag: 3234348664562045127, score: \"FaIY5e3m6696\"}]->(v_n75),\n       (v_n24)-[:FOLLOWS {weight: 4365693965277445422, category: \"WMihHCryS\"}]->(v_n35),\n       (v_n24)-[:REL {tag: false, version: \"vmLUlhI\"}]->(v_n38),\n       (v_n24)-[:LINKS {active: 570190.370543}]->(v_n44),\n       (v_n24)-[:FOLLOWS]->(v_n48),\n       (v_n24)-[:OWNS]->(v_n49),\n       (v_n24)-[:OWNS {active: false, level: \"gW7ppflhnf2t\"}]->(v_n50),\n       (v_n24)-[:TARGETS {title: false}]->(v_n52),\n       (v_n24)-[:LINKS]->(v_n57),\n       (v_n24)-[:OWNS {score: 3185318589495421685, title: \"7IMBOb8qtEE\"}]->(v_n63),\n       (v_n24)-[:REL]->(v_n65),\n       (v_n24)-[:OWNS {ratio: -563527.008344, rank: -894831.599983, tag: false}]->(v_n77),\n       (v_n25)-[:REL]->(v_n27),\n       (v_n25)-[:RELATES_TO {title: -597977.466234, active: true}]->(v_n32),\n       (v_n25)-[:TARGETS {score: -534407.154782, flag: 595474.529539, level: \"V\"}]->(v_n33),\n       (v_n25)-[:CONTAINS {ratio: 306663.594786, active: \"i1tmy\"}]->(v_n45),\n       (v_n25)-[:OWNS {active: false}]->(v_n48),\n       (v_n25)-[:OWNS {flag: -2017150806845946013, tag: -562494.335076}]->(v_n53),\n       (v_n25)-[:CONTAINS]->(v_n58),\n       (v_n25)-[:OWNS {cost: 545645.335183}]->(v_n62),\n       (v_n25)-[:TARGETS {active: false, rank: \"aK4\", tag: \"IRZmhLNwWV\"}]->(v_n64),\n       (v_n25)-[:CONTAINS {version: -515216.921424, tag: -1883193987115069360}]->(v_n65),\n       (v_n25)-[:RELATES_TO]->(v_n66),\n       (v_n25)-[:CONTAINS {category: false}]->(v_n72),\n       (v_n25)-[:LINKS {title: false, weight: \"mdz57Xrld8\"}]->(v_n73),\n       (v_n26)-[:LINKS {category: -1008349502233949190, active: -581149.460764}]->(v_n40),\n       (v_n26)-[:RELATES_TO]->(v_n46),\n       (v_n26)-[:REL {category: true, score: -943730463478325870, ratio: false}]->(v_n48),\n       (v_n26)-[:FOLLOWS {rank: \"WScWfBctm\", category: -108192.504401}]->(v_n50),\n       (v_n26)-[:REL {version: \"qMdD9\", tag: \"ymWMB1xI\"}]->(v_n56),\n       (v_n26)-[:OWNS {rank: 4225031960056850802}]->(v_n59),\n       (v_n26)-[:TRIGGERS]->(v_n69),\n       (v_n26)-[:TARGETS {title: -1476794854998739718, score: false}]->(v_n70),\n       (v_n26)-[:OWNS {version: \"35k3vh\", weight: \"8p\"}]->(v_n74),\n       (v_n27)-[:REL {version: false}]->(v_n30),\n       (v_n27)-[:CONTAINS {weight: -1223375873160143379}]->(v_n33),\n       (v_n27)-[:TRIGGERS {ratio: false, cost: \"m7bazK\"}]->(v_n35),\n       (v_n27)-[:FOLLOWS {flag: false, score: -363466.365196, cost: \"ZJgof9w130\"}]->(v_n38),\n       (v_n27)-[:OWNS {tag: 3731337637084373113}]->(v_n40),\n       (v_n27)-[:LINKS]->(v_n44),\n       (v_n27)-[:TARGETS {title: 1524080053243321473}]->(v_n47),\n       (v_n27)-[:TRIGGERS]->(v_n51),\n       (v_n27)-[:REL]->(v_n55),\n       (v_n27)-[:FOLLOWS {level: -977165.073234, active: \"X9F3R\", ratio: 618024887552711058}]->(v_n57),\n       (v_n27)-[:RELATES_TO {rank: true, level: \"DA1P1z6I1h\", cost: -69402.644721}]->(v_n61),\n       (v_n27)-[:REL {category: \"ZBkE0tjjy\", level: \"yfQkgC1Y2\"}]->(v_n66),\n       (v_n27)-[:CONTAINS]->(v_n75),\n       (v_n28)-[:OWNS {version: 970857.590205, cost: -3089521816927580399}]->(v_n31),\n       (v_n28)-[:REL {title: 2645266589346520720}]->(v_n38),\n       (v_n28)-[:CONTAINS {level: 164743.341036, cost: 465679965603737855}]->(v_n47),\n       (v_n28)-[:FOLLOWS {flag: \"rnlBqtkFGj\", score: false, tag: 168603.517695}]->(v_n48),\n       (v_n28)-[:FOLLOWS {level: 3023811406875563337}]->(v_n49),\n       (v_n28)-[:LINKS {flag: \"pvaqu\", score: false, weight: true}]->(v_n50),\n       (v_n28)-[:LINKS]->(v_n63),\n       (v_n28)-[:TRIGGERS {score: \"7xMKANJZvmXE\", rank: -1718534005321855700, version: \"6VuTRU68zK8\"}]->(v_n65),\n       (v_n28)-[:RELATES_TO]->(v_n68),\n       (v_n28)-[:CONTAINS {active: \"GiY11Pb5hWY\"}]->(v_n70),\n       (v_n28)-[:OWNS {category: false}]->(v_n72),\n       (v_n28)-[:TRIGGERS {rank: 2532408979750438939, cost: \"7gqKHoH9rJe\"}]->(v_n73),\n       (v_n28)-[:FOLLOWS {category: 507705.637115, version: false, score: 912371.787584}]->(v_n76),\n       (v_n29)-[:CONTAINS {version: \"jOYjwaGtO5L\", tag: \"h\", title: -3586911238854218394}]->(v_n31),\n       (v_n29)-[:TARGETS {version: 693512.073251, ratio: \"vWioz\"}]->(v_n37),\n       (v_n29)-[:OWNS {title: \"YbY31NmfKlqY\"}]->(v_n38),\n       (v_n29)-[:REL {level: 1894765640445475779, ratio: -25110.601875, flag: -727575.756562}]->(v_n42),\n       (v_n29)-[:CONTAINS {weight: \"pg5Y\"}]->(v_n46),\n       (v_n29)-[:TRIGGERS {rank: 4523684513468834028, weight: \"Q\"}]->(v_n59),\n       (v_n29)-[:FOLLOWS {flag: 819645.978319, active: \"SgE8\"}]->(v_n70),\n       (v_n29)-[:TRIGGERS {version: \"E54\", rank: \"0BAL\"}]->(v_n71),\n       (v_n29)-[:RELATES_TO {weight: -377718.333029, rank: true}]->(v_n72),\n       (v_n29)-[:REL]->(v_n78),\n       (v_n30)-[:FOLLOWS {rank: true, flag: -573603.18934}]->(v_n36),\n       (v_n30)-[:FOLLOWS {ratio: 758116.39617}]->(v_n39),\n       (v_n30)-[:LINKS {level: false, title: \"4\"}]->(v_n42),\n       (v_n30)-[:TARGETS {title: -3721625052185536915, weight: true}]->(v_n47),\n       (v_n30)-[:TRIGGERS]->(v_n56),\n       (v_n30)-[:CONTAINS {flag: -4260868054942040929, rank: 420813.205392, level: \"2\"}]->(v_n59),\n       (v_n30)-[:TARGETS {score: -676608.499664, title: \"D\", weight: -4461753868635522567}]->(v_n63),\n       (v_n30)-[:LINKS {flag: 3888823266118244280}]->(v_n64),\n       (v_n30)-[:FOLLOWS {category: false, level: 753014.280804, weight: 363476.415893}]->(v_n66),\n       (v_n30)-[:TRIGGERS {flag: -859119.054089}]->(v_n67),\n       (v_n30)-[:OWNS {rank: -263001.317975}]->(v_n73),\n       (v_n30)-[:CONTAINS {score: \"Wm\", tag: \"hb4z\", active: 2677957652511590982}]->(v_n78),\n       (v_n31)-[:TRIGGERS {active: \"r0V1ujsO3\", tag: -1996581988594996024, version: 4068702455819719465}]->(v_n35),\n       (v_n31)-[:RELATES_TO]->(v_n42),\n       (v_n31)-[:TARGETS {rank: \"wP\", title: 354436.464817, score: false}]->(v_n43),\n       (v_n31)-[:FOLLOWS {weight: -4370636391843830173, ratio: \"gfzI2ww2giOz\"}]->(v_n45),\n       (v_n31)-[:REL]->(v_n50),\n       (v_n31)-[:CONTAINS {title: false}]->(v_n60),\n       (v_n31)-[:FOLLOWS {cost: 1431378592190251455, active: true, tag: \"EMaSnXpPQIe\"}]->(v_n67),\n       (v_n31)-[:FOLLOWS {rank: 4410541552090273518, score: 4009041619943804301}]->(v_n72),\n       (v_n31)-[:LINKS {version: \"FdnGPpk8VO\", score: 724017.400961, cost: false}]->(v_n73),\n       (v_n31)-[:TARGETS]->(v_n75),\n       (v_n32)-[:TARGETS {rank: false, score: -985755.204625}]->(v_n33),\n       (v_n32)-[:TARGETS {category: -402995.14228}]->(v_n36),\n       (v_n32)-[:CONTAINS {score: true, active: -857500.421739}]->(v_n40),\n       (v_n32)-[:OWNS {weight: -1446279955293102434, ratio: false, cost: 776893.096537}]->(v_n45),\n       (v_n32)-[:REL]->(v_n47),\n       (v_n32)-[:REL {cost: true, tag: true, active: -2782764886587180845}]->(v_n51),\n       (v_n32)-[:FOLLOWS {score: -478246.852998, active: \"TgK\"}]->(v_n52),\n       (v_n32)-[:CONTAINS {tag: \"7L\", cost: 542693.80574}]->(v_n53),\n       (v_n32)-[:REL {rank: true, tag: -1591725462802174793}]->(v_n56),\n       (v_n32)-[:TRIGGERS {rank: 113338.044745, active: \"ElBYy\", version: -3025411250093343407}]->(v_n57),\n       (v_n32)-[:REL {cost: -378179.454071, active: 47708.103958, flag: true}]->(v_n60),\n       (v_n32)-[:CONTAINS {level: true}]->(v_n68),\n       (v_n32)-[:FOLLOWS]->(v_n75),\n       (v_n32)-[:TRIGGERS {title: \"GE\", tag: 886596.828693}]->(v_n78),\n       (v_n33)-[:OWNS {level: \"wbrgrZ\", ratio: -32463.717213, cost: false}]->(v_n43),\n       (v_n33)-[:RELATES_TO {weight: true, version: 363393.023666}]->(v_n45),\n       (v_n33)-[:TARGETS]->(v_n47),\n       (v_n33)-[:TRIGGERS {title: true, ratio: -803776483063026054}]->(v_n49),\n       (v_n33)-[:TARGETS {weight: -3141711071199223002}]->(v_n51),\n       (v_n33)-[:CONTAINS]->(v_n55),\n       (v_n33)-[:TRIGGERS {category: \"Zu7t7VteyV\", ratio: false, flag: \"kVVwDF\"}]->(v_n63),\n       (v_n33)-[:LINKS {score: -502329.749456, active: 3532587455651144263}]->(v_n65),\n       (v_n33)-[:CONTAINS {tag: -4132719728098026008, title: 1335609643740186194, rank: true}]->(v_n75),\n       (v_n33)-[:TARGETS]->(v_n76),\n       (v_n34)-[:LINKS {version: false}]->(v_n39),\n       (v_n34)-[:FOLLOWS {ratio: false, flag: false}]->(v_n41),\n       (v_n34)-[:REL]->(v_n45),\n       (v_n34)-[:TARGETS]->(v_n51),\n       (v_n34)-[:LINKS {cost: -1188023096062422824, score: \"wch\"}]->(v_n53),\n       (v_n34)-[:FOLLOWS {rank: \"sRQoeGT3X\", tag: \"f\"}]->(v_n54),\n       (v_n34)-[:CONTAINS]->(v_n60),\n       (v_n34)-[:RELATES_TO {cost: \"AjozCMH\", ratio: true}]->(v_n66),\n       (v_n34)-[:REL {active: -911860.054543}]->(v_n71),\n       (v_n34)-[:REL {score: -624963.147184, rank: true, cost: \"tdeobe5\"}]->(v_n73),\n       (v_n35)-[:FOLLOWS {active: 3906476776645540825, score: true}]->(v_n38),\n       (v_n35)-[:CONTAINS {cost: \"HT\"}]->(v_n47),\n       (v_n35)-[:OWNS {flag: 525460815118919348, title: 4274291584195255332}]->(v_n56),\n       (v_n35)-[:TRIGGERS {category: true}]->(v_n59),\n       (v_n35)-[:LINKS {title: 334901.560555, score: 472062.860482, tag: false}]->(v_n62),\n       (v_n35)-[:CONTAINS {active: \"jjGgtUHfa\"}]->(v_n63),\n       (v_n35)-[:FOLLOWS]->(v_n65),\n       (v_n35)-[:RELATES_TO {title: 154297.28666}]->(v_n66),\n       (v_n35)-[:FOLLOWS {score: false, version: true}]->(v_n70),\n       (v_n35)-[:TARGETS {rank: -757601.806429}]->(v_n78),\n       (v_n36)-[:RELATES_TO {flag: -314373.742314, title: \"HHzDM6VadiqU\", score: \"kJdCs6aiumy\"}]->(v_n52),\n       (v_n36)-[:TRIGGERS {tag: 402145.612159}]->(v_n54),\n       (v_n36)-[:LINKS {rank: \"6J9DL\", active: true}]->(v_n56),\n       (v_n36)-[:CONTAINS {version: true, weight: -3715029611790747558, active: \"ow5Nj4li32\"}]->(v_n63),\n       (v_n36)-[:FOLLOWS {rank: -99275.763826}]->(v_n71),\n       (v_n36)-[:FOLLOWS {category: false, rank: -370349.543219, version: -4167744710873682204}]->(v_n72),\n       (v_n36)-[:LINKS {level: 11040.483348, flag: true}]->(v_n78),\n       (v_n37)-[:LINKS {category: 321157.85925, active: false}]->(v_n38),\n       (v_n37)-[:TRIGGERS]->(v_n45),\n       (v_n37)-[:RELATES_TO {tag: false}]->(v_n58),\n       (v_n37)-[:TRIGGERS]->(v_n63),\n       (v_n37)-[:TARGETS {active: -749699.540839, weight: -3709491955723935169, ratio: 486155.452251}]->(v_n64),\n       (v_n37)-[:REL {version: false, weight: -66640545472819209}]->(v_n68),\n       (v_n37)-[:CONTAINS {ratio: -575892.278426}]->(v_n73),\n       (v_n37)-[:LINKS {ratio: 1859505458290243562}]->(v_n74),\n       (v_n37)-[:OWNS {flag: true, level: false}]->(v_n77),\n       (v_n38)-[:OWNS {flag: true, score: -882535.623817}]->(v_n42),\n       (v_n38)-[:TRIGGERS]->(v_n49),\n       (v_n38)-[:CONTAINS]->(v_n51),\n       (v_n38)-[:CONTAINS]->(v_n69),\n       (v_n38)-[:FOLLOWS {score: false, weight: -949967.50495, active: true}]->(v_n70),\n       (v_n38)-[:FOLLOWS {title: -3497640887387986504, weight: \"RqZJ4z3Y\"}]->(v_n72),\n       (v_n38)-[:TRIGGERS {title: -573490.431417, tag: 904004260152396442, rank: 4189.137985}]->(v_n74),\n       (v_n38)-[:TARGETS {flag: \"i\"}]->(v_n76),\n       (v_n38)-[:TARGETS {category: 766086.004125}]->(v_n78),\n       (v_n39)-[:CONTAINS {flag: 609080.779713}]->(v_n45),\n       (v_n39)-[:TRIGGERS {ratio: true, rank: false, title: -904313.078836}]->(v_n53),\n       (v_n39)-[:TARGETS {cost: 1089651318060574398, category: \"EDIOn85JBWj\", flag: 699431.620978}]->(v_n56),\n       (v_n39)-[:RELATES_TO]->(v_n58),\n       (v_n39)-[:FOLLOWS {level: -827629.600829, cost: -199351.206938, ratio: -1512468578903947059}]->(v_n64),\n       (v_n39)-[:REL {rank: true}]->(v_n70),\n       (v_n40)-[:FOLLOWS]->(v_n45),\n       (v_n40)-[:TRIGGERS]->(v_n49),\n       (v_n40)-[:CONTAINS]->(v_n54),\n       (v_n40)-[:REL]->(v_n59),\n       (v_n40)-[:RELATES_TO {weight: 785661.617136, rank: \"rtH66q1ZML2w\", level: -732614.158121}]->(v_n61),\n       (v_n40)-[:TARGETS {category: 2369383340233649995}]->(v_n69),\n       (v_n40)-[:TRIGGERS {tag: 154368.290142}]->(v_n72),\n       (v_n41)-[:FOLLOWS {active: \"D2il\", score: 2291828972719347314}]->(v_n42),\n       (v_n41)-[:TARGETS]->(v_n45),\n       (v_n41)-[:TRIGGERS {flag: 895286.061181}]->(v_n56),\n       (v_n41)-[:OWNS]->(v_n61),\n       (v_n41)-[:RELATES_TO {score: 3664808897322095974}]->(v_n62),\n       (v_n41)-[:FOLLOWS {cost: false, ratio: \"ARmTgKjH1X\", weight: true}]->(v_n64),\n       (v_n41)-[:CONTAINS {flag: 996200.142899}]->(v_n66),\n       (v_n41)-[:FOLLOWS {version: -1439455593740006060, cost: 2521638477907828809, score: \"5cPItS\"}]->(v_n70),\n       (v_n41)-[:CONTAINS {title: -710909.27603}]->(v_n74),\n       (v_n42)-[:REL {cost: -214225.956291, category: -1985864174239827272, flag: \"xUi\"}]->(v_n43),\n       (v_n42)-[:TRIGGERS {category: 850668.305694, active: -479454477217791611, cost: \"7\"}]->(v_n47),\n       (v_n42)-[:TRIGGERS]->(v_n61),\n       (v_n42)-[:CONTAINS {score: \"AYjB33K\", active: \"jAnTR5ufR0\"}]->(v_n70),\n       (v_n42)-[:TRIGGERS]->(v_n74),\n       (v_n42)-[:CONTAINS]->(v_n78),\n       (v_n43)-[:OWNS {weight: \"2AIcQze\"}]->(v_n44),\n       (v_n43)-[:TRIGGERS {ratio: 2926615317235557958}]->(v_n51),\n       (v_n43)-[:TARGETS]->(v_n56),\n       (v_n43)-[:TRIGGERS]->(v_n58),\n       (v_n43)-[:OWNS {category: -584984.90453, title: \"6smEwguI\"}]->(v_n62),\n       (v_n43)-[:CONTAINS {rank: 518099.073861}]->(v_n67),\n       (v_n43)-[:RELATES_TO {rank: false, title: false, version: \"Dx\"}]->(v_n68),\n       (v_n43)-[:OWNS {rank: false, title: false, score: false}]->(v_n71),\n       (v_n43)-[:LINKS {flag: true, score: 296286047823177415, tag: 2751003938557399144}]->(v_n73),\n       (v_n43)-[:OWNS {level: 3070763402223779201, flag: 1887607020996234081}]->(v_n75),\n       (v_n44)-[:RELATES_TO {score: \"Dy8Py3jzt26m\"}]->(v_n49),\n       (v_n44)-[:CONTAINS {flag: -2351631874247692805, level: 427082.504828, category: -3763986597160779309}]->(v_n59),\n       (v_n44)-[:RELATES_TO]->(v_n66),\n       (v_n44)-[:RELATES_TO {cost: \"ugjfa3Ok5\", version: -2821429825057649181}]->(v_n71),\n       (v_n44)-[:REL]->(v_n74),\n       (v_n45)-[:OWNS {level: 992237293168528810, score: -498281.552417, tag: 3137617279388096779}]->(v_n48),\n       (v_n45)-[:TRIGGERS {tag: 382748.954456}]->(v_n56),\n       (v_n45)-[:FOLLOWS {category: 666126.849575, title: -616957628127451136}]->(v_n74),\n       (v_n45)-[:LINKS {rank: \"KRIaU85yWp\", category: -873965.585011, title: false}]->(v_n77),\n       (v_n46)-[:LINKS {flag: \"YGW4\", version: 2555125474405155128}]->(v_n47),\n       (v_n46)-[:REL {cost: true}]->(v_n48),\n       (v_n46)-[:TRIGGERS]->(v_n57),\n       (v_n46)-[:OWNS]->(v_n62),\n       (v_n46)-[:FOLLOWS]->(v_n67),\n       (v_n46)-[:FOLLOWS]->(v_n69),\n       (v_n46)-[:TRIGGERS]->(v_n75),\n       (v_n46)-[:TRIGGERS {tag: 3815820220622658893, active: -276597.043014}]->(v_n76),\n       (v_n47)-[:REL]->(v_n54),\n       (v_n47)-[:RELATES_TO {cost: 2582969113606215455, score: -3165064567535116192}]->(v_n55),\n       (v_n47)-[:CONTAINS {active: -2843940201469650595}]->(v_n56),\n       (v_n47)-[:FOLLOWS]->(v_n60),\n       (v_n47)-[:CONTAINS {tag: -4112212193469926443}]->(v_n68),\n       (v_n47)-[:LINKS {category: -1368299121016483338}]->(v_n77),\n       (v_n47)-[:FOLLOWS]->(v_n78),\n       (v_n48)-[:CONTAINS]->(v_n59),\n       (v_n48)-[:OWNS {rank: -2407065945369816875, title: -2897640297390171652}]->(v_n60),\n       (v_n48)-[:REL]->(v_n61),\n       (v_n48)-[:TARGETS {rank: \"sId490g5\", ratio: false, flag: \"vyb6ViAlB\"}]->(v_n62),\n       (v_n48)-[:FOLLOWS {level: true, score: 2692466513751451497, title: -2700616331453888020}]->(v_n68),\n       (v_n48)-[:OWNS {cost: -455453.648046}]->(v_n73),\n       (v_n48)-[:FOLLOWS {version: -4562826947615288489, cost: \"3QL8l\"}]->(v_n74),\n       (v_n48)-[:OWNS {version: \"A4a4ERUy\"}]->(v_n75),\n       (v_n48)-[:CONTAINS {rank: \"6VhDjTAuUb\"}]->(v_n76),\n       (v_n48)-[:REL]->(v_n78),\n       (v_n49)-[:TRIGGERS {ratio: \"tidv8\", tag: -475712.142942, version: \"oaEUUUNm\"}]->(v_n53),\n       (v_n49)-[:RELATES_TO]->(v_n60),\n       (v_n49)-[:CONTAINS {title: -2620770965181187278, active: \"6Yaf\"}]->(v_n64),\n       (v_n49)-[:TRIGGERS {rank: -786525.592455, tag: 108841193740725788}]->(v_n67),\n       (v_n49)-[:FOLLOWS {version: 2445459173658959173}]->(v_n69),\n       (v_n49)-[:CONTAINS {category: false}]->(v_n77),\n       (v_n49)-[:TRIGGERS]->(v_n78),\n       (v_n50)-[:FOLLOWS {category: true, cost: 727137.217037}]->(v_n56),\n       (v_n50)-[:TRIGGERS {category: 1937652793712914261, score: true}]->(v_n57),\n       (v_n50)-[:CONTAINS {weight: -3727045832387658558}]->(v_n70),\n       (v_n50)-[:RELATES_TO {level: 80135.876199, flag: false}]->(v_n71),\n       (v_n50)-[:LINKS {title: \"Yr\"}]->(v_n75),\n       (v_n51)-[:LINKS {level: -434116.508103, score: -644023.66562}]->(v_n52),\n       (v_n51)-[:FOLLOWS]->(v_n54),\n       (v_n51)-[:REL {weight: \"5\", tag: \"4G\", flag: -180468567549153223}]->(v_n62),\n       (v_n51)-[:FOLLOWS {active: -118412628080219774, ratio: \"Ax8dcyw49R\"}]->(v_n65),\n       (v_n51)-[:RELATES_TO {title: 94074600549148717, ratio: -2445105896818634533, score: \"xEe0iWiC1U0x\"}]->(v_n66),\n       (v_n51)-[:FOLLOWS {version: \"OpQ6VnNo5\", weight: \"R\", score: true}]->(v_n73),\n       (v_n51)-[:RELATES_TO {cost: \"5SPo7k\", title: -67134881996001761}]->(v_n75),\n       (v_n52)-[:OWNS {weight: -441273.808803, flag: 2083821127956252419, tag: 1471781886263357991}]->(v_n53),\n       (v_n52)-[:LINKS {title: 2458615902630838407, flag: \"MI8Il96Q\"}]->(v_n55),\n       (v_n52)-[:LINKS {flag: -4354407603710483876, active: \"XrGE\", score: true}]->(v_n56),\n       (v_n52)-[:REL]->(v_n58),\n       (v_n52)-[:LINKS {level: 254101.793844}]->(v_n63),\n       (v_n52)-[:REL]->(v_n67),\n       (v_n52)-[:RELATES_TO]->(v_n75),\n       (v_n53)-[:OWNS {weight: false}]->(v_n54),\n       (v_n53)-[:REL]->(v_n57),\n       (v_n53)-[:OWNS]->(v_n59),\n       (v_n53)-[:TARGETS {flag: 260750.363366}]->(v_n61),\n       (v_n53)-[:REL]->(v_n62),\n       (v_n53)-[:OWNS {weight: \"hWVUDKw\", active: false, flag: -226891.824473}]->(v_n66),\n       (v_n53)-[:LINKS {active: 230563.257411, cost: false}]->(v_n72),\n       (v_n53)-[:TARGETS]->(v_n74),\n       (v_n53)-[:TARGETS {title: -4377984151698227453, ratio: true}]->(v_n77),\n       (v_n53)-[:FOLLOWS]->(v_n78),\n       (v_n54)-[:TRIGGERS {score: false}]->(v_n56),\n       (v_n54)-[:CONTAINS]->(v_n59),\n       (v_n54)-[:LINKS {weight: 4401253742935955934, tag: \"YFGq\", ratio: 1202855841983345209}]->(v_n64),\n       (v_n54)-[:OWNS]->(v_n65),\n       (v_n54)-[:LINKS {weight: false, rank: -468000.884797, tag: \"rNgjj\"}]->(v_n68),\n       (v_n54)-[:FOLLOWS {level: -662434.675167, cost: -3872007230902791485}]->(v_n69),\n       (v_n54)-[:LINKS {weight: -4105603270995820734, score: \"vMcXTIn0ia\", flag: 562953.261989}]->(v_n74),\n       (v_n55)-[:OWNS]->(v_n57),\n       (v_n55)-[:OWNS {level: 839801.825584, rank: false, title: -1664043830001451958}]->(v_n58),\n       (v_n55)-[:REL]->(v_n60),\n       (v_n55)-[:FOLLOWS {ratio: true, flag: \"beuDPh\", category: 320869.484044}]->(v_n64),\n       (v_n55)-[:TARGETS {flag: 2950166216110625035}]->(v_n67),\n       (v_n55)-[:REL {ratio: \"NBFNnHQsjK\", flag: -379012.371629}]->(v_n68),\n       (v_n55)-[:REL {flag: -1967547400830686757, category: \"cJU\", level: true}]->(v_n70),\n       (v_n55)-[:TRIGGERS {cost: 567044.019214, title: false}]->(v_n73),\n       (v_n56)-[:OWNS]->(v_n61),\n       (v_n56)-[:RELATES_TO {weight: true, active: -502221.584599}]->(v_n63),\n       (v_n56)-[:FOLLOWS {flag: -569837.5235}]->(v_n70),\n       (v_n56)-[:RELATES_TO {tag: true, score: -460288.556911}]->(v_n73),\n       (v_n56)-[:TRIGGERS {flag: -2598691452061899781, ratio: 706716.261323}]->(v_n76),\n       (v_n57)-[:TRIGGERS {weight: 105258035180931821, ratio: 3020.790915}]->(v_n61),\n       (v_n57)-[:TRIGGERS {active: -3056232578531960129, version: \"D\", ratio: true}]->(v_n65),\n       (v_n57)-[:OWNS {version: false}]->(v_n67),\n       (v_n57)-[:CONTAINS {version: 598617.587184, weight: \"hl6s7\"}]->(v_n75),\n       (v_n57)-[:RELATES_TO {category: -697738.075914, cost: 1119410764712423722, weight: -626662.736795}]->(v_n76),\n       (v_n58)-[:REL {score: \"u30WHnP\"}]->(v_n61),\n       (v_n58)-[:FOLLOWS {version: \"Kk0FHK\"}]->(v_n64),\n       (v_n58)-[:CONTAINS {category: 996150.456038, active: \"s60HeIJr8lHu\"}]->(v_n68),\n       (v_n58)-[:TRIGGERS]->(v_n73),\n       (v_n58)-[:TARGETS {category: \"6I44Nd\", rank: 3606699065937968060}]->(v_n77),\n       (v_n59)-[:TARGETS {level: \"M\", tag: 464005.532699}]->(v_n64),\n       (v_n59)-[:FOLLOWS]->(v_n65),\n       (v_n59)-[:OWNS {active: \"KZX3\"}]->(v_n67),\n       (v_n59)-[:FOLLOWS {score: -858362.24062, cost: 1375337602145269767}]->(v_n68),\n       (v_n59)-[:TRIGGERS {tag: \"S\"}]->(v_n70),\n       (v_n59)-[:REL {title: 464063.236795, cost: false, ratio: 510576.311639}]->(v_n74),\n       (v_n60)-[:REL {tag: -1836065348468633025, version: \"Kq1mN9FbCjJd\"}]->(v_n66),\n       (v_n60)-[:LINKS {active: -1408960111207035621}]->(v_n70),\n       (v_n60)-[:REL {tag: 257541.139066, flag: true, score: -59032.033835}]->(v_n71),\n       (v_n60)-[:OWNS {ratio: false, level: -558921.83431, rank: \"f1wU2A\"}]->(v_n76),\n       (v_n61)-[:FOLLOWS]->(v_n62),\n       (v_n61)-[:TRIGGERS {active: false}]->(v_n64),\n       (v_n61)-[:RELATES_TO]->(v_n65),\n       (v_n61)-[:FOLLOWS {level: -434398.05596, flag: 4234746279845983875}]->(v_n67),\n       (v_n61)-[:CONTAINS {cost: -3248559485703177959}]->(v_n72),\n       (v_n62)-[:LINKS {rank: \"urfB\", score: \"zhYcYCk\", flag: -430677.599081}]->(v_n74),\n       (v_n63)-[:RELATES_TO]->(v_n64),\n       (v_n63)-[:FOLLOWS]->(v_n65),\n       (v_n63)-[:TRIGGERS {level: false, score: true}]->(v_n69),\n       (v_n63)-[:TRIGGERS {ratio: 3808961540812231336, flag: \"QRKPWB2Xk\"}]->(v_n72),\n       (v_n63)-[:TRIGGERS]->(v_n76),\n       (v_n63)-[:CONTAINS {active: false, flag: 3251953248111415440}]->(v_n77),\n       (v_n64)-[:OWNS]->(v_n67),\n       (v_n64)-[:TARGETS {category: 15641.21574}]->(v_n71),\n       (v_n64)-[:OWNS {rank: \"V9S6cIHqz\"}]->(v_n74),\n       (v_n66)-[:FOLLOWS {level: 321875.830295}]->(v_n70),\n       (v_n66)-[:LINKS {category: -508611.563147, active: \"n2\", title: 79942.154669}]->(v_n71),\n       (v_n66)-[:OWNS {rank: false, flag: -908368.27646}]->(v_n76),\n       (v_n68)-[:RELATES_TO {title: 460045.478249, ratio: false, active: 837538.080427}]->(v_n72),\n       (v_n69)-[:FOLLOWS {rank: \"HCSL3oGw\", active: -174383.572831, version: false}]->(v_n70),\n       (v_n69)-[:TRIGGERS {weight: \"mwgre3BK4\", title: -913829.580017, category: 3635072865934971228}]->(v_n71),\n       (v_n71)-[:TARGETS {cost: -646577.363355}]->(v_n74),\n       (v_n71)-[:TRIGGERS]->(v_n75),\n       (v_n71)-[:TRIGGERS {ratio: -81681679733131559}]->(v_n76),\n       (v_n72)-[:RELATES_TO {version: -687778954410806242, rank: true, title: -941691.348989}]->(v_n75),\n       (v_n73)-[:RELATES_TO]->(v_n78),\n       (v_n74)-[:TARGETS {tag: \"9LJyL7l9X\", weight: -171687991633965267, rank: -309644.799282}]->(v_n78),\n       (v_n76)-[:CONTAINS {score: -770526.70354}]->(v_n78)",
+    "query_cypher": "CYPHER operatorEngine=interpreted\nMATCH (a), (b)\nWHERE a.node_id < b.node_id\nMATCH (a)-[*1..6]-(b)\nRETURN DISTINCT a.node_id AS s, b.node_id AS t",
+    "query_parameters": {},
+    "graph_summary": {
+      "node_count": 79,
+      "edge_count": 723
+    },
+    "partition": {
+      "block_count": 5,
+      "blocks": [
+        {
+          "block_id": 0,
+          "node_ids": [
+            "n63",
+            "n51",
+            "n3",
+            "n47",
+            "n28",
+            "n13",
+            "n77",
+            "n32",
+            "n27",
+            "n0",
+            "n40",
+            "n38",
+            "n35",
+            "n49",
+            "n24",
+            "n16",
+            "n72",
+            "n36",
+            "n12",
+            "n19",
+            "n52",
+            "n23",
+            "n54",
+            "n69",
+            "n65",
+            "n14"
+          ],
+          "node_count": 26
+        },
+        {
+          "block_id": 1,
+          "node_ids": [
+            "n61",
+            "n4",
+            "n59",
+            "n78",
+            "n53",
+            "n22",
+            "n74",
+            "n48",
+            "n26",
+            "n62"
+          ],
+          "node_count": 10
+        },
+        {
+          "block_id": 2,
+          "node_ids": [
+            "n76",
+            "n42",
+            "n30",
+            "n56",
+            "n50",
+            "n2",
+            "n31",
+            "n70",
+            "n20",
+            "n18",
+            "n41",
+            "n1",
+            "n71",
+            "n17",
+            "n60",
+            "n45",
+            "n39",
+            "n66",
+            "n34"
+          ],
+          "node_count": 19
+        },
+        {
+          "block_id": 3,
+          "node_ids": [
+            "n33",
+            "n8",
+            "n46",
+            "n15",
+            "n5",
+            "n57",
+            "n21",
+            "n44",
+            "n67",
+            "n10",
+            "n75",
+            "n9",
+            "n6",
+            "n11",
+            "n43",
+            "n29"
+          ],
+          "node_count": 16
+        },
+        {
+          "block_id": 4,
+          "node_ids": [
+            "n58",
+            "n68",
+            "n64",
+            "n55",
+            "n7",
+            "n73",
+            "n37",
+            "n25"
+          ],
+          "node_count": 8
+        }
+      ],
+      "cutting_edges": [
+        {
+          "source": "n0",
+          "target": "n1",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n0",
+          "target": "n4",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n0",
+          "target": "n17",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n0",
+          "target": "n18",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n0",
+          "target": "n21",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n0",
+          "target": "n46",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n0",
+          "target": "n58",
+          "type": "REL"
+        },
+        {
+          "source": "n0",
+          "target": "n64",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n0",
+          "target": "n67",
+          "type": "OWNS"
+        },
+        {
+          "source": "n0",
+          "target": "n73",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n0",
+          "target": "n76",
+          "type": "OWNS"
+        },
+        {
+          "source": "n1",
+          "target": "n5",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n1",
+          "target": "n9",
+          "type": "OWNS"
+        },
+        {
+          "source": "n1",
+          "target": "n10",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n1",
+          "target": "n13",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n1",
+          "target": "n19",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n1",
+          "target": "n22",
+          "type": "LINKS"
+        },
+        {
+          "source": "n1",
+          "target": "n25",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n1",
+          "target": "n32",
+          "type": "LINKS"
+        },
+        {
+          "source": "n1",
+          "target": "n33",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n1",
+          "target": "n40",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n1",
+          "target": "n53",
+          "type": "OWNS"
+        },
+        {
+          "source": "n1",
+          "target": "n61",
+          "type": "OWNS"
+        },
+        {
+          "source": "n1",
+          "target": "n62",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n1",
+          "target": "n65",
+          "type": "REL"
+        },
+        {
+          "source": "n2",
+          "target": "n8",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n2",
+          "target": "n13",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n2",
+          "target": "n15",
+          "type": "REL"
+        },
+        {
+          "source": "n2",
+          "target": "n21",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n2",
+          "target": "n24",
+          "type": "OWNS"
+        },
+        {
+          "source": "n2",
+          "target": "n33",
+          "type": "OWNS"
+        },
+        {
+          "source": "n2",
+          "target": "n48",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n2",
+          "target": "n55",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n2",
+          "target": "n62",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n2",
+          "target": "n68",
+          "type": "OWNS"
+        },
+        {
+          "source": "n2",
+          "target": "n69",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n2",
+          "target": "n72",
+          "type": "LINKS"
+        },
+        {
+          "source": "n2",
+          "target": "n73",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n2",
+          "target": "n74",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n2",
+          "target": "n75",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n3",
+          "target": "n26",
+          "type": "LINKS"
+        },
+        {
+          "source": "n3",
+          "target": "n42",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n3",
+          "target": "n62",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n3",
+          "target": "n68",
+          "type": "REL"
+        },
+        {
+          "source": "n4",
+          "target": "n8",
+          "type": "OWNS"
+        },
+        {
+          "source": "n4",
+          "target": "n11",
+          "type": "OWNS"
+        },
+        {
+          "source": "n4",
+          "target": "n18",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n4",
+          "target": "n30",
+          "type": "LINKS"
+        },
+        {
+          "source": "n4",
+          "target": "n33",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n4",
+          "target": "n45",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n4",
+          "target": "n46",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n4",
+          "target": "n49",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n4",
+          "target": "n69",
+          "type": "OWNS"
+        },
+        {
+          "source": "n4",
+          "target": "n70",
+          "type": "REL"
+        },
+        {
+          "source": "n4",
+          "target": "n71",
+          "type": "REL"
+        },
+        {
+          "source": "n4",
+          "target": "n72",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n4",
+          "target": "n75",
+          "type": "LINKS"
+        },
+        {
+          "source": "n5",
+          "target": "n22",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n5",
+          "target": "n23",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n5",
+          "target": "n25",
+          "type": "LINKS"
+        },
+        {
+          "source": "n5",
+          "target": "n26",
+          "type": "REL"
+        },
+        {
+          "source": "n5",
+          "target": "n41",
+          "type": "LINKS"
+        },
+        {
+          "source": "n5",
+          "target": "n45",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n5",
+          "target": "n48",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n5",
+          "target": "n63",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n5",
+          "target": "n70",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n5",
+          "target": "n72",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n6",
+          "target": "n13",
+          "type": "OWNS"
+        },
+        {
+          "source": "n6",
+          "target": "n32",
+          "type": "OWNS"
+        },
+        {
+          "source": "n6",
+          "target": "n38",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n6",
+          "target": "n53",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n6",
+          "target": "n54",
+          "type": "OWNS"
+        },
+        {
+          "source": "n6",
+          "target": "n72",
+          "type": "REL"
+        },
+        {
+          "source": "n6",
+          "target": "n76",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n6",
+          "target": "n78",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n7",
+          "target": "n17",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n7",
+          "target": "n22",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n7",
+          "target": "n26",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n7",
+          "target": "n27",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n7",
+          "target": "n29",
+          "type": "LINKS"
+        },
+        {
+          "source": "n7",
+          "target": "n33",
+          "type": "REL"
+        },
+        {
+          "source": "n7",
+          "target": "n34",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n7",
+          "target": "n38",
+          "type": "OWNS"
+        },
+        {
+          "source": "n7",
+          "target": "n44",
+          "type": "OWNS"
+        },
+        {
+          "source": "n7",
+          "target": "n45",
+          "type": "REL"
+        },
+        {
+          "source": "n7",
+          "target": "n54",
+          "type": "LINKS"
+        },
+        {
+          "source": "n7",
+          "target": "n65",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n7",
+          "target": "n66",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n7",
+          "target": "n76",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n7",
+          "target": "n78",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n8",
+          "target": "n14",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n8",
+          "target": "n23",
+          "type": "LINKS"
+        },
+        {
+          "source": "n8",
+          "target": "n37",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n8",
+          "target": "n48",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n8",
+          "target": "n50",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n8",
+          "target": "n54",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n8",
+          "target": "n63",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n8",
+          "target": "n64",
+          "type": "LINKS"
+        },
+        {
+          "source": "n8",
+          "target": "n78",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n9",
+          "target": "n13",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n9",
+          "target": "n25",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n9",
+          "target": "n30",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n9",
+          "target": "n35",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n9",
+          "target": "n37",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n9",
+          "target": "n40",
+          "type": "LINKS"
+        },
+        {
+          "source": "n9",
+          "target": "n45",
+          "type": "OWNS"
+        },
+        {
+          "source": "n9",
+          "target": "n48",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n9",
+          "target": "n62",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n9",
+          "target": "n69",
+          "type": "LINKS"
+        },
+        {
+          "source": "n9",
+          "target": "n78",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n10",
+          "target": "n22",
+          "type": "REL"
+        },
+        {
+          "source": "n10",
+          "target": "n25",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n10",
+          "target": "n26",
+          "type": "LINKS"
+        },
+        {
+          "source": "n10",
+          "target": "n37",
+          "type": "REL"
+        },
+        {
+          "source": "n10",
+          "target": "n39",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n10",
+          "target": "n48",
+          "type": "LINKS"
+        },
+        {
+          "source": "n10",
+          "target": "n52",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n10",
+          "target": "n53",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n10",
+          "target": "n54",
+          "type": "REL"
+        },
+        {
+          "source": "n10",
+          "target": "n60",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n10",
+          "target": "n61",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n10",
+          "target": "n64",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n10",
+          "target": "n72",
+          "type": "REL"
+        },
+        {
+          "source": "n10",
+          "target": "n78",
+          "type": "REL"
+        },
+        {
+          "source": "n11",
+          "target": "n12",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n11",
+          "target": "n18",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n11",
+          "target": "n23",
+          "type": "REL"
+        },
+        {
+          "source": "n11",
+          "target": "n27",
+          "type": "LINKS"
+        },
+        {
+          "source": "n11",
+          "target": "n28",
+          "type": "REL"
+        },
+        {
+          "source": "n11",
+          "target": "n39",
+          "type": "LINKS"
+        },
+        {
+          "source": "n11",
+          "target": "n40",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n11",
+          "target": "n41",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n11",
+          "target": "n52",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n12",
+          "target": "n20",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n12",
+          "target": "n25",
+          "type": "LINKS"
+        },
+        {
+          "source": "n12",
+          "target": "n56",
+          "type": "OWNS"
+        },
+        {
+          "source": "n12",
+          "target": "n59",
+          "type": "REL"
+        },
+        {
+          "source": "n12",
+          "target": "n60",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n12",
+          "target": "n64",
+          "type": "LINKS"
+        },
+        {
+          "source": "n12",
+          "target": "n76",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n13",
+          "target": "n20",
+          "type": "REL"
+        },
+        {
+          "source": "n13",
+          "target": "n22",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n13",
+          "target": "n31",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n13",
+          "target": "n39",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n13",
+          "target": "n57",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n13",
+          "target": "n58",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n14",
+          "target": "n18",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n14",
+          "target": "n39",
+          "type": "OWNS"
+        },
+        {
+          "source": "n14",
+          "target": "n44",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n14",
+          "target": "n48",
+          "type": "REL"
+        },
+        {
+          "source": "n14",
+          "target": "n70",
+          "type": "OWNS"
+        },
+        {
+          "source": "n14",
+          "target": "n73",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n15",
+          "target": "n19",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n15",
+          "target": "n22",
+          "type": "LINKS"
+        },
+        {
+          "source": "n15",
+          "target": "n34",
+          "type": "OWNS"
+        },
+        {
+          "source": "n15",
+          "target": "n35",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n15",
+          "target": "n42",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n15",
+          "target": "n50",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n15",
+          "target": "n55",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n15",
+          "target": "n65",
+          "type": "LINKS"
+        },
+        {
+          "source": "n15",
+          "target": "n66",
+          "type": "OWNS"
+        },
+        {
+          "source": "n16",
+          "target": "n18",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n16",
+          "target": "n21",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n16",
+          "target": "n46",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n16",
+          "target": "n48",
+          "type": "LINKS"
+        },
+        {
+          "source": "n16",
+          "target": "n59",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n16",
+          "target": "n61",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n16",
+          "target": "n64",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n16",
+          "target": "n78",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n17",
+          "target": "n33",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n17",
+          "target": "n49",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n17",
+          "target": "n54",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n17",
+          "target": "n61",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n17",
+          "target": "n63",
+          "type": "REL"
+        },
+        {
+          "source": "n17",
+          "target": "n68",
+          "type": "REL"
+        },
+        {
+          "source": "n17",
+          "target": "n75",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n18",
+          "target": "n21",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n18",
+          "target": "n22",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n18",
+          "target": "n51",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n18",
+          "target": "n53",
+          "type": "REL"
+        },
+        {
+          "source": "n18",
+          "target": "n58",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n18",
+          "target": "n59",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n18",
+          "target": "n68",
+          "type": "OWNS"
+        },
+        {
+          "source": "n18",
+          "target": "n74",
+          "type": "REL"
+        },
+        {
+          "source": "n19",
+          "target": "n37",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n19",
+          "target": "n42",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n19",
+          "target": "n43",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n19",
+          "target": "n50",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n19",
+          "target": "n53",
+          "type": "LINKS"
+        },
+        {
+          "source": "n19",
+          "target": "n76",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n20",
+          "target": "n26",
+          "type": "REL"
+        },
+        {
+          "source": "n20",
+          "target": "n37",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n20",
+          "target": "n43",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n20",
+          "target": "n44",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n20",
+          "target": "n47",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n20",
+          "target": "n49",
+          "type": "OWNS"
+        },
+        {
+          "source": "n20",
+          "target": "n59",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n20",
+          "target": "n65",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n20",
+          "target": "n68",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n20",
+          "target": "n73",
+          "type": "REL"
+        },
+        {
+          "source": "n21",
+          "target": "n24",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n21",
+          "target": "n36",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n21",
+          "target": "n42",
+          "type": "REL"
+        },
+        {
+          "source": "n21",
+          "target": "n47",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n21",
+          "target": "n50",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n21",
+          "target": "n53",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n21",
+          "target": "n64",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n21",
+          "target": "n65",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n21",
+          "target": "n70",
+          "type": "LINKS"
+        },
+        {
+          "source": "n22",
+          "target": "n29",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n31",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n34",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n35",
+          "type": "REL"
+        },
+        {
+          "source": "n22",
+          "target": "n38",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n51",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n52",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n22",
+          "target": "n54",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n22",
+          "target": "n63",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n22",
+          "target": "n64",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n66",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n22",
+          "target": "n68",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n22",
+          "target": "n71",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n22",
+          "target": "n72",
+          "type": "REL"
+        },
+        {
+          "source": "n23",
+          "target": "n25",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n23",
+          "target": "n33",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n23",
+          "target": "n39",
+          "type": "REL"
+        },
+        {
+          "source": "n23",
+          "target": "n48",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n23",
+          "target": "n55",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n23",
+          "target": "n56",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n23",
+          "target": "n59",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n23",
+          "target": "n74",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n23",
+          "target": "n75",
+          "type": "OWNS"
+        },
+        {
+          "source": "n24",
+          "target": "n44",
+          "type": "LINKS"
+        },
+        {
+          "source": "n24",
+          "target": "n48",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n24",
+          "target": "n50",
+          "type": "OWNS"
+        },
+        {
+          "source": "n24",
+          "target": "n57",
+          "type": "LINKS"
+        },
+        {
+          "source": "n25",
+          "target": "n27",
+          "type": "REL"
+        },
+        {
+          "source": "n25",
+          "target": "n32",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n25",
+          "target": "n33",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n25",
+          "target": "n45",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n25",
+          "target": "n48",
+          "type": "OWNS"
+        },
+        {
+          "source": "n25",
+          "target": "n53",
+          "type": "OWNS"
+        },
+        {
+          "source": "n25",
+          "target": "n62",
+          "type": "OWNS"
+        },
+        {
+          "source": "n25",
+          "target": "n65",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n25",
+          "target": "n66",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n25",
+          "target": "n72",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n26",
+          "target": "n40",
+          "type": "LINKS"
+        },
+        {
+          "source": "n26",
+          "target": "n46",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n26",
+          "target": "n50",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n26",
+          "target": "n56",
+          "type": "REL"
+        },
+        {
+          "source": "n26",
+          "target": "n69",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n26",
+          "target": "n70",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n27",
+          "target": "n30",
+          "type": "REL"
+        },
+        {
+          "source": "n27",
+          "target": "n33",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n27",
+          "target": "n44",
+          "type": "LINKS"
+        },
+        {
+          "source": "n27",
+          "target": "n55",
+          "type": "REL"
+        },
+        {
+          "source": "n27",
+          "target": "n57",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n27",
+          "target": "n61",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n27",
+          "target": "n66",
+          "type": "REL"
+        },
+        {
+          "source": "n27",
+          "target": "n75",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n28",
+          "target": "n31",
+          "type": "OWNS"
+        },
+        {
+          "source": "n28",
+          "target": "n48",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n28",
+          "target": "n50",
+          "type": "LINKS"
+        },
+        {
+          "source": "n28",
+          "target": "n68",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n28",
+          "target": "n70",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n28",
+          "target": "n73",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n28",
+          "target": "n76",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n29",
+          "target": "n31",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n29",
+          "target": "n37",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n29",
+          "target": "n38",
+          "type": "OWNS"
+        },
+        {
+          "source": "n29",
+          "target": "n42",
+          "type": "REL"
+        },
+        {
+          "source": "n29",
+          "target": "n59",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n29",
+          "target": "n70",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n29",
+          "target": "n71",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n29",
+          "target": "n72",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n29",
+          "target": "n78",
+          "type": "REL"
+        },
+        {
+          "source": "n30",
+          "target": "n36",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n30",
+          "target": "n47",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n30",
+          "target": "n59",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n30",
+          "target": "n63",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n30",
+          "target": "n64",
+          "type": "LINKS"
+        },
+        {
+          "source": "n30",
+          "target": "n67",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n30",
+          "target": "n73",
+          "type": "OWNS"
+        },
+        {
+          "source": "n30",
+          "target": "n78",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n31",
+          "target": "n35",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n31",
+          "target": "n43",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n31",
+          "target": "n67",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n31",
+          "target": "n72",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n31",
+          "target": "n73",
+          "type": "LINKS"
+        },
+        {
+          "source": "n31",
+          "target": "n75",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n32",
+          "target": "n33",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n32",
+          "target": "n45",
+          "type": "OWNS"
+        },
+        {
+          "source": "n32",
+          "target": "n53",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n32",
+          "target": "n56",
+          "type": "REL"
+        },
+        {
+          "source": "n32",
+          "target": "n57",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n32",
+          "target": "n60",
+          "type": "REL"
+        },
+        {
+          "source": "n32",
+          "target": "n68",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n32",
+          "target": "n75",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n32",
+          "target": "n78",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n33",
+          "target": "n45",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n33",
+          "target": "n47",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n33",
+          "target": "n49",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n33",
+          "target": "n51",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n33",
+          "target": "n55",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n33",
+          "target": "n63",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n33",
+          "target": "n65",
+          "type": "LINKS"
+        },
+        {
+          "source": "n33",
+          "target": "n76",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n34",
+          "target": "n51",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n34",
+          "target": "n53",
+          "type": "LINKS"
+        },
+        {
+          "source": "n34",
+          "target": "n54",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n34",
+          "target": "n73",
+          "type": "REL"
+        },
+        {
+          "source": "n35",
+          "target": "n56",
+          "type": "OWNS"
+        },
+        {
+          "source": "n35",
+          "target": "n59",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n35",
+          "target": "n62",
+          "type": "LINKS"
+        },
+        {
+          "source": "n35",
+          "target": "n66",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n35",
+          "target": "n70",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n35",
+          "target": "n78",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n36",
+          "target": "n56",
+          "type": "LINKS"
+        },
+        {
+          "source": "n36",
+          "target": "n71",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n36",
+          "target": "n78",
+          "type": "LINKS"
+        },
+        {
+          "source": "n37",
+          "target": "n38",
+          "type": "LINKS"
+        },
+        {
+          "source": "n37",
+          "target": "n45",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n37",
+          "target": "n63",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n37",
+          "target": "n74",
+          "type": "LINKS"
+        },
+        {
+          "source": "n37",
+          "target": "n77",
+          "type": "OWNS"
+        },
+        {
+          "source": "n38",
+          "target": "n42",
+          "type": "OWNS"
+        },
+        {
+          "source": "n38",
+          "target": "n70",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n38",
+          "target": "n74",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n38",
+          "target": "n76",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n38",
+          "target": "n78",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n39",
+          "target": "n53",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n39",
+          "target": "n58",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n39",
+          "target": "n64",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n40",
+          "target": "n45",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n40",
+          "target": "n59",
+          "type": "REL"
+        },
+        {
+          "source": "n40",
+          "target": "n61",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n41",
+          "target": "n61",
+          "type": "OWNS"
+        },
+        {
+          "source": "n41",
+          "target": "n62",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n41",
+          "target": "n64",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n41",
+          "target": "n74",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n42",
+          "target": "n43",
+          "type": "REL"
+        },
+        {
+          "source": "n42",
+          "target": "n47",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n42",
+          "target": "n61",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n42",
+          "target": "n74",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n42",
+          "target": "n78",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n43",
+          "target": "n51",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n43",
+          "target": "n56",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n43",
+          "target": "n58",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n43",
+          "target": "n62",
+          "type": "OWNS"
+        },
+        {
+          "source": "n43",
+          "target": "n68",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n43",
+          "target": "n71",
+          "type": "OWNS"
+        },
+        {
+          "source": "n43",
+          "target": "n73",
+          "type": "LINKS"
+        },
+        {
+          "source": "n44",
+          "target": "n49",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n44",
+          "target": "n59",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n44",
+          "target": "n66",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n44",
+          "target": "n71",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n44",
+          "target": "n74",
+          "type": "REL"
+        },
+        {
+          "source": "n45",
+          "target": "n48",
+          "type": "OWNS"
+        },
+        {
+          "source": "n45",
+          "target": "n74",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n45",
+          "target": "n77",
+          "type": "LINKS"
+        },
+        {
+          "source": "n46",
+          "target": "n47",
+          "type": "LINKS"
+        },
+        {
+          "source": "n46",
+          "target": "n48",
+          "type": "REL"
+        },
+        {
+          "source": "n46",
+          "target": "n62",
+          "type": "OWNS"
+        },
+        {
+          "source": "n46",
+          "target": "n69",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n46",
+          "target": "n76",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n47",
+          "target": "n55",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n47",
+          "target": "n56",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n47",
+          "target": "n60",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n47",
+          "target": "n68",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n47",
+          "target": "n78",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n48",
+          "target": "n60",
+          "type": "OWNS"
+        },
+        {
+          "source": "n48",
+          "target": "n68",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n48",
+          "target": "n73",
+          "type": "OWNS"
+        },
+        {
+          "source": "n48",
+          "target": "n75",
+          "type": "OWNS"
+        },
+        {
+          "source": "n48",
+          "target": "n76",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n49",
+          "target": "n53",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n49",
+          "target": "n60",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n49",
+          "target": "n64",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n49",
+          "target": "n67",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n49",
+          "target": "n78",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n50",
+          "target": "n57",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n50",
+          "target": "n75",
+          "type": "LINKS"
+        },
+        {
+          "source": "n51",
+          "target": "n62",
+          "type": "REL"
+        },
+        {
+          "source": "n51",
+          "target": "n66",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n51",
+          "target": "n73",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n51",
+          "target": "n75",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n52",
+          "target": "n53",
+          "type": "OWNS"
+        },
+        {
+          "source": "n52",
+          "target": "n55",
+          "type": "LINKS"
+        },
+        {
+          "source": "n52",
+          "target": "n56",
+          "type": "LINKS"
+        },
+        {
+          "source": "n52",
+          "target": "n58",
+          "type": "REL"
+        },
+        {
+          "source": "n52",
+          "target": "n67",
+          "type": "REL"
+        },
+        {
+          "source": "n52",
+          "target": "n75",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n53",
+          "target": "n54",
+          "type": "OWNS"
+        },
+        {
+          "source": "n53",
+          "target": "n57",
+          "type": "REL"
+        },
+        {
+          "source": "n53",
+          "target": "n66",
+          "type": "OWNS"
+        },
+        {
+          "source": "n53",
+          "target": "n72",
+          "type": "LINKS"
+        },
+        {
+          "source": "n53",
+          "target": "n77",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n54",
+          "target": "n56",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n54",
+          "target": "n59",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n54",
+          "target": "n64",
+          "type": "LINKS"
+        },
+        {
+          "source": "n54",
+          "target": "n68",
+          "type": "LINKS"
+        },
+        {
+          "source": "n54",
+          "target": "n74",
+          "type": "LINKS"
+        },
+        {
+          "source": "n55",
+          "target": "n57",
+          "type": "OWNS"
+        },
+        {
+          "source": "n55",
+          "target": "n60",
+          "type": "REL"
+        },
+        {
+          "source": "n55",
+          "target": "n67",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n55",
+          "target": "n70",
+          "type": "REL"
+        },
+        {
+          "source": "n56",
+          "target": "n61",
+          "type": "OWNS"
+        },
+        {
+          "source": "n56",
+          "target": "n63",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n56",
+          "target": "n73",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n57",
+          "target": "n61",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n57",
+          "target": "n65",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n57",
+          "target": "n76",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n58",
+          "target": "n61",
+          "type": "REL"
+        },
+        {
+          "source": "n58",
+          "target": "n77",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n59",
+          "target": "n64",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n59",
+          "target": "n65",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n59",
+          "target": "n67",
+          "type": "OWNS"
+        },
+        {
+          "source": "n59",
+          "target": "n68",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n59",
+          "target": "n70",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n61",
+          "target": "n64",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n61",
+          "target": "n65",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n61",
+          "target": "n67",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n61",
+          "target": "n72",
+          "type": "CONTAINS"
+        },
+        {
+          "source": "n63",
+          "target": "n64",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n63",
+          "target": "n76",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n64",
+          "target": "n67",
+          "type": "OWNS"
+        },
+        {
+          "source": "n64",
+          "target": "n71",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n64",
+          "target": "n74",
+          "type": "OWNS"
+        },
+        {
+          "source": "n68",
+          "target": "n72",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n69",
+          "target": "n70",
+          "type": "FOLLOWS"
+        },
+        {
+          "source": "n69",
+          "target": "n71",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n71",
+          "target": "n74",
+          "type": "TARGETS"
+        },
+        {
+          "source": "n71",
+          "target": "n75",
+          "type": "TRIGGERS"
+        },
+        {
+          "source": "n72",
+          "target": "n75",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n73",
+          "target": "n78",
+          "type": "RELATES_TO"
+        },
+        {
+          "source": "n76",
+          "target": "n78",
+          "type": "CONTAINS"
+        }
+      ]
+    }
+  }
+}

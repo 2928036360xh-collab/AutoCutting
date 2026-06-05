@@ -56,6 +56,10 @@ EXPLOSIVE_PATH_TEMPLATES: frozenset[str] = frozenset(
 )
 
 QUERY_BACKEND_COMPAT: dict[str, frozenset[str]] = {
+    # Dynamic schema-aware Cypher generated per case. It intentionally uses
+    # Cypher constructs outside the in-process NetworkX subset and carries
+    # shape metadata so oracles dispatch through its logical query type.
+    "cypher_generated": GDBMS_BACKENDS,
     # Legacy templates. Path and triangle row/path materialization depends on
     # multi-relationship match multiplicity; aggregate only uses per-node
     # single-expansion counts and remains compatible with FalkorDB.

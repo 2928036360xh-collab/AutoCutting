@@ -36,12 +36,19 @@ from autocutting.fuzz.campaign import make_default_factories
 from autocutting.fuzz.error_classifier import classify_exception
 from autocutting.fuzz.multi_registry import QUERY_ORACLE_MODE, SUBTRACTIVE_REDUCERS
 from autocutting.triage import BugClassification, triage_bug
-from autocutting.query_builder import CypherQuery, CypherQueryBuilder, SubgraphRange
+from autocutting.query_builder import (
+    GENERATED_CYPHER_QUERY,
+    CypherQuery,
+    CypherQueryBuilder,
+    SubgraphRange,
+)
 from autocutting.runtime import QueryExecutor
 from autocutting.mutators.seed import AdaptiveSeedMutator
 
 
+_GENERATED_CYPHER_QUERIES = ",".join([GENERATED_CYPHER_QUERY] * 24)
 _MULTI_CYPHER_QUERIES = (
+    f"{_GENERATED_CYPHER_QUERIES},"
     "triangle,aggregate,"
     "label_filter,property_filter,optional_match,"
     "triangle_count,distinct_neighbors,pattern_count,"
@@ -263,7 +270,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     fuzz.add_argument("--block-min", type=int, default=2)
     fuzz.add_argument("--block-max", type=int, default=5)
     fuzz.add_argument("--strategies", default=_BALANCED_STRATEGY_CSV)
-    fuzz.add_argument("--queries", default="path,triangle,aggregate,var_path")
+    fuzz.add_argument("--queries", default=_MULTI_CYPHER_QUERIES)
     fuzz.add_argument(
         "--corpus",
         default=os.environ.get("AUTOCUT_CORPUS", "./fuzz_corpus.sqlite"),
@@ -532,7 +539,7 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     discover.add_argument("--falkor-password", default=os.environ.get("AUTOCUT_FALKOR_PASSWORD") or None)
     discover.add_argument("--neug-path", default=os.environ.get("AUTOCUT_NEUG_PATH", "./.neug_db"))
     discover.add_argument("--ladybug-path", default=os.environ.get("AUTOCUT_LADYBUG_PATH", "./.ladybug_db"))
-    discover.add_argument("--queries", default="path,aggregate")
+    discover.add_argument("--queries", default=f"{GENERATED_CYPHER_QUERY},path,aggregate")
     discover.add_argument("--samples", type=int, default=50)
     discover.add_argument("--master-seed", type=int, default=0)
     discover.add_argument("--seed-min", type=int, default=6)
@@ -552,7 +559,10 @@ def _build_arg_parser() -> argparse.ArgumentParser:
     stateful.add_argument("--memgraph-user", default=os.environ.get("AUTOCUT_MEMGRAPH_USER", ""))
     stateful.add_argument("--memgraph-password", default=os.environ.get("AUTOCUT_MEMGRAPH_PASSWORD", ""))
     stateful.add_argument("--kuzu-path", default=os.environ.get("AUTOCUT_KUZU_PATH", "./.kuzu_db"))
-    stateful.add_argument("--queries", default="aggregate,label_filter,property_filter")
+    stateful.add_argument(
+        "--queries",
+        default=f"{GENERATED_CYPHER_QUERY},aggregate,label_filter,property_filter",
+    )
     stateful.add_argument("--iterations", type=int, default=100)
     stateful.add_argument("--master-seed", type=int, default=0)
     stateful.add_argument("--seed-min", type=int, default=6)
@@ -1558,6 +1568,7 @@ def _run_backfill_repro(args: argparse.Namespace) -> int:
     inject a ``reproduction`` dict (matching the format produced by current
     fuzz runs). Writes back in place unless ``--dry-run``.
     """
+    from autocutting.fuzz.campaign import _build_query as _build_campaign_query
     from autocutting.fuzz.campaign import _build_reproduction
     from autocutting.fuzz.randomizer import FuzzRandomizer
 
@@ -1601,7 +1612,17 @@ def _run_backfill_repro(args: argparse.Namespace) -> int:
             partition = partitioner.partition(graph)
             partition.assert_node_disjoint()
             subgraph_range = SubgraphRange(start=0, end=max(max_subgraph_id, 0))
-            cypher = _build_query(builder, case["query"], subgraph_range, case.get("hint") or None)
+            extra = case.get("extra") if isinstance(case.get("extra"), dict) else {}
+            max_hops = extra.get("max_hops") if isinstance(extra, dict) else None
+            cypher = _build_campaign_query(
+                builder,
+                case["query"],
+                subgraph_range,
+                case.get("hint") or None,
+                max_hops=int(max_hops) if isinstance(max_hops, int) else None,
+                case_extra=extra,
+                graph=graph,
+            )
             reproduction = _build_reproduction(graph, cypher, partition)
         except Exception as exc:
             print(f"[backfill] {path.name}: rebuild failed: {exc}", file=sys.stderr)

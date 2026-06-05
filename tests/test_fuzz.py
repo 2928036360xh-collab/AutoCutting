@@ -42,6 +42,46 @@ def test_randomizer_is_deterministic_per_master_seed() -> None:
     assert case_a.rng_seed == case_b.rng_seed
 
 
+def test_default_fuzz_queries_prefer_generated_cypher() -> None:
+    randomizer = FuzzRandomizer(master_seed=202, seed_size_range=(10, 10))
+
+    queries = [randomizer.next_case().query for _ in range(50)]
+
+    assert queries.count("cypher_generated") >= 25
+
+
+def test_generated_cypher_case_is_replayable() -> None:
+    case = FuzzRandomizer(
+        master_seed=303,
+        seed_size_range=(12, 12),
+        block_range=(2, 2),
+        queries=("cypher_generated",),
+        topologies=("chain",),
+    ).next_case()
+
+    query_a = _build_query(
+        CypherQueryBuilder(),
+        case.query,
+        SubgraphRange(0, 11),
+        case.hint or None,
+        case_extra=case.extra,
+        graph=case.graph,
+    )
+    query_b = _build_query(
+        CypherQueryBuilder(),
+        case.query,
+        SubgraphRange(0, 11),
+        case.hint or None,
+        case_extra=case.extra,
+        graph=case.graph,
+    )
+
+    assert query_a.text == query_b.text
+    assert query_a.parameters == query_b.parameters
+    assert "RETURN" in query_a.text
+    assert case.extra["cypher_oracle_query_type"]
+
+
 def test_corpus_deduplicates_bugs(tmp_path: Path) -> None:
     corpus = FuzzCorpus(tmp_path / "c.sqlite")
     sig = FuzzCorpus.signature_for(bug_kind="x", payload=["a", "b"])
@@ -189,6 +229,29 @@ def test_multi_campaign_does_not_sample_incompatible_backend(tmp_path: Path) -> 
     )
 
     assert campaign._sample_participants(123, "gds_pagerank") == []
+    corpus.close()
+
+
+def test_generated_query_sampling_uses_logical_query_compat(tmp_path: Path) -> None:
+    corpus = FuzzCorpus(tmp_path / "c.sqlite")
+    campaign = MultiBackendCampaign(
+        adapter_factories={
+            "neo4j": lambda: None,
+            "memgraph": lambda: None,
+            "falkordb": lambda: None,
+        },
+        corpus=corpus,
+        per_round_min=2,
+        per_round_max=2,
+    )
+
+    participants = campaign._sample_participants(
+        2,
+        "cypher_generated",
+        logical_query="two_hop_pairs",
+    )
+
+    assert set(participants) == {"neo4j", "memgraph"}
     corpus.close()
 
 

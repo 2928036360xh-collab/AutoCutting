@@ -49,6 +49,11 @@ from autocutting.partitioner import (
     select_partitioner as _select_partitioner_factory,
 )
 from autocutting.query_builder import CypherQuery, CypherQueryBuilder, SubgraphRange
+from autocutting.query_builder import (
+    GENERATED_CYPHER_QUERY,
+    CypherGenerator,
+    resolve_generated_query_type,
+)
 from autocutting.runtime import QueryExecutor
 
 from .canonicalizer import canonical_diff, canonicalize_row
@@ -103,7 +108,24 @@ def _build_query(
     *,
     max_hops: int | None = None,
     case_extra: Mapping[str, Any] | None = None,
+    graph: PropertyGraph | None = None,
 ) -> CypherQuery:
+    if query_type == GENERATED_CYPHER_QUERY:
+        if graph is None:
+            raise ValueError("cypher_generated requires the case graph.")
+        values = dict(case_extra or {})
+        seed = int(values.get("cypher_generator_seed", 0) or 0)
+        if seed <= 0:
+            seed = 1
+        shape = values.get("cypher_generator_shape")
+        generated = CypherGenerator().generate(
+            graph,
+            seed=seed,
+            shape=str(shape) if shape else None,
+            max_hops=max_hops or int(values.get("max_hops", 3) or 3),
+            optimizer_hint=hint,
+        )
+        return generated.query
     if query_type in GQS_LITE_QUERIES:
         return build_gqs_lite_query(
             builder, query_type, subgraph_range, hint, case_extra
@@ -276,6 +298,7 @@ class Replayer:
             case_payload.get("hint") or None,
             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
             case_extra=extra,
+            graph=graph,
         )
 
         adapter = self._factory()
@@ -346,6 +369,10 @@ class Replayer:
     ) -> ReplayOutcome:
         kind = self._bug_kind
         query_type = case_payload["query"]
+        extra = case_payload.get("extra") or {}
+        logical_query = resolve_generated_query_type(
+            str(query_type), extra if isinstance(extra, Mapping) else {}
+        )
 
         if kind == "stateful_smoke":
             return ReplayOutcome(
@@ -358,7 +385,7 @@ class Replayer:
             try:
                 if len(block_rows) >= 2:
                     SubtractiveOracle().verify_k_way(
-                        full_rows, block_rows, cutting_pairs, query_type=query_type
+                        full_rows, block_rows, cutting_pairs, query_type=logical_query
                     )
                 else:
                     SubtractiveOracle().verify(
@@ -366,7 +393,7 @@ class Replayer:
                         block_rows[0],
                         [],
                         cutting_pairs,
-                        query_type=query_type,
+                        query_type=logical_query,
                     )
             except OracleViolation as violation:
                 # Apply canonicalization to missing/unexpected to see if they
@@ -375,7 +402,7 @@ class Replayer:
                 only_a, only_b = canonical_diff(
                     violation.missing_results,
                     violation.unexpected_results,
-                    query_type,
+                    logical_query,
                 )
                 return ReplayOutcome(
                     raw_bug_fired=True,
@@ -415,11 +442,11 @@ class Replayer:
                     name: [_normalize_row(row) for row in rows]
                     for name, rows in results.items()
                 }
-                raw_disc = runner.diff_results(normalized)
+                raw_disc = runner.diff_results(normalized, query_type=logical_query)
                 only_a, only_b = canonical_diff(
                     normalized.get(self._backend, []),
                     normalized.get("networkx-baseline", []),
-                    query_type,
+                    logical_query,
                 )
                 return ReplayOutcome(
                     raw_bug_fired=bool(raw_disc),
@@ -432,7 +459,14 @@ class Replayer:
                 baseline.close()
 
         if kind == "apr":
-            partner = lookup_apr_partner(query_type)
+            if query_type == GENERATED_CYPHER_QUERY:
+                return ReplayOutcome(
+                    raw_bug_fired=False,
+                    canonical_bug_fired=False,
+                    bug_kind=None,
+                    error="generated Cypher has no fixed APR replay partner",
+                )
+            partner = lookup_apr_partner(logical_query)
             if partner is None:
                 return ReplayOutcome(
                     raw_bug_fired=False,
@@ -451,6 +485,7 @@ class Replayer:
                 case_payload.get("hint") or None,
                 max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                 case_extra=extra,
+                graph=graph,
             )
             partner_result = QueryExecutor(adapter).execute(partner_cypher, partition)
             partner_rows = [_normalize_row(row) for row in partner_result.full.rows]
@@ -459,7 +494,7 @@ class Replayer:
                     full_rows,
                     partner_rows,
                     backend=self._backend,
-                    query_a=query_type,
+                    query_a=logical_query,
                     query_b=partner_query,
                     canonical_query_type=canonical_query,
                 )
@@ -507,6 +542,7 @@ class Replayer:
                 hint_a or None,
                 max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                 case_extra=extra,
+                graph=graph,
             )
             cypher_b = _build_query(
                 builder,
@@ -515,6 +551,7 @@ class Replayer:
                 hint_b or None,
                 max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                 case_extra=extra,
+                graph=graph,
             )
             res_a = QueryExecutor(adapter).execute(cypher_a, partition)
             res_b = QueryExecutor(adapter).execute(cypher_b, partition)
@@ -525,9 +562,9 @@ class Replayer:
                     rows_a,
                     rows_b,
                     backend=self._backend,
-                    query_a=query_type,
-                    query_b=query_type,
-                    canonical_query_type=query_type,
+                    query_a=logical_query,
+                    query_b=logical_query,
+                    canonical_query_type=logical_query,
                 )
             except APRViolation as violation:
                 return ReplayOutcome(
@@ -581,7 +618,7 @@ class Replayer:
                     ]
                 )
             result = verify_partition(
-                template=query_type,
+                template=logical_query,
                 backend=self._backend,
                 full_rows=replay_full_rows,
                 block_rows_per_wcc=block_rows,
@@ -596,8 +633,8 @@ class Replayer:
 
         if kind == "expected_result_oracle":
             extra = case_payload.get("extra") or {}
-            expected = expected_rows(graph, query_type, extra)
-            missing, unexpected = diff_expected(expected, full_rows, query_type)
+            expected = expected_rows(graph, logical_query, extra)
+            missing, unexpected = diff_expected(expected, full_rows, logical_query)
             fired = bool(missing or unexpected)
             return ReplayOutcome(
                 raw_bug_fired=fired,

@@ -21,6 +21,10 @@ from typing import Sequence
 from autocutting.fuzz.gqs_lite import GQS_LITE_QUERIES, enrich_case_extra
 from autocutting.fuzz.multi_registry import EXPLOSIVE_PATH_TEMPLATES
 from autocutting.graph_model import PropertyGraph
+from autocutting.query_builder.cypher_generator import (
+    GENERATED_CYPHER_QUERY,
+    generated_query_metadata,
+)
 
 
 _DEFAULT_STRATEGIES: tuple[str, ...] = (
@@ -40,7 +44,13 @@ _DEFAULT_STRATEGIES: tuple[str, ...] = (
     "community",
     "spectral",
 )
+_GENERATED_QUERY_WEIGHT: tuple[str, ...] = (GENERATED_CYPHER_QUERY,) * 80
 _DEFAULT_QUERIES: tuple[str, ...] = (
+    # Mainstream GDBMS fuzzing style: schema/structure-aware random Cypher
+    # generation is the default surface. Repeated entries intentionally make
+    # generated query families dominate, while fixed templates remain as
+    # targeted oracle/regression lanes.
+    *_GENERATED_QUERY_WEIGHT,
     "path",
     "triangle",
     "aggregate",
@@ -212,6 +222,18 @@ _RICH_FLOAT_BOUNDARIES: tuple[float, ...] = (
     -1e9,
 )
 _RICH_REPEATED_VALUES: tuple[object, ...] = (None, "", 0, 1, -1, True, False)
+_SCHEMA_MODES: tuple[str, ...] = (
+    "uniform",
+    "label_skew",
+    "property_sparse",
+    "property_dense",
+    "null_heavy",
+)
+_EDGE_MODES: tuple[str, ...] = (
+    "as_generated",
+    "random_flip",
+    "bidirectional_sample",
+)
 PATH_TEMPLATE_SEED_CAP: int = 120
 PATH_TEMPLATE_HOP_CAP: int = 3
 
@@ -293,6 +315,15 @@ class FuzzRandomizer:
         hint = rng.choice(self._hints)
 
         graph, extra = self._generate_graph(topology, seed_size, rng)
+        if query == GENERATED_CYPHER_QUERY:
+            cypher_seed = rng.randrange(1, 2**31 - 1)
+            extra.update(
+                generated_query_metadata(
+                    graph,
+                    seed=cypher_seed,
+                    max_hops=PATH_TEMPLATE_HOP_CAP,
+                )
+            )
         if query in GQS_LITE_QUERIES:
             enrich_case_extra(graph, query, rng, extra)
         extra["small_case"] = int(seed_size <= 12)
@@ -391,15 +422,31 @@ class FuzzRandomizer:
         rng: random.Random,
     ) -> tuple[PropertyGraph, dict[str, int | float | str]]:
         nx_seed = rng.randrange(1, 2**31 - 1)
+        graph_seed = rng.randrange(1, 2**31 - 1)
+        schema_mode = rng.choice(_SCHEMA_MODES)
+        edge_mode = rng.choice(_EDGE_MODES)
         extra: dict[str, int | float | str] = {
             "nx_seed": nx_seed,
+            "graph_seed": graph_seed,
             "value_profile": self._value_profile,
+            "schema_mode": schema_mode,
+            "edge_mode": edge_mode,
+            "parallel_edge_rate": round(
+                rng.uniform(0.0, 0.16 if self._value_profile == "rich" else 0.08),
+                3,
+            ),
+            "self_loop_rate": round(
+                rng.uniform(0.0, 0.04 if self._value_profile == "rich" else 0.02),
+                3,
+            ),
         }
         # Pre-roll topology parameters with the case rng so subsequent label /
         # edge-type rolls stay aligned with what next_case() produced.
         if topology in _BOUNDARY_TOPOLOGIES:
             return (
-                type(self)._build_graph_from_extra(topology, size, extra, rng),
+                type(self)._build_graph_from_extra(
+                    topology, size, extra, random.Random(graph_seed)
+                ),
                 extra,
             )
         if topology == "barabasi_albert":
@@ -424,7 +471,12 @@ class FuzzRandomizer:
             pass
         else:
             raise ValueError(f"Unknown topology: {topology!r}")
-        return type(self)._build_graph_from_extra(topology, size, extra, rng), extra
+        return (
+            type(self)._build_graph_from_extra(
+                topology, size, extra, random.Random(graph_seed)
+            ),
+            extra,
+        )
 
     @staticmethod
     def _build_graph_from_extra(
@@ -436,6 +488,12 @@ class FuzzRandomizer:
         import networkx as nx
 
         nx_seed = int(extra["nx_seed"])
+        graph_seed = extra.get("graph_seed")
+        if graph_seed is not None:
+            try:
+                rng = random.Random(int(graph_seed))
+            except (TypeError, ValueError):
+                pass
         if topology == "barabasi_albert":
             nx_graph = nx.barabasi_albert_graph(size, int(extra["m"]), seed=nx_seed)
         elif topology == "erdos_renyi":
@@ -462,37 +520,123 @@ class FuzzRandomizer:
         value_profile = str(extra.get("value_profile", "classic"))
         if value_profile not in {"classic", "rich"}:
             value_profile = "classic"
+        schema_mode = str(extra.get("schema_mode", "uniform"))
+        if schema_mode not in _SCHEMA_MODES:
+            schema_mode = "uniform"
+        edge_mode = str(extra.get("edge_mode", "as_generated"))
+        if edge_mode not in _EDGE_MODES:
+            edge_mode = "as_generated"
+        try:
+            parallel_edge_rate = max(0.0, min(0.25, float(extra.get("parallel_edge_rate", 0.0))))
+        except (TypeError, ValueError):
+            parallel_edge_rate = 0.0
+        try:
+            self_loop_rate = max(0.0, min(0.08, float(extra.get("self_loop_rate", 0.0))))
+        except (TypeError, ValueError):
+            self_loop_rate = 0.0
         graph = PropertyGraph()
         for node_id in nx_graph.nodes:
-            label_count = rng.randint(1, 3)
-            labels = tuple(rng.sample(_LABEL_POOL, k=label_count))
-            node_property_count = (
-                rng.randint(0, 12)
-                if value_profile == "rich"
-                else rng.randint(5, 10)
-            )
             graph.add_node(
                 f"n{node_id}",
-                labels=labels,
+                labels=_random_labels(rng, schema_mode=schema_mode),
                 properties=_random_properties(
                     rng,
-                    count=node_property_count,
+                    count=_random_property_count(
+                        rng,
+                        value_profile=value_profile,
+                        schema_mode=schema_mode,
+                        edge=False,
+                    ),
                     value_profile=value_profile,
+                    schema_mode=schema_mode,
                 ),
             )
         for source, target in nx_graph.edges:
-            edge_props = _random_properties(
+            src, dst = f"n{source}", f"n{target}"
+            if edge_mode in {"random_flip", "bidirectional_sample"} and rng.random() < 0.5:
+                src, dst = dst, src
+            _add_random_edge(
+                graph,
+                src,
+                dst,
                 rng,
-                count=rng.randint(0, 4 if value_profile == "rich" else 3),
                 value_profile=value_profile,
+                schema_mode=schema_mode,
             )
-            graph.add_edge(
-                f"n{source}",
-                f"n{target}",
-                rng.choice(_REL_POOL),
-                properties=edge_props,
+            if edge_mode == "bidirectional_sample" and rng.random() < 0.30:
+                _add_random_edge(
+                    graph,
+                    dst,
+                    src,
+                    rng,
+                    value_profile=value_profile,
+                    schema_mode=schema_mode,
+                )
+            extra_copies = int(rng.random() < parallel_edge_rate) + int(
+                rng.random() < parallel_edge_rate * 0.35
             )
+            for _ in range(extra_copies):
+                _add_random_edge(
+                    graph,
+                    src,
+                    dst,
+                    rng,
+                    value_profile=value_profile,
+                    schema_mode=schema_mode,
+                )
+        for node_id in list(graph.nodes):
+            if rng.random() < self_loop_rate:
+                _add_random_edge(
+                    graph,
+                    node_id,
+                    node_id,
+                    rng,
+                    value_profile=value_profile,
+                    schema_mode=schema_mode,
+                )
         return graph
+
+
+def _random_labels(
+    rng: random.Random,
+    *,
+    schema_mode: str = "uniform",
+) -> tuple[str, ...]:
+    if schema_mode == "label_skew":
+        labels = ["Entity"]
+        if rng.random() < 0.45:
+            labels.append(rng.choice(_LABEL_POOL[1:]))
+        if rng.random() < 0.15:
+            candidate = rng.choice(_LABEL_POOL[1:])
+            if candidate not in labels:
+                labels.append(candidate)
+        return tuple(labels)
+    label_count = rng.randint(1, 3)
+    return tuple(rng.sample(_LABEL_POOL, k=label_count))
+
+
+def _random_property_count(
+    rng: random.Random,
+    *,
+    value_profile: str,
+    schema_mode: str,
+    edge: bool,
+) -> int:
+    if edge:
+        if schema_mode == "property_dense":
+            return rng.randint(2, 5 if value_profile == "rich" else 3)
+        if schema_mode in {"property_sparse", "null_heavy"}:
+            return rng.randint(0, 1)
+        return rng.randint(0, 4 if value_profile == "rich" else 3)
+    if value_profile != "rich":
+        return rng.randint(5, 10)
+    if schema_mode == "property_sparse":
+        return rng.randint(0, 4)
+    if schema_mode == "property_dense":
+        return rng.randint(8, 12)
+    if schema_mode == "null_heavy":
+        return rng.randint(1, 10)
+    return rng.randint(0, 12)
 
 
 def _random_properties(
@@ -500,6 +644,7 @@ def _random_properties(
     *,
     count: int,
     value_profile: str = "classic",
+    schema_mode: str = "uniform",
 ) -> dict[str, object]:
     """Generate ``count`` random property entries with mixed value types.
 
@@ -515,7 +660,7 @@ def _random_properties(
     props: dict[str, object] = {}
     for name in names:
         if value_profile == "rich":
-            props[name] = _random_rich_value(rng)
+            props[name] = _random_rich_value(rng, schema_mode=schema_mode)
             continue
         kind = rng.choice(("int", "float", "bool", "str"))
         if kind == "int":
@@ -532,20 +677,25 @@ def _random_properties(
     return props
 
 
-def _random_rich_value(rng: random.Random) -> object:
-    kind = rng.choice(
-        (
-            "int_boundary",
-            "float_boundary",
-            "none",
-            "empty_str",
-            "repeated",
-            "int",
-            "float",
-            "bool",
-            "str",
-        )
-    )
+def _random_rich_value(
+    rng: random.Random,
+    *,
+    schema_mode: str = "uniform",
+) -> object:
+    kinds = [
+        "int_boundary",
+        "float_boundary",
+        "none",
+        "empty_str",
+        "repeated",
+        "int",
+        "float",
+        "bool",
+        "str",
+    ]
+    if schema_mode == "null_heavy":
+        kinds.extend(["none", "none", "repeated"])
+    kind = rng.choice(tuple(kinds))
     if kind == "int_boundary":
         return rng.choice(_RICH_INT_BOUNDARIES)
     if kind == "float_boundary":
@@ -588,29 +738,37 @@ def _build_boundary_graph(
     value_profile = str(extra.get("value_profile", "classic"))
     if value_profile not in {"classic", "rich"}:
         value_profile = "classic"
+    schema_mode = str(extra.get("schema_mode", "uniform"))
+    if schema_mode not in _SCHEMA_MODES:
+        schema_mode = "uniform"
     graph = PropertyGraph()
 
     def _add_node(node_id: str) -> None:
-        label_count = rng.randint(1, 3)
-        labels = tuple(rng.sample(_LABEL_POOL, k=label_count))
-        props = _random_properties(
-            rng,
-            count=(
-                rng.randint(0, 12)
-                if value_profile == "rich"
-                else rng.randint(5, 10)
+        graph.add_node(
+            node_id,
+            labels=_random_labels(rng, schema_mode=schema_mode),
+            properties=_random_properties(
+                rng,
+                count=_random_property_count(
+                    rng,
+                    value_profile=value_profile,
+                    schema_mode=schema_mode,
+                    edge=False,
+                ),
+                value_profile=value_profile,
+                schema_mode=schema_mode,
             ),
-            value_profile=value_profile,
         )
-        graph.add_node(node_id, labels=labels, properties=props)
 
     def _add_edge(src: str, dst: str) -> None:
-        props = _random_properties(
+        _add_random_edge(
+            graph,
+            src,
+            dst,
             rng,
-            count=rng.randint(0, 4 if value_profile == "rich" else 3),
             value_profile=value_profile,
+            schema_mode=schema_mode,
         )
-        graph.add_edge(src, dst, rng.choice(_REL_POOL), properties=props)
 
     if topology == "empty":
         for i in range(3):
@@ -651,4 +809,31 @@ def _build_boundary_graph(
     else:
         raise ValueError(f"Unknown boundary topology: {topology!r}")
     return graph
+
+
+def _add_random_edge(
+    graph: PropertyGraph,
+    src: str,
+    dst: str,
+    rng: random.Random,
+    *,
+    value_profile: str,
+    schema_mode: str,
+) -> None:
+    graph.add_edge(
+        src,
+        dst,
+        rng.choice(_REL_POOL),
+        properties=_random_properties(
+            rng,
+            count=_random_property_count(
+                rng,
+                value_profile=value_profile,
+                schema_mode=schema_mode,
+                edge=True,
+            ),
+            value_profile=value_profile,
+            schema_mode=schema_mode,
+        ),
+    )
 

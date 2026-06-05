@@ -59,7 +59,14 @@ from autocutting.oracle import (
     lookup_apr_partner,
 )
 from autocutting.mutators.seed import AdaptiveSeedCandidate, AdaptiveSeedMutator
-from autocutting.query_builder import CypherQueryBuilder, SubgraphRange
+from autocutting.query_builder import (
+    GENERATED_CYPHER_QUERY,
+    CypherQueryBuilder,
+    SubgraphRange,
+    generated_query_metadata,
+    generated_query_is_lossy_safe,
+    resolve_generated_query_type,
+)
 from autocutting.runtime import QueryExecutor
 
 from .campaign import (
@@ -79,7 +86,7 @@ from .multi_registry import (
     LOSSY_ORACLE_TEMPLATES as _LOSSY_ORACLE_TEMPLATES,
     SUBTRACTIVE_REDUCERS as _SUBTRACTIVE_REDUCERS,
 )
-from .randomizer import FuzzCase, FuzzRandomizer
+from .randomizer import FuzzCase, FuzzRandomizer, PATH_TEMPLATE_HOP_CAP
 
 
 @dataclass(slots=True)
@@ -212,6 +219,28 @@ class _BufferedCorpus:
 
 def _oracle_mode(query: str) -> str:
     return _QUERY_ORACLE_MODE.get(query, "differential")
+
+
+def _case_query_type(case: FuzzCase) -> str:
+    return resolve_generated_query_type(case.query, case.extra)
+
+
+def _case_oracle_mode(case: FuzzCase, *, lossy_enabled: bool = False) -> str:
+    if _case_uses_lossy_oracle(case, lossy_enabled):
+        return "partition_lossy"
+    return _QUERY_ORACLE_MODE.get(_case_query_type(case), "differential")
+
+
+def _case_uses_lossy_oracle(case: FuzzCase, enabled: bool) -> bool:
+    if not enabled:
+        return False
+    logical_query = _case_query_type(case)
+    if case.query == GENERATED_CYPHER_QUERY:
+        return (
+            generated_query_is_lossy_safe(case.query, case.extra)
+            and logical_query in _LOSSY_ORACLE_TEMPLATES
+        )
+    return case.query in _LOSSY_ORACLE_TEMPLATES
 
 
 def _minimum_participants_for_query(
@@ -481,15 +510,29 @@ class MultiBackendCampaign:
                 # the Neo4j-GDS partition oracle would be unsound on memgraph.
                 case = self._next_case()
                 resamples = 0
+                logical_query = _case_query_type(case)
                 participants = self._sample_participants(
-                    case.rng_seed, case.query, hint=case.hint
+                    case.rng_seed,
+                    case.query,
+                    hint=case.hint,
+                    logical_query=logical_query,
+                    lossy_eligible=_case_uses_lossy_oracle(
+                        case, self._use_lossy_partition_oracle
+                    ),
                 )
                 while (case.query in self._template_bans or not participants) and (
                     resamples < self._max_case_resamples
                 ):
                     case = self._next_case()
+                    logical_query = _case_query_type(case)
                     participants = self._sample_participants(
-                        case.rng_seed, case.query, hint=case.hint
+                        case.rng_seed,
+                        case.query,
+                        hint=case.hint,
+                        logical_query=logical_query,
+                        lossy_eligible=_case_uses_lossy_oracle(
+                            case, self._use_lossy_partition_oracle
+                        ),
                     )
                     resamples += 1
                 if not participants:
@@ -571,6 +614,14 @@ class MultiBackendCampaign:
         extra = dict(case.extra)
         if seed_size != case.seed_size or topology != case.topology:
             graph, extra = self._randomizer._generate_graph(topology, seed_size, rng)
+        if query == GENERATED_CYPHER_QUERY:
+            extra.update(
+                generated_query_metadata(
+                    graph,
+                    seed=rng.randrange(1, 2**31 - 1),
+                    max_hops=PATH_TEMPLATE_HOP_CAP,
+                )
+            )
         blocks = _coerce_int(
             parameters.get("blocks"),
             default=case.blocks,
@@ -593,16 +644,21 @@ class MultiBackendCampaign:
     def _register_feedback(self, iteration: MultiIterationResult) -> None:
         if self._adaptive is None:
             return
+        logical_query = _case_query_type(iteration.case)
+        oracle_mode = _case_oracle_mode(
+            iteration.case, lossy_enabled=self._use_lossy_partition_oracle
+        )
         row_signatures = [
             f"rows:{backend}:{_bucket_count(row_count)}"
             for backend, row_count in sorted(iteration.full_rows.items())
         ]
         signatures = [
             f"query:{iteration.case.query}",
+            f"logical_query:{logical_query}",
             f"query_family:{_query_family(iteration.case.query)}",
             f"topology:{iteration.case.topology}",
             f"seed_size:{_seed_size_bucket(iteration.case.seed_size)}",
-            f"oracle:{_oracle_mode(iteration.case.query)}",
+            f"oracle:{oracle_mode}",
             f"status:{iteration.bug_kind or 'ok'}",
             *[f"backend:{backend}" for backend in sorted(iteration.participants)],
             *row_signatures,
@@ -620,8 +676,9 @@ class MultiBackendCampaign:
             new_feature_signatures=signatures,
             new_operators=[
                 f"query:{iteration.case.query}",
+                f"logical_query:{logical_query}",
                 f"query_family:{_query_family(iteration.case.query)}",
-                f"oracle:{_oracle_mode(iteration.case.query)}",
+                f"oracle:{oracle_mode}",
                 f"bug:{iteration.bug_kind or 'none'}",
                 *[f"backend:{backend}" for backend in sorted(iteration.participants)],
             ],
@@ -642,25 +699,46 @@ class MultiBackendCampaign:
         metadata: dict[str, Any] | None = None,
     ) -> None:
         try:
+            logical_query = _case_query_type(case)
+            oracle_mode = _case_oracle_mode(
+                case, lossy_enabled=self._use_lossy_partition_oracle
+            )
+            event_metadata = dict(metadata or {})
+            if logical_query != case.query:
+                event_metadata.setdefault("logical_query", logical_query)
+                event_metadata.setdefault(
+                    "cypher_generator_shape",
+                    (case.extra or {}).get("cypher_generator_shape")
+                    if isinstance(case.extra, dict)
+                    else None,
+                )
             self._corpus.record_coverage_event(
                 case_id=case.case_id,
                 backend="+".join(sorted(participants)) or "-",
                 strategy=case.strategy,
                 query_type=case.query,
-                oracle_mode=_oracle_mode(case.query),
+                oracle_mode=oracle_mode,
                 topology=case.topology,
                 hint=case.hint,
                 event_type=event_type,
                 status=status,
                 skip_reason=skip_reason,
                 row_count=row_count,
-                metadata=metadata,
+                metadata=event_metadata,
             )
         except Exception:
             # Coverage is observability, not part of the oracle decision.
             pass
 
-    def _sample_participants(self, rng_seed: int, query: str, *, hint: str = "") -> list[str]:
+    def _sample_participants(
+        self,
+        rng_seed: int,
+        query: str,
+        *,
+        hint: str = "",
+        logical_query: str | None = None,
+        lossy_eligible: bool = False,
+    ) -> list[str]:
         rng = random.Random(rng_seed ^ 0x5BD1E9A3)
         # Filter pool by per-query backend compatibility. The networkx
         # in-process baseline only understands the original four templates
@@ -669,18 +747,18 @@ class MultiBackendCampaign:
         # cannot interpret, so we drop it from the round entirely instead
         # of letting it raise ``oracle_internal_error`` every time.
         compat = set(_QUERY_BACKEND_COMPAT.get(query, set(self._pool)))
+        canonical_query = logical_query or query
+        if query == GENERATED_CYPHER_QUERY and canonical_query != query:
+            compat &= set(_QUERY_BACKEND_COMPAT.get(canonical_query, compat))
         # Lossy partition oracle is per-backend independent, so a single
         # eligible backend is sufficient — bypass the differential 2-min
         # rule that would otherwise drop the round on a memgraph-only or
         # neo4j-only pool.
-        if (
-            self._use_lossy_partition_oracle
-            and query in _LOSSY_ORACLE_TEMPLATES
-        ):
-            required_min = max(1, self._per_round_min)
+        if lossy_eligible:
+            required_min = 1
         else:
             required_min = _minimum_participants_for_query(
-                query, self._per_round_min, pool_size=len(self._pool)
+                canonical_query, self._per_round_min, pool_size=len(self._pool)
             )
         eligible = [
             name for name in self._pool
@@ -961,6 +1039,7 @@ class MultiBackendCampaign:
         max_hops = (
             case.extra.get("max_hops") if isinstance(case.extra, dict) else None
         )
+        logical_query = _case_query_type(case)
         cypher = _build_query(
             builder,
             case.query,
@@ -968,15 +1047,16 @@ class MultiBackendCampaign:
             case.hint or None,
             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
             case_extra=case.extra,
+            graph=graph,
         )
 
-        oracle_mode = _QUERY_ORACLE_MODE.get(case.query, "differential")
-        if self._use_lossy_partition_oracle and case.query in _LOSSY_ORACLE_TEMPLATES:
+        oracle_mode = _QUERY_ORACLE_MODE.get(logical_query, "differential")
+        if _case_uses_lossy_oracle(case, self._use_lossy_partition_oracle):
             oracle_mode = "partition_lossy"
         apr_partner: tuple[str, str] | None = None
         partner_cypher = None
-        if oracle_mode == "differential":
-            apr_partner = lookup_apr_partner(case.query)
+        if oracle_mode == "differential" and case.query != GENERATED_CYPHER_QUERY:
+            apr_partner = lookup_apr_partner(logical_query)
             if apr_partner is not None:
                 partner_query, _canonical_query = apr_partner
                 try:
@@ -987,6 +1067,7 @@ class MultiBackendCampaign:
                         case.hint or None,
                         max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                         case_extra=case.extra,
+                        graph=graph,
                     )
                 except ValueError:
                     partner_cypher = None
@@ -1011,6 +1092,7 @@ class MultiBackendCampaign:
                             hint_a or None,
                             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                             case_extra=case.extra,
+                            graph=graph,
                         )
                         planner_cypher_b = _build_query(
                             builder,
@@ -1019,6 +1101,7 @@ class MultiBackendCampaign:
                             hint_b or None,
                             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                             case_extra=case.extra,
+                            graph=graph,
                         )
                         planner_diff_request = (hint_a, hint_b)
                     except ValueError:
@@ -1036,7 +1119,7 @@ class MultiBackendCampaign:
                 oracle_mode == "partition_lossy"
                 or (
                     oracle_mode == "differential"
-                    and case.query in _SUBTRACTIVE_REDUCERS
+                    and logical_query in _SUBTRACTIVE_REDUCERS
                 )
             )
             else set()
@@ -1310,14 +1393,11 @@ class MultiBackendCampaign:
             # ε-absolute or set-implication invariant against the full-graph
             # result. With <2 WCCs the oracle is a no-op (skip_reason
             # `single_wcc`), no bug recorded.
-            oracle_mode = _QUERY_ORACLE_MODE.get(case.query, "differential")
-            if self._use_lossy_partition_oracle and case.query in _LOSSY_ORACLE_TEMPLATES:
-                oracle_mode = "partition_lossy"
             if oracle_mode == "expected":
-                expected = expected_rows(graph, case.query, case.extra)
+                expected = expected_rows(graph, logical_query, case.extra)
                 expected_violations: dict[str, dict[str, Any]] = {}
                 for name, rows in per_backend_full.items():
-                    missing, unexpected = diff_expected(expected, rows, case.query)
+                    missing, unexpected = diff_expected(expected, rows, logical_query)
                     if missing or unexpected:
                         expected_violations[name] = {
                             "missing": [str(item) for item in missing[:50]],
@@ -1334,6 +1414,7 @@ class MultiBackendCampaign:
                     bug_payload = {
                         "oracle_mode": "expected",
                         "template": case.query,
+                        "logical_query": logical_query,
                         "expected_count": len(expected),
                         "violations": expected_violations,
                         "case": _case_summary(case),
@@ -1344,7 +1425,7 @@ class MultiBackendCampaign:
                         bug_kind=bug_kind,
                         payload=[
                             "expected",
-                            case.query,
+                            logical_query,
                             sorted(expected_violations),
                             sorted(
                                 (
@@ -1421,7 +1502,7 @@ class MultiBackendCampaign:
                 # signal the harness emits: violations are sound, do not
                 # depend on dialect parity, and the bug signature carries
                 # the backend so independent verdicts never collide.
-                spec = lookup_lossy_partition_oracle_spec(case.query)
+                spec = lookup_lossy_partition_oracle_spec(logical_query)
                 eligible_backends = [
                     b for b in per_backend_full.keys()
                     if b in per_backend_blocks and per_backend_blocks[b]
@@ -1434,14 +1515,14 @@ class MultiBackendCampaign:
                 if spec is None:
                     for b in eligible_backends or ["-"]:
                         per_backend_results.append((b, PartitionOracleResult(
-                            template=case.query, backend=b,
+                            template=logical_query, backend=b,
                             skipped=True,
                             skip_reason="template_not_registered_lossy",
                             num_wccs=0, spec=None,
                         )))
                 elif not eligible_backends:
                     per_backend_results.append(("-", PartitionOracleResult(
-                        template=case.query, backend="-",
+                        template=logical_query, backend="-",
                         skipped=True, skip_reason="no_target_backend",
                         num_wccs=0, spec=spec,
                     )))
@@ -1451,7 +1532,7 @@ class MultiBackendCampaign:
                         block_rows = per_backend_blocks[b]
                         try:
                             res = verify_partition_lossy(
-                                template=case.query,
+                                template=logical_query,
                                 backend=b,
                                 full_rows=full_rows,
                                 block_rows_per_block=block_rows,
@@ -1463,7 +1544,7 @@ class MultiBackendCampaign:
                                 f"partition_oracle_lossy: {type(exc).__name__}: {exc}"
                             )
                             res = PartitionOracleResult(
-                                template=case.query, backend=b,
+                                template=logical_query, backend=b,
                                 skipped=True,
                                 skip_reason=f"verify_exception:{type(exc).__name__}",
                                 num_wccs=len(block_rows), spec=spec,
@@ -1521,6 +1602,7 @@ class MultiBackendCampaign:
                     per_backend_payload = {
                         "oracle_mode": "partition_lossy",
                         "template": case.query,
+                        "logical_query": logical_query,
                         "backend": b,
                         "num_blocks": result.num_wccs,
                         "cut_edges": len(partition.cutting_edges),
@@ -1541,7 +1623,7 @@ class MultiBackendCampaign:
                         bug_kind=per_backend_bug_kind,
                         payload=[
                             "partition_lossy",
-                            case.query,
+                            logical_query,
                             b,
                             result.violations[0].invariant,
                         ],
@@ -1703,7 +1785,7 @@ class MultiBackendCampaign:
 
                 if len(wccs_kept) >= 2 and block_rows_per_wcc:
                     result = verify_partition(
-                        template=case.query,
+                        template=logical_query,
                         backend=target_backend,
                         full_rows=full_rows,
                         block_rows_per_wcc=block_rows_per_wcc,
@@ -1715,12 +1797,12 @@ class MultiBackendCampaign:
                         PartitionOracleResult,
                     )
                     result = PartitionOracleResult(
-                        template=case.query,
+                        template=logical_query,
                         backend=target_backend,
                         skipped=True,
                         skip_reason="single_wcc" if len(wccs_kept) < 2 else "execution_error",
                         num_wccs=len(wccs_kept),
-                        spec=lookup_partition_oracle_spec(case.query),
+                        spec=lookup_partition_oracle_spec(logical_query),
                     )
 
                 spec_payload = result.spec.to_payload() if result.spec is not None else None
@@ -1735,7 +1817,7 @@ class MultiBackendCampaign:
                                         full_rows=full_rows,
                                         block_rows_per_wcc=block_rows_per_wcc,
                                         wccs=wccs_kept,
-                                        template=case.query,
+                                        template=logical_query,
                                         backend=target_backend,
                                         cutting_mode="lossless",
                                     )
@@ -1767,6 +1849,7 @@ class MultiBackendCampaign:
                     bug_payload = {
                         "oracle_mode": "partition",
                         "template": case.query,
+                        "logical_query": logical_query,
                         "backend": target_backend,
                         "num_wccs": result.num_wccs,
                         "synthetic_partition": synthetic_partition,
@@ -1782,7 +1865,7 @@ class MultiBackendCampaign:
                         bug_kind=bug_kind,
                         payload=[
                             "partition",
-                            case.query,
+                            logical_query,
                             target_backend,
                             "synth" if synthetic_partition else "natural",
                             result.violations[0].invariant if result.violations else None,
@@ -1858,7 +1941,7 @@ class MultiBackendCampaign:
             ]
             if len(per_backend_full) >= 2:
                 subtractive_violations = self._cross_backend_subtractive_violations(
-                    query=case.query,
+                    query=logical_query,
                     participants=participants,
                     per_backend_full=per_backend_full,
                     per_backend_blocks=per_backend_blocks,
@@ -1866,7 +1949,7 @@ class MultiBackendCampaign:
                 )
             else:
                 subtractive_violations = self._single_backend_subtractive_violations(
-                    query=case.query,
+                    query=logical_query,
                     participants=participants,
                     per_backend_full=per_backend_full,
                     per_backend_blocks=per_backend_blocks,
@@ -1892,7 +1975,7 @@ class MultiBackendCampaign:
                                 primary_rows,
                                 partner_rows,
                                 backend=name,
-                                query_a=case.query,
+                                query_a=logical_query,
                                 query_b=partner_query,
                                 canonical_query_type=canonical_query,
                             )
@@ -1917,9 +2000,9 @@ class MultiBackendCampaign:
                         apr_oracle.verify_pair(
                             rows_a, rows_b,
                             backend=name,
-                            query_a=case.query,
-                            query_b=case.query,
-                            canonical_query_type=case.query,
+                            query_a=logical_query,
+                            query_b=logical_query,
+                            canonical_query_type=logical_query,
                         )
                     except APRViolation as v:
                         planner_diff_violations[name] = {
@@ -1934,7 +2017,7 @@ class MultiBackendCampaign:
             if len(per_backend_full) >= 2:
                 runner = DifferentialRunner(adapters_for_diff)
                 discrepancies = runner.diff_results(
-                    per_backend_full, query_type=case.query
+                    per_backend_full, query_type=logical_query
                 )
                 diff_records = [
                     {
@@ -2312,20 +2395,23 @@ class MultiBackendCampaign:
         participants: Sequence[str],
         bug_kind: str,
     ) -> bool:
+        logical_query = _case_query_type(case)
         if bug_kind in {"differential", "subtractive_oracle"}:
             _, _, repeats_diff, repeats_sub = self._silent_replay(case, participants)
             if bug_kind == "differential":
                 return bool(repeats_diff)
             return bool(repeats_sub)
         if bug_kind == "apr":
-            partner = lookup_apr_partner(case.query)
+            if case.query == GENERATED_CYPHER_QUERY:
+                return False
+            partner = lookup_apr_partner(logical_query)
             if partner is None:
                 return False
             partner_query, canonical_query = partner
             return self._silent_replay_equivalent_pair(
                 case=case,
                 participants=participants,
-                query_a=case.query,
+                query_a=logical_query,
                 query_b=partner_query,
                 hint_a=case.hint,
                 hint_b=case.hint,
@@ -2346,7 +2432,7 @@ class MultiBackendCampaign:
                 query_b=case.query,
                 hint_a=hint_a,
                 hint_b=hint_b,
-                canonical_query_type=case.query,
+                canonical_query_type=logical_query,
             )
         if bug_kind == "expected_result_oracle":
             graph = case.graph.copy()
@@ -2365,8 +2451,9 @@ class MultiBackendCampaign:
                 case.hint or None,
                 max_hops=int(max_hops) if isinstance(max_hops, int) else None,
                 case_extra=case.extra,
+                graph=graph,
             )
-            expected = expected_rows(graph, case.query, case.extra)
+            expected = expected_rows(graph, logical_query, case.extra)
             adapters_to_close: list[GraphAdapter] = []
             try:
                 for name in participants:
@@ -2378,7 +2465,7 @@ class MultiBackendCampaign:
                         block_query_keys=set(),
                     )
                     actual = [_normalize_row(r) for r in reports["primary"].full.rows]
-                    missing, unexpected = diff_expected(expected, actual, case.query)
+                    missing, unexpected = diff_expected(expected, actual, logical_query)
                     if missing or unexpected:
                         return True
             finally:
@@ -2418,6 +2505,7 @@ class MultiBackendCampaign:
             hint_a or None,
             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
             case_extra=case.extra,
+            graph=graph,
         )
         cypher_b = _build_query(
             builder,
@@ -2426,6 +2514,7 @@ class MultiBackendCampaign:
             hint_b or None,
             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
             case_extra=case.extra,
+            graph=graph,
         )
         adapters_to_close: list[GraphAdapter] = []
         try:
@@ -2479,6 +2568,7 @@ class MultiBackendCampaign:
         max_hops = (
             case.extra.get("max_hops") if isinstance(case.extra, dict) else None
         )
+        logical_query = _case_query_type(case)
         cypher = _build_query(
             builder,
             case.query,
@@ -2486,6 +2576,7 @@ class MultiBackendCampaign:
             case.hint or None,
             max_hops=int(max_hops) if isinstance(max_hops, int) else None,
             case_extra=case.extra,
+            graph=graph,
         )
         per_full: dict[str, list[Any]] = {}
         per_blocks: dict[str, list[list[Any]]] = {}
@@ -2500,7 +2591,7 @@ class MultiBackendCampaign:
                         {"primary": cypher},
                         partition,
                         block_query_keys=(
-                            {"primary"} if case.query in _SUBTRACTIVE_REDUCERS else set()
+                            {"primary"} if logical_query in _SUBTRACTIVE_REDUCERS else set()
                         ),
                     )
                     execution = reports["primary"]
@@ -2518,7 +2609,7 @@ class MultiBackendCampaign:
             ]
             if len(per_full) >= 2:
                 subtractive_violations = self._cross_backend_subtractive_violations(
-                    query=case.query,
+                    query=logical_query,
                     participants=participants,
                     per_backend_full=per_full,
                     per_backend_blocks=per_blocks,
@@ -2526,7 +2617,7 @@ class MultiBackendCampaign:
                 )
             else:
                 subtractive_violations = self._single_backend_subtractive_violations(
-                    query=case.query,
+                    query=logical_query,
                     participants=participants,
                     per_backend_full=per_full,
                     per_backend_blocks=per_blocks,
@@ -2535,7 +2626,7 @@ class MultiBackendCampaign:
             diff_records: list[dict[str, Any]] = []
             if len(per_full) >= 2:
                 runner = DifferentialRunner(adapters_for_diff)
-                discrepancies = runner.diff_results(per_full, query_type=case.query)
+                discrepancies = runner.diff_results(per_full, query_type=logical_query)
                 diff_records = [
                     {
                         "backend_a": d.backend_a,
@@ -2662,6 +2753,7 @@ class MultiBackendCampaign:
         attempts = self._lossy_replay_attempts
         votes = 1  # the violation we just observed
         extra_needed = attempts - 1
+        logical_query = _case_query_type(case)
         for _ in range(extra_needed):
             try:
                 adapter = self._factories[backend]()
@@ -2686,7 +2778,7 @@ class MultiBackendCampaign:
                     if b.block_id in exe.blocks
                 ]
                 result = verify_partition_lossy(
-                    template=case.query,
+                    template=logical_query,
                     backend=backend,
                     full_rows=full_rows,
                     block_rows_per_block=block_rows,

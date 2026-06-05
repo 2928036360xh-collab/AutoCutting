@@ -1,6 +1,62 @@
 from autocutting.query_builder import CypherQueryBuilder, SubgraphRange
 
 
+def test_cypher_generator_is_deterministic_and_diverse() -> None:
+    from autocutting.fuzz.randomizer import FuzzRandomizer
+    from autocutting.query_builder.cypher_generator import CypherGenerator
+
+    case = FuzzRandomizer(
+        master_seed=101,
+        seed_size_range=(20, 20),
+        block_range=(2, 2),
+        queries=("cypher_generated",),
+        topologies=("bridge",),
+        value_profile="rich",
+    ).next_case()
+    generator = CypherGenerator()
+
+    query_a = generator.generate(
+        case.graph,
+        seed=1234,
+        shape="two_hop_path",
+        max_hops=3,
+    )
+    query_b = generator.generate(
+        case.graph,
+        seed=1234,
+        shape="two_hop_path",
+        max_hops=3,
+    )
+    generated = {
+        generator.generate(case.graph, seed=seed, max_hops=3).query.text
+        for seed in range(24)
+    }
+
+    assert query_a.query.text == query_b.query.text
+    assert query_a.query.parameters == query_b.query.parameters
+    assert query_a.oracle_query_type == "two_hop_pairs"
+    assert query_a.lossy_safe is True
+    assert len(generated) >= 8
+    assert all("RETURN" in text for text in generated)
+
+
+def test_cypher_generator_node_degree_uses_stable_degree_expression() -> None:
+    from autocutting.graph_model import PropertyGraph
+    from autocutting.query_builder.cypher_generator import CypherGenerator
+
+    graph = PropertyGraph()
+    graph.add_node("n0")
+
+    query = CypherGenerator().generate(
+        graph,
+        seed=5,
+        shape="node_degree",
+    )
+
+    assert "size((n)--()) AS degree" in query.text
+    assert "size((n)-[]-())" not in query.text
+
+
 def test_build_multi_hop_path_query_omits_subgraph_filter() -> None:
     builder = CypherQueryBuilder()
 
