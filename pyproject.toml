@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "autocutting"
 version = "0.1.0"
-description = "Graph-database logic vulnerability detection project scaffold."
+description = "Graph-cutting and differential testing research prototype for graph databases."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["py2neo>=2021.2.4"]

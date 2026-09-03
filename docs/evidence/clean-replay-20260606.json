@@ -1,0 +1,1234 @@
+{
+  "provenance": {
+    "source": "manual_repro_20260606_122152/manual_confirmation/remote_final/results.jsonl",
+    "source_sha256": "acdc9a8401c806b4eab7cf2bfae7aeaec0cbd6be4e5a7198bdb21ef78b1454d8",
+    "scope": "Historical internal replay, not upstream confirmation; source path fields omitted.",
+    "minimal_degree_comparison_sha256": "7277dd8ba7aee95367f8c5e655767d7fca6cb225aa16d926dd03e977009517bf"
+  },
+  "summary": {
+    "records": 36,
+    "unique_signatures": 34,
+    "classifications": {
+      "not_reproduced": 35,
+      "confirmed": 1
+    }
+  },
+  "records": [
+    {
+      "signature": "0bb47f7edd2893e4b0b7f1a8de87c1852192ad7125a916695fa42503cddb5d2b",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "apr_two_hop",
+      "case_id": "case-000366-7c7d1fd1",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 294,
+      "block_row_counts": [
+        10,
+        201
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 366,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 544.428
+    },
+    {
+      "signature": "3a349784e37311efea53aeafc50ba9ffcac6d63ba681c8dc9d521351df6a68dd",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "two_hop_pairs",
+      "case_id": "case-000202-6186d94f",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 2,
+      "block_row_counts": [
+        1,
+        0
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 24,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 351.768
+    },
+    {
+      "signature": "3c14bd7091e8a2390ccc7270685f266f2c5372a2d1822d739cce8a96563a81b7",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "two_hop_pairs",
+      "case_id": "case-000087-5db18ef3",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 2,
+      "block_row_counts": [
+        0,
+        2
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 2,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 40.047
+    },
+    {
+      "signature": "5634c6a944d12f000dff5560901d8445c2f573b4766db5d778201e2b4177f3dc",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "edge_count",
+      "case_id": "case-000009-0db6e2fa",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 1,
+      "block_row_counts": [
+        1,
+        1,
+        1
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 1,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 33.989
+    },
+    {
+      "signature": "5d56c49f6f77b5e5ed1875878899b85335e891365bbbc282164e51596c6fe8e5",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "edge_count",
+      "case_id": "case-000016-2dc3e0bf",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 1,
+      "block_row_counts": [
+        1,
+        1
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 1,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 380.498
+    },
+    {
+      "signature": "614c33eecb0ff6047630b4e45575f4915d9460455bf43d0a958958f63d356002",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "apr_two_hop",
+      "case_id": "case-000366-7c7d1fd1",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 294,
+      "block_row_counts": [
+        10,
+        201
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 2,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 4,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 841.383
+    },
+    {
+      "signature": "7ec9c14efeea7c968d8376a789d5711ba1d5498b60ec9218c728758b15c4f4f0",
+      "lane": "cypher-complex",
+      "kind": "differential",
+      "template": "coalesce_pairs",
+      "case_id": "case-001688-23ad2114",
+      "classification": "not_reproduced",
+      "participants": [
+        "neo4j",
+        "kuzu",
+        "memgraph"
+      ],
+      "backend_results": {
+        "neo4j": {
+          "row_count": 217,
+          "sample": [
+            {
+              "id": "n0",
+              "partner_id": "n100"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n2"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n101"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n1"
+            },
+            {
+              "id": "n43",
+              "partner_id": "n44"
+            },
+            {
+              "id": "n43",
+              "partner_id": "n45"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n101"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n3"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n2"
+            },
+            {
+              "id": "n3",
+              "partner_id": "n4"
+            },
+            {
+              "id": "n3",
+              "partner_id": "n5"
+            },
+            {
+              "id": "n7",
+              "partner_id": "n8"
+            },
+            {
+              "id": "n7",
+              "partner_id": "n9"
+            },
+            {
+              "id": "n66",
+              "partner_id": "n68"
+            },
+            {
+              "id": "n66",
+              "partner_id": "n67"
+            },
+            {
+              "id": "n93",
+              "partner_id": "n94"
+            },
+            {
+              "id": "n93",
+              "partner_id": "n95"
+            },
+            {
+              "id": "n2",
+              "partner_id": "n72"
+            },
+            {
+              "id": "n2",
+              "partner_id": "n3"
+            },
+            {
+              "id": "n4",
+              "partner_id": "n5"
+            }
+          ]
+        },
+        "kuzu": {
+          "row_count": 217,
+          "sample": [
+            {
+              "id": "n0",
+              "partner_id": "n1"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n2"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n100"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n101"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n2"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n3"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n101"
+            },
+            {
+              "id": "n2",
+              "partner_id": "n3"
+            },
+            {
+              "id": "n2",
+              "partner_id": "n72"
+            },
+            {
+              "id": "n3",
+              "partner_id": "n4"
+            },
+            {
+              "id": "n3",
+              "partner_id": "n5"
+            },
+            {
+              "id": "n4",
+              "partner_id": "n5"
+            },
+            {
+              "id": "n4",
+              "partner_id": "n5"
+            },
+            {
+              "id": "n4",
+              "partner_id": "n6"
+            },
+            {
+              "id": "n4",
+              "partner_id": "n6"
+            },
+            {
+              "id": "n5",
+              "partner_id": "n6"
+            },
+            {
+              "id": "n5",
+              "partner_id": "n7"
+            },
+            {
+              "id": "n6",
+              "partner_id": "n8"
+            },
+            {
+              "id": "n6",
+              "partner_id": "n66"
+            },
+            {
+              "id": "n6",
+              "partner_id": "n80"
+            }
+          ]
+        },
+        "memgraph": {
+          "row_count": 217,
+          "sample": [
+            {
+              "id": "n0",
+              "partner_id": "n1"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n101"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n2"
+            },
+            {
+              "id": "n0",
+              "partner_id": "n100"
+            },
+            {
+              "id": "n43",
+              "partner_id": "n45"
+            },
+            {
+              "id": "n43",
+              "partner_id": "n44"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n2"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n3"
+            },
+            {
+              "id": "n1",
+              "partner_id": "n101"
+            },
+            {
+              "id": "n3",
+              "partner_id": "n5"
+            },
+            {
+              "id": "n3",
+              "partner_id": "n4"
+            },
+            {
+              "id": "n7",
+              "partner_id": "n9"
+            },
+            {
+              "id": "n7",
+              "partner_id": "n8"
+            },
+            {
+              "id": "n66",
+              "partner_id": "n67"
+            },
+            {
+              "id": "n66",
+              "partner_id": "n68"
+            },
+            {
+              "id": "n93",
+              "partner_id": "n95"
+            },
+            {
+              "id": "n93",
+              "partner_id": "n94"
+            },
+            {
+              "id": "n2",
+              "partner_id": "n3"
+            },
+            {
+              "id": "n2",
+              "partner_id": "n72"
+            },
+            {
+              "id": "n4",
+              "partner_id": "n6"
+            }
+          ]
+        }
+      },
+      "backend_errors": {},
+      "pair_diffs": {},
+      "elapsed_ms": 784.59
+    },
+    {
+      "signature": "851c1addfdc02291e904016567b258ec20efaac5a0609307a142d3a81d1f66c7",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "path",
+      "case_id": "case-000013-7f19f3a8",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 51830,
+      "block_row_counts": [
+        51622,
+        0
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 5276,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 7792.534
+    },
+    {
+      "signature": "ba2e83c2719f9d6f7f7ee351ae14464b8e8a7b31dd6bc2485552e65039ec4688",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "triangle",
+      "case_id": "case-000831-1cfb2930",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 11,
+      "block_row_counts": [
+        11,
+        0
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 8,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 58.602
+    },
+    {
+      "signature": "be1e1799c824a246c28da2794784fc72f090ecbbe70256b0fd47efe5fa68cf56",
+      "lane": "cypher-complex",
+      "kind": "planner_diff",
+      "template": "unwind_collect",
+      "case_id": "case-000590-3a53b10b",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "CYPHER connectComponentsPlanner=idp",
+          "hint_b": "CYPHER updateStrategy=eager",
+          "row_count_a": 0,
+          "row_count_b": 0,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 0,
+          "original_only_in_b_count": 43
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 38.581
+    },
+    {
+      "signature": "c151ba8cd3d36cf779b8789aa7430165580bf5bae94012a1b50e4369bc5ca272",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "node_degree",
+      "case_id": "case-000058-4947b7d8",
+      "classification": "confirmed",
+      "backend": "kuzu",
+      "full_row_count": 16,
+      "block_row_counts": [
+        14,
+        1,
+        1
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 2,
+      "violation_samples": [
+        {
+          "template": "node_degree",
+          "backend": "kuzu",
+          "invariant": "lossy_per_node_monotone_ge_violation",
+          "block_index": 1,
+          "node_id": "n1",
+          "full_value": 4,
+          "block_value": 5,
+          "abs_diff": 1.0,
+          "extra": {}
+        },
+        {
+          "template": "node_degree",
+          "backend": "kuzu",
+          "invariant": "lossy_per_node_monotone_ge_violation",
+          "block_index": 2,
+          "node_id": "n10",
+          "full_value": 4,
+          "block_value": 5,
+          "abs_diff": 1.0,
+          "extra": {}
+        }
+      ],
+      "original_violation_count": 2,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 4,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 407.628
+    },
+    {
+      "signature": "d2ca8b14d778113147d0ac0b80e569c659cf2251ff7b4deb2761dcac45658255",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "path",
+      "case_id": "case-000026-5e14511a",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 70,
+      "block_row_counts": [
+        0,
+        32
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 16,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 159.925
+    },
+    {
+      "signature": "da78959076f9db13b2adecb3db562165d41da4420eac6621c71da81e5614deff",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "optional_partner",
+      "case_id": "case-000387-54d7eafa",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 248,
+      "block_row_counts": [
+        21,
+        187
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 6,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 4,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 746.456
+    },
+    {
+      "signature": "f55a4090964102f9b0f78930e2580cd9c7f10223ee617527fbaaecad7d0797ff",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "optional_partner",
+      "case_id": "case-001071-2666c84a",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 211,
+      "block_row_counts": [
+        27,
+        158
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 1,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 4,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 209.614
+    },
+    {
+      "signature": "fa4f23f3a2bace39780733cf168664e5978ae013262a4a1949ec36b233afe60c",
+      "lane": "cypher-complex",
+      "kind": "partition_oracle_lossy",
+      "template": "triangle",
+      "case_id": "case-001603-2a578892",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 0,
+      "block_row_counts": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 16,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 510.056
+    },
+    {
+      "signature": "10f8348f8677e8aa61e0ae85aca3b58d5ef1a9e28abe1a2850ffa0288034bb5d",
+      "lane": "cypher-heavy",
+      "kind": "planner_diff",
+      "template": "list_predicate_path",
+      "case_id": "case-800020-21b483df",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER runtime=slotted",
+          "hint_b": "CYPHER connectComponentsPlanner=idp",
+          "row_count_a": 5990,
+          "row_count_b": 5990,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 5739,
+          "original_only_in_b_count": 1309
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 452.375
+    },
+    {
+      "signature": "14e928f2cf0d47d9b7fb4886049a0185fb9a2133d6022924cf004ce9899b1a96",
+      "lane": "cypher-heavy",
+      "kind": "planner_diff",
+      "template": "list_predicate_path",
+      "case_id": "case-000083-48f8debc",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER planner=idp",
+          "hint_b": "",
+          "row_count_a": 6911,
+          "row_count_b": 6911,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 6911,
+          "original_only_in_b_count": 0
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 515.224
+    },
+    {
+      "signature": "37b6ea022832a8aae428a3021e96ee415f0606b00e68237dc629dc6fbd207c39",
+      "lane": "cypher-heavy",
+      "kind": "planner_diff",
+      "template": "list_predicate_path",
+      "case_id": "case-000256-28dfa3be",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER planner=cost",
+          "hint_b": "CYPHER updateStrategy=eager",
+          "row_count_a": 197646,
+          "row_count_b": 197646,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 2,
+          "original_only_in_b_count": 612728
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 12453.789
+    },
+    {
+      "signature": "551deb4292f4b6ed83c3284bb42899d39b0050316c43ab04e39f6c9a315466b9",
+      "lane": "cypher-heavy",
+      "kind": "planner_diff",
+      "template": "list_predicate_path",
+      "case_id": "case-1602965-7111f2b8",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER operatorEngine=interpreted",
+          "hint_b": "CYPHER connectComponentsPlanner=idp",
+          "row_count_a": 5,
+          "row_count_b": 5,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 5,
+          "original_only_in_b_count": 0
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 18.679
+    },
+    {
+      "signature": "6150566f4555f2ffad460e5bbe802e666c6472b6fecd696c1e789b76661fb666",
+      "lane": "cypher-heavy",
+      "kind": "planner_diff",
+      "template": "list_predicate_path",
+      "case_id": "case-021775-7743f7fa",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "",
+          "hint_b": "CYPHER planner=cost",
+          "row_count_a": 1821,
+          "row_count_b": 1821,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 1001,
+          "original_only_in_b_count": 0
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 536.557
+    },
+    {
+      "signature": "c62aa170489471562cb0b6e23e279696e41577dbe00ea2cf105c95cebf776fe5",
+      "lane": "cypher-heavy",
+      "kind": "planner_diff",
+      "template": "list_predicate_path",
+      "case_id": "case-000079-6268b5f5",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER connectComponentsPlanner=greedy",
+          "hint_b": "CYPHER planner=cost",
+          "row_count_a": 20724,
+          "row_count_b": 20724,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 18687,
+          "original_only_in_b_count": 43292
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 1324.822
+    },
+    {
+      "signature": "83c044fc4a44f5f5cc09bd4848dc18eadeb5e886c3aa0d407e6bdd20a2e3efe3",
+      "lane": "gds-algorithm-partition",
+      "kind": "partition_oracle_lossy",
+      "template": "gds_wcc",
+      "case_id": "case-005602-70964fbf",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 100,
+      "block_row_counts": [
+        20,
+        80
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 87,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 270.84
+    },
+    {
+      "signature": "8a25e64195510f423b6877f0fedefaa01c4baac7670a771980226b15cae9169a",
+      "lane": "gds-algorithm-partition",
+      "kind": "partition_oracle_lossy",
+      "template": "gds_wcc",
+      "case_id": "case-000096-2d8bb07c",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 6,
+      "block_row_counts": [
+        3,
+        3
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 8,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 22.288
+    },
+    {
+      "signature": "0b009b85d77ec32250d5e8dc3dd89da779451719651336969dd23539b671b7fe",
+      "lane": "path-heavy",
+      "kind": "partition_oracle_lossy",
+      "template": "var_path",
+      "case_id": "case-000052-20485872",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 35,
+      "block_row_counts": [
+        15,
+        14
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 28,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 48.01
+    },
+    {
+      "signature": "4b37280f7cb859f437cf46f024b5a6cb97bd44ec746e8ca4d41cfaded597f6a4",
+      "lane": "path-heavy",
+      "kind": "planner_diff",
+      "template": "named_path_metrics",
+      "case_id": "case-000093-13184763",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER connectComponentsPlanner=idp",
+          "hint_b": "CYPHER runtime=slotted",
+          "row_count_a": 1562,
+          "row_count_b": 1562,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 1167,
+          "original_only_in_b_count": 0
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 133.883
+    },
+    {
+      "signature": "64870a9ec70d4cf479c64bbc83471381d19869600a6837b5144f054e09ab5fdf",
+      "lane": "path-heavy",
+      "kind": "partition_oracle_lossy",
+      "template": "var_path",
+      "case_id": "case-000005-7693170c",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 287,
+      "block_row_counts": [
+        136,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        104
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 1379,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 4,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 1095.591
+    },
+    {
+      "signature": "851c1addfdc02291e904016567b258ec20efaac5a0609307a142d3a81d1f66c7",
+      "lane": "path-heavy",
+      "kind": "partition_oracle_lossy",
+      "template": "path",
+      "case_id": "case-000018-1b251d18",
+      "classification": "not_reproduced",
+      "backend": "neo4j",
+      "full_row_count": 738341,
+      "block_row_counts": [
+        71263,
+        83340
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 1069,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 56927.434
+    },
+    {
+      "signature": "9dddc7a33d44e22f5d213ea38ac47c32844de308b06f1d24b5cef1a40bfcf0f6",
+      "lane": "path-heavy",
+      "kind": "planner_diff",
+      "template": "var_len_zero",
+      "case_id": "case-000059-646102be",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER connectComponentsPlanner=greedy",
+          "hint_b": "CYPHER runtime=slotted",
+          "row_count_a": 13,
+          "row_count_b": 13,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 12,
+          "original_only_in_b_count": 0
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 21.591
+    },
+    {
+      "signature": "b584e749aebdea6aabaad1dc6c1fe2087b5ff66a209f006c982379d1ed2ee3cf",
+      "lane": "path-heavy",
+      "kind": "planner_diff",
+      "template": "named_path_metrics",
+      "case_id": "case-000338-1f02c2e2",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "hint_a": "CYPHER updateStrategy=eager",
+          "hint_b": "",
+          "row_count_a": 320,
+          "row_count_b": 320,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 0,
+          "original_only_in_b_count": 4642
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 51.05
+    },
+    {
+      "signature": "d2ca8b14d778113147d0ac0b80e569c659cf2251ff7b4deb2761dcac45658255",
+      "lane": "path-heavy",
+      "kind": "partition_oracle_lossy",
+      "template": "path",
+      "case_id": "case-000022-18b275f4",
+      "classification": "not_reproduced",
+      "backend": "memgraph",
+      "full_row_count": 41966,
+      "block_row_counts": [
+        732,
+        2999
+      ],
+      "skipped": false,
+      "skip_reason": null,
+      "violation_count": 0,
+      "violation_samples": [],
+      "original_violation_count": 9,
+      "original_replay_vote": {
+        "attempts": 4,
+        "passes": 3,
+        "required": 3,
+        "confirmed": true
+      },
+      "elapsed_ms": 2388.65
+    },
+    {
+      "signature": "dbd6de036e79b9a7336bdfd8cba1b20732dedb50942365fcf8ab8af94710a6e3",
+      "lane": "path-heavy",
+      "kind": "planner_diff",
+      "template": "var_len_zero",
+      "case_id": "case-000468-098e8f02",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "",
+          "hint_b": "CYPHER planner=idp",
+          "row_count_a": 3,
+          "row_count_b": 3,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 0,
+          "original_only_in_b_count": 1
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 46.439
+    },
+    {
+      "signature": "0b338f3284a019a224db689a6b8328ed3842cd38a188a1dc182c8336cf0fb207",
+      "lane": "planner-cypher",
+      "kind": "planner_diff",
+      "template": "union_in_out",
+      "case_id": "case-000027-70d3181e",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "CYPHER planner=cost",
+          "hint_b": "CYPHER planner=idp",
+          "row_count_a": 0,
+          "row_count_b": 0,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 0,
+          "original_only_in_b_count": 1
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 42.717
+    },
+    {
+      "signature": "88392dd4790636b2e1f0e6e2793fdd34f252a8b5be1e3f2b8ec059f1aba5ab40",
+      "lane": "planner-cypher",
+      "kind": "planner_diff",
+      "template": "negation",
+      "case_id": "case-001588-0e027dd4",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "CYPHER planner=cost",
+          "hint_b": "CYPHER connectComponentsPlanner=idp",
+          "row_count_a": 1,
+          "row_count_b": 1,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 1,
+          "original_only_in_b_count": 1
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 149.427
+    },
+    {
+      "signature": "99c5d44b73b1107d0219ed0581484ef7a11ffb1d7d914b83dc5d92566d21fa79",
+      "lane": "planner-cypher",
+      "kind": "planner_diff",
+      "template": "cypher_generated",
+      "case_id": "case-000592-16488ffb",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "CYPHER runtime=slotted",
+          "hint_b": "CYPHER operatorEngine=interpreted",
+          "row_count_a": 1,
+          "row_count_b": 1,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 1,
+          "original_only_in_b_count": 0
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 27.865
+    },
+    {
+      "signature": "c17a89a376ac4ae5edf1bd230ebb75785abc6cce27f289cee3c8a9b450dbe2c4",
+      "lane": "planner-cypher",
+      "kind": "planner_diff",
+      "template": "cypher_generated",
+      "case_id": "case-000137-0640a06d",
+      "classification": "not_reproduced",
+      "confirmed_backends": [],
+      "backend_results": {
+        "neo4j": {
+          "hint_a": "CYPHER planner=cost",
+          "hint_b": "",
+          "row_count_a": 3,
+          "row_count_b": 3,
+          "only_in_a_count": 0,
+          "only_in_b_count": 0,
+          "only_in_a_sample": [],
+          "only_in_b_sample": [],
+          "original_only_in_a_count": 1,
+          "original_only_in_b_count": 1
+        }
+      },
+      "backend_errors": {},
+      "elapsed_ms": 151.704
+    },
+    {
+      "signature": "f7ceaf0c62ba996b48c06409b1427fcf033ef8d16974f98c95317a7ba392c225",
+      "lane": "planner-cypher",
+      "kind": "subtractive_oracle",
+      "template": "label_filter",
+      "case_id": "case-000926-375fc5fd",
+      "classification": "not_reproduced",
+      "participants": [
+        "memgraph",
+        "neo4j"
+      ],
+      "confirmed_backends": [],
+      "backend_results": {
+        "memgraph": {
+          "status": "passed",
+          "full_row_count": 1,
+          "block_row_counts": [
+            1,
+            1
+          ],
+          "violation": null
+        },
+        "neo4j": {
+          "status": "passed",
+          "full_row_count": 1,
+          "block_row_counts": [
+            1,
+            1
+          ],
+          "violation": null
+        }
+      },
+      "backend_errors": {},
+      "cross_backend_findings": {},
+      "elapsed_ms": 389.697
+    }
+  ]
+}

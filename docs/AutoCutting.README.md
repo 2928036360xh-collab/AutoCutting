@@ -1,14 +1,18 @@
 # AutoCutting
 
+> Historical development overview. For current support, results and verified commands, use the [root README](../README.md) and [reproducibility guide](reproducibility.md).
+
 用于图数据库逻辑漏洞检测的 Python 项目骨架。
 
 ## 模块布局
 
 ```text
 src/autocutting/
-  adapter_layer/        # 图后端统一适配层
+  adapters/             # 图后端统一适配层
+  adapter_layer.py      # 兼容导出入口
   graph_generator/      # 样本图/模板图生成
-  isomorphic_mutator/   # 保持同构的图变异器
+  mutators/iso/         # 保持同构的图变异器
+  isomorphic_mutator.py # 兼容导出入口
   graph_model.py        # 后端无关的内存图表示
 ```
 
@@ -40,7 +44,7 @@ cross-backend full-graph differential 仍保留，但优先级低于这个分区
 
 ## Gliscer/GSlicer 对照升级
 
-详见 [gliscer-upgrade-plan.md](gliscer-upgrade-plan.md)。该文档逐条对照论文中的自给自足 oracle、lossy/lossless cutting、数据干扰隔离、查询不变性、自动规格发现和覆盖扩展，并记录当前项目已落地与仍不足的部分。
+详见 [gslicer-upgrade-plan.md](gslicer-upgrade-plan.md)。这是历史升级计划；其中目标和验收条件不能直接视为当前已经验证的功能。
 
 ## 快速开始
 

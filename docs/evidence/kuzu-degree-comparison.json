@@ -1,0 +1,168 @@
+{
+  "neo4j": {
+    "single_node": {
+      "size_pattern": "ERROR CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: A pattern expression should only be used in order to test the existence of a pattern. It can no longer be used inside the function size(), an alternative is to replace size() with COUNT {}. (line 1, column 52 (offset: 51))\n\"MATCH (n:Entity) RETURN n.node_id AS node_id, size((n)--()) AS degree ORDER BY node_id\"\n                                                    ^} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. A pattern expression should only be used in order to test the existence of a pattern. It can no longer be used inside the function size(), an alternative is to replace size() with COUNT {}. (line 1, column 52 (offset: 51))\n\"MATCH (n:Entity) RETURN n.node_id AS node_id, size((n)--()) AS degree ORDER BY node_id\"\n                                                    ^}",
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 0
+        }
+      ]
+    },
+    "one_edge": {
+      "size_pattern": "ERROR CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: A pattern expression should only be used in order to test the existence of a pattern. It can no longer be used inside the function size(), an alternative is to replace size() with COUNT {}. (line 1, column 52 (offset: 51))\n\"MATCH (n:Entity) RETURN n.node_id AS node_id, size((n)--()) AS degree ORDER BY node_id\"\n                                                    ^} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. A pattern expression should only be used in order to test the existence of a pattern. It can no longer be used inside the function size(), an alternative is to replace size() with COUNT {}. (line 1, column 52 (offset: 51))\n\"MATCH (n:Entity) RETURN n.node_id AS node_id, size((n)--()) AS degree ORDER BY node_id\"\n                                                    ^}",
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 1
+        },
+        {
+          "node_id": "b",
+          "degree": 1
+        }
+      ]
+    },
+    "star_3": {
+      "size_pattern": "ERROR CypherSyntaxError: {neo4j_code: Neo.ClientError.Statement.SyntaxError} {message: A pattern expression should only be used in order to test the existence of a pattern. It can no longer be used inside the function size(), an alternative is to replace size() with COUNT {}. (line 1, column 52 (offset: 51))\n\"MATCH (n:Entity) RETURN n.node_id AS node_id, size((n)--()) AS degree ORDER BY node_id\"\n                                                    ^} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. A pattern expression should only be used in order to test the existence of a pattern. It can no longer be used inside the function size(), an alternative is to replace size() with COUNT {}. (line 1, column 52 (offset: 51))\n\"MATCH (n:Entity) RETURN n.node_id AS node_id, size((n)--()) AS degree ORDER BY node_id\"\n                                                    ^}",
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 1
+        },
+        {
+          "node_id": "b",
+          "degree": 1
+        },
+        {
+          "node_id": "c",
+          "degree": 3
+        },
+        {
+          "node_id": "d",
+          "degree": 1
+        }
+      ]
+    }
+  },
+  "memgraph": {
+    "single_node": {
+      "size_pattern": "ERROR TransientError: {neo4j_code: Memgraph.TransientError.MemgraphError.MemgraphError} {message: Not yet implemented: Exists can only be used inside the WHERE clause!} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Not yet implemented: Exists can only be used inside the WHERE clause!}",
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 0
+        }
+      ]
+    },
+    "one_edge": {
+      "size_pattern": "ERROR TransientError: {neo4j_code: Memgraph.TransientError.MemgraphError.MemgraphError} {message: Not yet implemented: Exists can only be used inside the WHERE clause!} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Not yet implemented: Exists can only be used inside the WHERE clause!}",
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 1
+        },
+        {
+          "node_id": "b",
+          "degree": 1
+        }
+      ]
+    },
+    "star_3": {
+      "size_pattern": "ERROR TransientError: {neo4j_code: Memgraph.TransientError.MemgraphError.MemgraphError} {message: Not yet implemented: Exists can only be used inside the WHERE clause!} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Not yet implemented: Exists can only be used inside the WHERE clause!}",
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 1
+        },
+        {
+          "node_id": "b",
+          "degree": 1
+        },
+        {
+          "node_id": "c",
+          "degree": 3
+        },
+        {
+          "node_id": "d",
+          "degree": 1
+        }
+      ]
+    }
+  },
+  "kuzu": {
+    "single_node": {
+      "size_pattern": [
+        {
+          "node_id": "a",
+          "degree": 5
+        }
+      ],
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 0
+        }
+      ]
+    },
+    "one_edge": {
+      "size_pattern": [
+        {
+          "node_id": "a",
+          "degree": 4
+        },
+        {
+          "node_id": "b",
+          "degree": 4
+        }
+      ],
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 1
+        },
+        {
+          "node_id": "b",
+          "degree": 1
+        }
+      ]
+    },
+    "star_3": {
+      "size_pattern": [
+        {
+          "node_id": "a",
+          "degree": 4
+        },
+        {
+          "node_id": "b",
+          "degree": 4
+        },
+        {
+          "node_id": "c",
+          "degree": 4
+        },
+        {
+          "node_id": "d",
+          "degree": 4
+        }
+      ],
+      "optional_count": [
+        {
+          "node_id": "a",
+          "degree": 1
+        },
+        {
+          "node_id": "b",
+          "degree": 1
+        },
+        {
+          "node_id": "c",
+          "degree": 3
+        },
+        {
+          "node_id": "d",
+          "degree": 1
+        }
+      ]
+    }
+  }
+}
